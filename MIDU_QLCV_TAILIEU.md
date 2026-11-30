@@ -1,5 +1,5 @@
 # MIDU QLCV — Tài liệu hệ thống
-> Cập nhật lần cuối: 30/11/2026 (Task #143)  
+> Cập nhật lần cuối: 30/11/2026 (Task #145)  
 > Tác giả: Tuan Anh Leo (nguyentuananh.maps@gmail.com)
 
 ---
@@ -2178,6 +2178,62 @@ Giao diện không lộ ra lỗi này vì `resolvedStatus` (Task #97) đã cho t
 **Triển khai:** `admin.html` + `tracker.html`, deploy qua git push + GitHub Pages.
 
 **Xác nhận:** 3 bộ test Node chạy trên mã nguồn thật trích thẳng từ 2 file (không chép tay lại logic), tổng **43 ca đều đúng**: (1) 13 ca nạp/map — chạy `_loadFreeOrders` của admin và `loadFreeOrders` của tracker trên **dữ liệu thật tải về từ kho KV**, đối chiếu từng field, kiểm cả ca deadline rỗng và xác nhận 2 file map ra kết quả giống hệt nhau; (2) 12 ca vẽ thẻ — gọi thật `renderIntCard()`, kiểm không sót chỗ `${...}` chưa thay thế, đúng nhãn/tên việc/người, nút Lưu gọi đúng hàm, chỉ chào 4 trạng thái và không có "Chờ feedback", quá hạn thì gắn nhãn TRỄ còn đã xong thì không; (3) ghi ngược — chặn đúng khi chuyển Hoàn thành mà chưa có Kết quả, và khi hợp lệ thì gửi đúng tên field của trang `/order/` (`assignee`/`link`/`status`="Đã xong"), không kèm field lạ, đồng thời vẫn sao lưu vào sheet. Test ghi ngược chạy trên stub nên KHÔNG đụng vào dữ liệu thật của anh. Chạy lại bộ test Task #141/#142 (10 ca) sau khi thêm `freeOrders` vào vòng quét trễ: vẫn đúng nguyên, công tắc `ZALO_NOTIFY_OVERDUE` vẫn `false`. Kiểm tra cú pháp toàn bộ JS của cả 2 file — hợp lệ.
+
+---
+
+### Task #144 - Bỏ dấu gạch dài trên toàn bộ giao diện và tin nhắn, dùng dấu "-"
+
+**Yêu cầu:** "toàn bộ web và tin nhắn k dùng dấu gạch dài nhé, dùng dấu - nhé".
+
+**Khảo sát trước khi sửa (quan trọng):** chữ gạch dài không chỉ nằm trong code. Đếm trên dữ liệu thật:
+- Trong mã nguồn: `admin.html` 302 dấu, `tracker.html` 110, `order.html` 26, `MIDU_MKT_Script.gs` 40.
+- Trong DỮ LIỆU (934 dòng sheet Orders thật): **932 dòng** dính gạch dài ở cột phòng ban (giá trị `Marketing – Truyền thông`), **198 dòng** ở tên dự án, **236 dòng** ở ghi chú.
+
+Nghĩa là chỉ sửa code thì anh vẫn thấy gạch dài đầy màn hình, vì phần lớn đến từ dữ liệu.
+
+**Fix, 3 lớp:**
+1. **Mã nguồn:** đổi hết `—` (em dash) và `–` (en dash) thành `-` trong 4 file. Có bảo vệ 3 chỗ là LỚP KÝ TỰ REGEX `/[-–—]/` trong `normDept()`/`normDeptSlug()` - nếu thay cả 3 dấu trong đó sẽ thành `/[---]/`, hỏng hoàn toàn phần so khớp phòng ban. Đã tách riêng, giữ nguyên.
+2. **Dữ liệu hiển thị:** KHÔNG sửa dữ liệu gốc (sửa 930 dòng là đổi dữ liệu thật, chưa ai yêu cầu, lại thêm rủi ro ghi đè nhầm). Thay vào đó thêm `_applyShortDash()` + `_watchLongDash()` (admin.html, tracker.html, order.html): quét lại CHỮ ĐÃ VẼ RA màn hình rồi đổi gạch dài thành `-`, và cắm `MutationObserver` để nội dung vẽ ra sau (render lại danh sách, mở modal, toast) cũng được quét. Bỏ qua `TEXTAREA` vì nội dung trong đó chính là giá trị sẽ được lưu - sửa ở đó là âm thầm đổi dữ liệu lúc người dùng bấm Lưu; `INPUT` không có text node nên `value` cũng không bị đụng tới.
+3. **Tin nhắn Zalo:** chuẩn hoá ngay trước khi gửi ở `_sendZaloMessage()` (admin.html) và `_notifyZaloNewOrder()` (order.html), vì nội dung tin lấy cả từ dữ liệu (tên dự án, phòng ban) nên vẫn còn gạch dài dù chữ trong code đã đổi hết.
+
+**An toàn phần so khớp phòng ban:** `normDept()` vốn đã chuẩn hoá `[-–—]` thành khoảng trắng, nên việc đổi hằng `'Marketing – Truyền thông'` thành `'Marketing - Truyền thông'` KHÔNG làm lệch bộ lọc với 927 dòng cũ trong sheet vẫn đang mang dấu `–`.
+
+**Lỗi bắt được khi test (đáng ghi lại):** bản đầu dùng `requestAnimationFrame` để gom nhiều thay đổi DOM rồi quét một lượt. Chạy thử trong TRÌNH DUYỆT THẬT thì nội dung vẽ ra sau khi trang đã tải KHÔNG hề được quét, gạch dài còn nguyên - nguyên nhân: trình duyệt dừng hẳn `requestAnimationFrame` khi tab đang ẩn/chạy nền. Đã đổi sang `setTimeout(..., 0)` (vẫn chạy trong tab ẩn) thì hết. Nếu chỉ kiểm tra cú pháp hoặc đọc code thì không bao giờ thấy lỗi này.
+
+**Triển khai:** `admin.html`, `tracker.html`, `order.html` deploy qua git push + GitHub Pages. **`MIDU_MKT_Script.gs` KHÔNG tự deploy** - phải dán tay vào Apps Script rồi Deploy lại thì danh sách phòng ban do GAS trả về mới hết gạch dài (hiện tại dù chưa dán thì lớp quét hiển thị vẫn che được).
+
+**Xác nhận:** tạo một trang test chạy trong trình duyệt thật, nhúng ĐÚNG mã nguồn `_applyShortDash`/`_watchLongDash` cắt ra từ `admin.html` (không chép tay lại) - 8/8 ca đúng: bỏ gạch dài ở tên phòng ban / tên việc / ghi chú / option của select; GIỮ NGUYÊN giá trị trong `input`, `textarea` và `value` của option (để không âm thầm đổi dữ liệu khi lưu); nội dung vẽ ra sau đó cũng được quét. Chạy lại cả 3 bộ test cũ (nạp/map order ngoài content, vẽ thẻ, quét trễ deadline) - vẫn đúng hết. Kiểm tra cú pháp toàn bộ JS của 3 file HTML - hợp lệ.
+
+**Chưa làm được (nằm ngoài kho này):** trang Content và trang `/order/` ở `content-marketing.pages.dev` là DỰ ÁN KHÁC, deploy riêng qua Cloudflare Pages, không nằm trong kho QLCV. Trang `/order/` còn 13 em dash + 2 en dash, trong đó tin Zalo "CÓ ORDER MỚI" dùng `'–'` làm chỗ trống cho người order / người phụ trách. Muốn sạch luôn thì phải sửa và deploy bên dự án đó.
+
+---
+
+### Task #145 - Rà soát "sao nhiều việc trễ deadline vậy"
+
+**Câu hỏi:** anh hỏi sau khi thấy loạt tin trễ deadline.
+
+**Cách đếm:** dùng đúng quy tắc lọc của `admin.html` (bỏ trạng thái Hoàn thành/Hủy, deadline nhỏ hơn hôm nay) chạy trên dữ liệu thật gộp từ 4 nguồn: sheet Orders qua GAS (đã loại 863 dòng sao lưu trùng, còn 71 việc thật), Content Order live từ 2 board (196), order ngoài content (4), Lịch T.Thông. Tổng 271 việc đang theo dõi.
+
+**Kết quả: 35 việc đang trễ.**
+
+| Nhóm | Số việc |
+|---|---|
+| Content Order | 32 / 196 |
+| Sheet Orders | 3 / 71 |
+| Order ngoài content | 0 / 4 |
+
+**Phát hiện chính - đây là TỒN ĐỌNG CŨ, không phải việc mới hỏng:**
+- Trễ trên 30 ngày: **30/35 việc** (17 việc trễ 31-90 ngày, 13 việc trễ trên 90 ngày). Việc cũ nhất trễ **123 ngày** (deadline 30/07/2026, "Fanpage Midu MenaQ7 - Công bố người trúng giải tháng 7/2026").
+- Chỉ 2 việc trễ trong vòng 1 tuần, 3 việc trễ 8-30 ngày.
+- Theo tháng phát sinh: T7 1 việc, T8 12, T9 11, T10 6, T11 5 - tức là tình hình đang TỐT DẦN, số trễ mới giảm đều từ tháng 8.
+
+**Trạng thái của 35 việc trễ:** 27 việc vẫn ở "Chưa làm" (chưa hề bắt đầu), 8 việc ở "Chờ feedback". 3 việc trễ mà CHƯA PHÂN CÔNG cho ai.
+
+**Theo người phụ trách:** Lê Ngọc Huy 11, Bùi Thành An 9, Đặng Ngọc Huy 6, chưa phân công 3, Đỗ Thùy Linh 3, Khuất Thị Ngát 2, Phạm Trung Nguyên 1.
+
+**Kết luận:** hệ thống không báo sai. Con số lớn là do tồn đọng tháng 8-9 chưa ai đóng lại, chứ không phải đội đang trễ hàng loạt ở hiện tại. 27 việc "Chưa làm" từ 1-4 tháng trước gần như chắc chắn là việc đã bỏ hoặc không còn cần làm nhưng không ai đổi trạng thái.
+
+**Việc cần làm tiếp (chưa làm, chờ anh quyết):** dọn dứt điểm tồn đọng - rà 27 việc "Chưa làm" quá hạn trên 30 ngày để đóng/hủy những việc không còn cần, và xem 8 việc "Chờ feedback" vì sao chưa tự hoàn thành sau 24h. Dọn xong mới nên bật lại tin trễ deadline (Task #142), nếu không bật lên là dồn 35 tin một lượt.
 
 ---
 

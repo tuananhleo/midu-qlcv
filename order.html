@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MIDU MKT – Gửi Order</title>
+<title>MIDU MKT - Gửi Order</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js" defer></script>
@@ -105,7 +105,7 @@ label { display:block; font-size:.67rem; font-weight:800; letter-spacing:.06em; 
   .flatpickr-months { padding:4px 0 8px; border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:4px; }
   .flatpickr-month, .flatpickr-current-month, .flatpickr-monthDropdown-months, .numInput { color:#e2e8f0!important; background:transparent!important; fill:#e2e8f0!important; font-weight:700!important; }
   /* Tailwind CDN reset input/select rất mạnh, làm ô năm gốc (numInput) của flatpickr gần
-     như biến mất — thay hẳn bằng 1 dropdown <select> năm tự tạo (xem _fpBuildYearSelect
+     như biến mất - thay hẳn bằng 1 dropdown <select> năm tự tạo (xem _fpBuildYearSelect
      trong JS), cùng kiểu với dropdown chọn tháng, ép layout flex để 2 dropdown cân đối. */
   .flatpickr-current-month {
     display:flex!important; align-items:center!important; justify-content:center!important;
@@ -200,7 +200,7 @@ label { display:block; font-size:.67rem; font-weight:800; letter-spacing:.06em; 
     <!-- Submit -->
     <div id="submit-area" style="margin-top:8px">
       <button type="button" id="submit-btn" onclick="submitForm()" class="btn-main">Gửi yêu cầu →</button>
-      <p style="text-align:center;color:var(--text3);font-size:.72rem;margin-top:10px">Thông tin sẽ được gửi đến phòng Marketing – Truyền thông MIDU</p>
+      <p style="text-align:center;color:var(--text3);font-size:.72rem;margin-top:10px">Thông tin sẽ được gửi đến phòng Marketing - Truyền thông MIDU</p>
     </div>
 
   </form>
@@ -225,10 +225,10 @@ label { display:block; font-size:.67rem; font-weight:800; letter-spacing:.06em; 
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbyYgHkB8bngq9SQ23TACimx9svMpl1ZPZw8Yo3PC0YRYMoER5indo9ULZlAgldIKLMH/exec';
 
 // ── Thông báo Zalo khi có order mới (qua Smax.ai) ─────────────────
-// Gọi THẲNG từ trình duyệt thay vì qua GAS — GAS bị vướng lỗi Google Apps Script
+// Gọi THẲNG từ trình duyệt thay vì qua GAS - GAS bị vướng lỗi Google Apps Script
 // chặn UrlFetchApp khi web app được gọi ẩn danh (không tìm được cách sửa dứt điểm,
 // xem trao đổi ngày 2026-08-06). Đánh đổi: token nằm trong code public này, ai xem
-// source cũng lấy được — đã trao đổi và người dùng chấp nhận đánh đổi này để tính
+// source cũng lấy được - đã trao đổi và người dùng chấp nhận đánh đổi này để tính
 // năng chạy được ngay. Lỗi khi bắn Zalo không được chặn luồng gửi order chính,
 // nên luôn bọc try/catch + không await (chạy nền, không chờ kết quả).
 const SMAX_TRIGGER_URL = 'https://api.smax.ai/public/bizs/diemptccmidu/triggers/6a7463a948305a18ab496150';
@@ -236,10 +236,10 @@ const SMAX_TRIGGER_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0cmlnZ2VyX2l
 const ZALO_NOTIFY_CUSTOMER_ID = 'zlw1390913189117079730';
 const ZALO_NOTIFY_PAGE_ID = 'zlw852060909005878828';
 const ADMIN_URL = 'https://tuananhleo.github.io/midu-qlcv/admin.html';
-// Nhóm Zalo riêng theo phòng ban — khung chờ điền, ĐỒNG BỘ với ZALO_DEPT_GROUPS bên admin.html
-// (2 file tách biệt, không có module dùng chung nên phải khai báo lặp lại — nhớ sửa cả 2 nơi
+// Nhóm Zalo riêng theo phòng ban - khung chờ điền, ĐỒNG BỘ với ZALO_DEPT_GROUPS bên admin.html
+// (2 file tách biệt, không có module dùng chung nên phải khai báo lặp lại - nhớ sửa cả 2 nơi
 // khi có dữ liệu thật). Đã chốt: mỗi phòng 1 automation/trigger riêng bên Smax (copy nguyên
-// khối đang có, đổi đích Zalo group) — mỗi entry cần đủ triggerUrl/token/customerId/pageId,
+// khối đang có, đổi đích Zalo group) - mỗi entry cần đủ triggerUrl/token/customerId/pageId,
 // không chỉ đổi customer/page trên 1 trigger chung. Xem giải thích đầy đủ ở admin.html.
 const ZALO_DEPT_GROUPS = {
   // 'Phòng CSKH': { triggerUrl:'https://api.smax.ai/public/bizs/.../triggers/...', token:'...', customerId:'zlw...', pageId:'zlw...' },
@@ -253,17 +253,64 @@ function _zaloDestFor(department) {
     pageId: ov.pageId || ZALO_NOTIFY_PAGE_ID,
   };
 }
+// -- Khong dung gach dai tren toan bo giao dien -------------------------------
+// Yeu cau that (2026-11-30): "toan bo web va tin nhan k dung dau gach dai nhe, dung dau -".
+// Chu VIET SAN TRONG CODE da doi het roi, nhung DA SO gach dai nguoi dung nhin thay lai den tu
+// DU LIEU: do tren 934 dong sheet Orders that, co 932 dong dinh gach dai o cot phong ban, 198
+// dong o ten du an, 236 dong o ghi chu. KHONG sua du lieu goc (sua 930 dong la doi du lieu that
+// cua anh, chua ai yeu cau, lai them rui ro ghi de nham) - thay vao do quet lai CHU DA VE RA
+// man hinh roi doi gach dai thanh "-". Bo qua TEXTAREA vi noi dung trong do CHINH LA gia tri se
+// duoc luu (sua o do la am tham doi du lieu luc nguoi dung bam Luu); INPUT khong co text node
+// nen thuoc tinh value cung khong bi dung toi.
+var _LONG_DASH_RE = /[\u2013\u2014]/;
+var _dashSweeping = false;
+function _applyShortDash(root){
+  if(!root || _dashSweeping) return;
+  _dashSweeping = true;
+  try{
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        var tag = n.parentNode && n.parentNode.nodeName;
+        if(tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
+        return _LONG_DASH_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var hits = [], n;
+    while((n = w.nextNode())) hits.push(n);
+    for(var i = 0; i < hits.length; i++) hits[i].nodeValue = hits[i].nodeValue.replace(/[\u2013\u2014]/g, '-');
+  }catch(e){ console.warn('[dash]', e.message); }
+  finally{ _dashSweeping = false; }
+}
+// Quet lai moi khi DOM doi (ve lai danh sach, mo modal, hien toast...). Gom nhieu thay doi trong
+// cung 1 khung hinh roi quet 1 luot. Khong so lap vo tan: lan quet sau khong con gach dai nao de
+// doi nua nen tu dung.
+function _watchLongDash(){
+  _applyShortDash(document.body);
+  try{
+    new MutationObserver(function(){
+      if(_dashSweeping || _watchLongDash._p) return;
+      // Dung setTimeout chu KHONG dung requestAnimationFrame: rAF bi trinh duyet dung han khi
+      // tab dang an/chay nen (da test that trong trinh duyet - noi dung ve ra luc tab an khong
+      // he duoc quet, gach dai van con nguyen). setTimeout van chay trong tab an.
+      _watchLongDash._p = setTimeout(function(){
+        _watchLongDash._p = null; _applyShortDash(document.body);
+      }, 0);
+    }).observe(document.body, {childList:true, subtree:true, characterData:true});
+  }catch(e){ console.warn('[dash observer]', e.message); }
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _watchLongDash);
+else _watchLongDash();
 function _notifyZaloNewOrder(order, id) {
   try {
     var typeLabel = TYPE_MAP[order.type] || order.type || 'Khác';
     var timeStr = order.type === 'lich-truyen-thong' ? (order.d_gio_ban_bot || '') : (order.deadlineTime || '');
     var dlStr = (order.deadline || '') + (timeStr ? ' ' + timeStr : '');
-    // Tiêu đề trước đây gõ tĩnh trong khối "ZaloUser Message" bên Smax — chuyển vào đây để tự
+    // Tiêu đề trước đây gõ tĩnh trong khối "ZaloUser Message" bên Smax - chuyển vào đây để tự
     // đổi theo loại sự kiện, nhớ xoá dòng tĩnh tương ứng bên Smax (xem ZALO_DEPT_GROUPS ở trên).
     var lines = [
       '🆕 CÓ ORDER MỚI ANH EM ƠI',
-      typeLabel + ' — ' + (order.projectName || '(chưa đặt tên)'),
-      'Người gửi: ' + (order.requester || '–') + ' · ' + (order.department || '–'),
+      typeLabel + ' - ' + (order.projectName || '(chưa đặt tên)'),
+      'Người gửi: ' + (order.requester || '-') + ' · ' + (order.department || '-'),
       'Deadline: ' + (dlStr || 'chưa có'),
       'Xem chi tiết: ' + ADMIN_URL + '?id=' + encodeURIComponent(id),
     ];
@@ -273,7 +320,8 @@ function _notifyZaloNewOrder(order, id) {
       headers: { 'Authorization': 'Bearer ' + dest.token, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         customer: { id: dest.customerId, page_id: dest.pageId },
-        attrs: [{ name: 'thongtinlead', value: lines.join('\n') }],
+        // Chuan hoa gach dai ngay truoc khi gui (ten du an / phong ban den tu du lieu).
+        attrs: [{ name: 'thongtinlead', value: lines.join('\n').replace(/[\u2013\u2014]/g,'-') }],
       })
     }).catch(function(){});
   } catch(e) {}
@@ -292,7 +340,7 @@ const TYPES = [
 ];
 const TYPE_MAP = Object.fromEntries(TYPES.map(t=>[t.id,t.icon+' '+t.label]));
 
-const DEFAULT_DEPTS = ['Kinh doanh','Kế toán – Tài chính','Nhân sự','Vận hành','Ban Giám đốc','Marketing – Truyền thông','Kho – Logistics','Khác'];
+const DEFAULT_DEPTS = ['Kinh doanh','Kế toán - Tài chính','Nhân sự','Vận hành','Ban Giám đốc','Marketing - Truyền thông','Kho - Logistics','Khác'];
 
 const DEFAULT_FORM_SCHEMA = {
   'thiet-ke': [
@@ -307,7 +355,7 @@ const DEFAULT_FORM_SCHEMA = {
     { id:'d_objective',  label:'Mục tiêu / Tên nội dung video', type:'text',     placeholder:'VD: Video sản phẩm 360mcg, Hướng dẫn tập luyện...', span:2 },
     { id:'d_script',     label:'Kịch bản chi tiết',             type:'textarea', placeholder:'Viết kịch bản hoặc dán link file/NAS. Bôi đỏ keyword hoặc nội dung cần làm nổi bật.', span:2, rows:6 },
     { id:'d_duration',   label:'Thời lượng dự kiến',            type:'text',     placeholder:'VD: 30s, 60s, 2 phút', span:1 },
-    { id:'d_voice',      label:'Yêu cầu giọng đọc',             type:'text',     placeholder:'VD: Nữ – nhẹ nhàng, Nam – chuyên nghiệp, theo content', span:1 },
+    { id:'d_voice',      label:'Yêu cầu giọng đọc',             type:'text',     placeholder:'VD: Nữ - nhẹ nhàng, Nam - chuyên nghiệp, theo content', span:1 },
     { id:'d_ref_video',  label:'Link video tham khảo',          type:'url',      placeholder:'https://...', span:2 },
     { id:'d_note_video', label:'Lưu ý thêm',                    type:'textarea', placeholder:'Yêu cầu về hình ảnh, âm nhạc, hiệu ứng...', span:2 },
   ],
@@ -341,7 +389,7 @@ const DEFAULT_FORM_SCHEMA = {
     { id:'d_desc',     label:'Mô tả yêu cầu chi tiết',      type:'textarea', placeholder:'Mô tả đầy đủ yêu cầu của bạn...', span:2, rows:5 },
     { id:'d_ref_khac', label:'Link tài liệu / tham khảo',   type:'url',      placeholder:'https://...', span:2 },
   ],
-  // Dùng lại đúng 2 field của loại "khac" (d_desc/d_ref_khac) — không cần thêm cột mới bên
+  // Dùng lại đúng 2 field của loại "khac" (d_desc/d_ref_khac) - không cần thêm cột mới bên
   // GAS. Đây là loại dành cho brief chung gồm nhiều đầu việc khác nhau (VD copy từ 1Office),
   // admin sẽ dùng tính năng "Tách việc AI" để tách thành các order con đúng loại.
   'du-an-tong-hop': [
@@ -357,7 +405,7 @@ const DEFAULT_FORM_SCHEMA = {
     { id:'d_noi_dung_bot', label:'Nội dung tin nhắn',     type:'textarea', placeholder:'Nội dung cần bắn bot...', span:2, rows:4 },
     { id:'d_hinh_anh',     label:'Link hình ảnh / media', type:'url',      placeholder:'https://...', span:2 },
   ],
-  // Setup link chatbot (đăng ký/điểm danh/thi...) — Lê Thị Huyền, Khuất Thị Ngát phụ trách.
+  // Setup link chatbot (đăng ký/điểm danh/thi...) - Lê Thị Huyền, Khuất Thị Ngát phụ trách.
   // Dùng lại field id có sẵn của loại "Lịch T.Thông"/"Chạy Ads", không cần thêm cột GAS.
   'chatbot': [
     { id:'d_chuong_trinh', label:'Tên chương trình',       type:'text',     placeholder:'VD: Chuyên viên phụ nữ viên mãn Khóa 3...', span:2 },
@@ -483,7 +531,7 @@ function _fpSyncYearSelect(instance){
   if (!instance._yearSelectEl) return;
   const y = instance.currentYear;
   const hasOpt = [...instance._yearSelectEl.options].some(o => +o.value === y);
-  if (!hasOpt) { // năm ngoài khoảng đã sinh (bấm mũi tên tháng lâu) — thêm option mới
+  if (!hasOpt) { // năm ngoài khoảng đã sinh (bấm mũi tên tháng lâu) - thêm option mới
     const opt = document.createElement('option'); opt.value = y; opt.textContent = y;
     instance._yearSelectEl.appendChild(opt);
   }
@@ -561,7 +609,7 @@ function renderTypeSections() {
         <div class="type-section-header" style="background:${t.color}1a">
           <span style="font-size:1.3rem">${t.icon}</span>
           <span style="font-weight:800;color:${t.color};font-size:.9rem">${t.label}</span>
-          <span style="font-size:.72rem;color:var(--text3);margin-left:2px">— Chi tiết hạng mục</span>
+          <span style="font-size:.72rem;color:var(--text3);margin-left:2px">- Chi tiết hạng mục</span>
         </div>
         <div class="type-section-body">
           ${isSchedule ? renderScheduleChecker() : ''}
@@ -602,12 +650,12 @@ function renderTypeSections() {
         altFormat: 'd/m/Y',
         disableMobile: true,
         appendTo: document.body,
-        // Xoá viền đỏ báo lỗi (do lần gửi trước thiếu deadline) ngay khi chọn ngày mới —
+        // Xoá viền đỏ báo lỗi (do lần gửi trước thiếu deadline) ngay khi chọn ngày mới -
         // trước đây viền đỏ bị giữ nguyên tới lần bấm Gửi tiếp theo mới mất, gây hiểu lầm
         // là lỗi vẫn còn (và lộ ra đè lên góc lịch khi mở lại ô đó).
         onChange: function(){ el.style.borderColor=''; },
         // Ô năm gốc của flatpickr (input số + 2 nút mũi tên) dễ bị Tailwind reset đè mất
-        // và nhìn không rõ là bấm chọn được — thay hẳn bằng 1 dropdown <select> năm, cùng
+        // và nhìn không rõ là bấm chọn được - thay hẳn bằng 1 dropdown <select> năm, cùng
         // kiểu với dropdown chọn tháng để giao diện cân đối, rõ ràng là chọn được.
         onReady: function(sel, str, instance){ _fpBuildYearSelect(instance); },
         onMonthChange: function(sel, str, instance){ _fpSyncYearSelect(instance); },
@@ -692,8 +740,8 @@ function renderScheduleChecker() {
 function _escapeHtml(s) { return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 
 // Gộp 2 nguồn để người gửi order thấy đủ lịch đã đặt, tự tránh trùng (không tự động chặn):
-// 1. getOrders (GAS) — order Lịch T.Thông gửi qua order.html từ nay
-// 2. getLichTT (GAS) — đọc thẳng Google Sheet lịch bắn bot cũ (đã dùng từ 04/2025, còn nhiều lịch chưa bắn)
+// 1. getOrders (GAS) - order Lịch T.Thông gửi qua order.html từ nay
+// 2. getLichTT (GAS) - đọc thẳng Google Sheet lịch bắn bot cũ (đã dùng từ 04/2025, còn nhiều lịch chưa bắn)
 async function scheduleCheckerLoad() {
   var el = document.getElementById('schedule-list');
   if (!el) return;
@@ -704,7 +752,7 @@ async function scheduleCheckerLoad() {
     ]);
     var ordersRes = results[0], lichRes = results[1];
     var today = new Date(); today.setHours(0,0,0,0);
-    // Lấy cả lịch sử gần đây (14 ngày trước) lẫn sắp tới — trước đây chỉ lọc lịch TƯƠNG
+    // Lấy cả lịch sử gần đây (14 ngày trước) lẫn sắp tới - trước đây chỉ lọc lịch TƯƠNG
     // LAI và loại bỏ hẳn trạng thái "Đã bắn", nên lịch mới bắn gần đây không hiện ra,
     // trong khi mục đích là giúp người gửi thấy CẢ những gì vừa bắn để tránh trùng lịch.
     var pastLimit = new Date(today.getTime() - 14*86400000);

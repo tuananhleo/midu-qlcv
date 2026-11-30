@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MIDU MKT – Admin</title>
+<title>MIDU MKT - Admin</title>
 <link rel="preconnect" href="https://cdn.tailwindcss.com">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <script src="https://cdn.tailwindcss.com"></script>
-<!-- Firebase SDK (compat) — loaded lazily when config is saved -->
+<!-- Firebase SDK (compat) - loaded lazily when config is saved -->
 <script id="fb-app-sdk"     src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"     defer></script>
 <script id="fb-store-sdk"   src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js" defer></script>
 <script id="fb-auth-sdk"    src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"      defer></script>
@@ -90,7 +90,7 @@
   .esec-detail { background:var(--abg3); border:1px solid var(--aborder); }
   .esec-admin { background:rgba(99,102,241,.06); border:1px solid rgba(99,102,241,.18); }
   .esec-label { font-size:.65rem; font-weight:500; letter-spacing:.03em; text-transform:uppercase; margin-bottom:10px; }
-  /* Uppercase labels — thin & readable */
+  /* Uppercase labels - thin & readable */
   .uppercase { letter-spacing: .03em !important; }
   .tracking-widest { letter-spacing: .04em !important; }
   .font-bold.uppercase, .text-xs.uppercase { font-weight: 500 !important; }
@@ -124,7 +124,7 @@
   [data-theme="light"] .report-tbl td { border-bottom-color:rgba(0,0,0,.06); }
   .report-tbl tr:hover td { background:rgba(99,102,241,.06); }
   .report-dot { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; vertical-align:middle; }
-  /* Nhãn số lượng/% hiện thường trực dưới mỗi biểu đồ — không cần bấm "Xem dạng bảng" mới thấy */
+  /* Nhãn số lượng/% hiện thường trực dưới mỗi biểu đồ - không cần bấm "Xem dạng bảng" mới thấy */
   .report-inline-labels { display:flex; flex-wrap:wrap; gap:6px 10px; margin-top:10px; padding-top:10px; border-top:1px solid var(--aborder); }
   .report-inline-chip { font-size:.72rem; color:var(--atext2); white-space:nowrap; }
   .report-inline-chip b { color:var(--atext); font-weight:800; }
@@ -324,7 +324,7 @@
         <input id="uf-password" type="password" class="inp" autocomplete="new-password">
       </div>
       <div>
-        <label>Vai trò <span style="font-weight:400;text-transform:none;color:var(--atext3)">(mặc định ban đầu — 2 mục dưới đây ghi đè riêng cho người này)</span></label>
+        <label>Vai trò <span style="font-weight:400;text-transform:none;color:var(--atext3)">(mặc định ban đầu - 2 mục dưới đây ghi đè riêng cho người này)</span></label>
         <select id="uf-role" class="inp" onchange="_ufApplyRoleDefaults()"></select>
       </div>
       <div class="pt-2 border-t" style="border-color:var(--aborder)">
@@ -440,8 +440,8 @@
   </div>
 </div>
 
-<!-- SỬA ORDER ĐÃ GỬI (chưa có ai nhận) — modal riêng, gọn, CHỈ sửa được thông tin yêu cầu ban
-đầu (tên dự án/deadline/độ ưu tiên/mô tả), KHÔNG có Trạng thái/Phân công/Link kết quả — những
+<!-- SỬA ORDER ĐÃ GỬI (chưa có ai nhận) - modal riêng, gọn, CHỈ sửa được thông tin yêu cầu ban
+đầu (tên dự án/deadline/độ ưu tiên/mô tả), KHÔNG có Trạng thái/Phân công/Link kết quả - những
 trường đó thuộc về người xử lý, không phải người gửi. Xem openSentEdit()/saveSentEdit(). -->
 <div id="sent-edit-modal" class="modal-bg hidden">
   <div class="modal-box fade-up" style="max-width:480px">
@@ -460,8 +460,8 @@ trường đó thuộc về người xử lý, không phải người gửi. Xem
       </div>
       <div><label>Độ ưu tiên</label><select id="se-priority" class="inp"></select></div>
       <div><label>Mô tả / ghi chú</label><textarea id="se-note" rows="4" class="inp" style="resize:vertical"></textarea></div>
-      <!-- Trường riêng theo từng loại việc (mô tả/kích thước/kịch bản/link tham khảo...) — sinh
-      động theo formSchema[type], CÙNG CƠ CHẾ với modal Sửa Order chính (#e-dynamic) — trước đây
+      <!-- Trường riêng theo từng loại việc (mô tả/kích thước/kịch bản/link tham khảo...) - sinh
+      động theo formSchema[type], CÙNG CƠ CHẾ với modal Sửa Order chính (#e-dynamic) - trước đây
       modal này chỉ có 5 trường cố định, thiếu hẳn nội dung brief thực sự đã nhập lúc gửi
       (2026-08-18, phản hồi thật: "tất cả nội dung nhập từ order... đều lưu và hiện hết ra"). -->
       <div id="se-dynamic" class="grid grid-cols-1 gap-3"></div>
@@ -562,7 +562,7 @@ trường đó thuộc về người xử lý, không phải người gửi. Xem
 <div id="ai-split-modal" class="modal-bg hidden">
   <div class="modal-box fade-up" style="max-width:820px;max-height:88vh;overflow-y:auto">
     <h2 class="font-black text-lg mb-1" style="color:var(--atext)">🤖 Tách việc bằng AI</h2>
-    <p class="text-xs mb-4" style="color:var(--atext3)">Dán nguyên văn bản mô tả 1 dự án chung (VD brief từ 1Office) — AI sẽ gợi ý tách thành các đầu việc riêng theo đúng loại. Anh xem lại/sửa trước khi tạo, không tự động tạo thẳng.</p>
+    <p class="text-xs mb-4" style="color:var(--atext3)">Dán nguyên văn bản mô tả 1 dự án chung (VD brief từ 1Office) - AI sẽ gợi ý tách thành các đầu việc riêng theo đúng loại. Anh xem lại/sửa trước khi tạo, không tự động tạo thẳng.</p>
 
     <div id="ai-split-input-step">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -580,7 +580,7 @@ trường đó thuộc về người xử lý, không phải người gửi. Xem
 
     <div id="ai-split-review-step" class="hidden">
       <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-bold" style="color:var(--atext3)">AI gợi ý <span id="ai-review-count">0</span> việc — bỏ tick nếu không muốn tạo, sửa trực tiếp nếu cần</span>
+        <span class="text-xs font-bold" style="color:var(--atext3)">AI gợi ý <span id="ai-review-count">0</span> việc - bỏ tick nếu không muốn tạo, sửa trực tiếp nếu cần</span>
         <button type="button" onclick="_aiAddManualRow()" class="btn btn-ghost" style="font-size:.72rem;padding:4px 10px">+ Thêm dòng</button>
       </div>
       <div id="ai-review-list" class="space-y-2"></div>
@@ -784,10 +784,10 @@ trường đó thuộc về người xử lý, không phải người gửi. Xem
         <button type="button" onclick="openFormBuilder()" class="btn btn-ghost" data-admin-only>📝 Form</button>
         <button type="button" onclick="openUserMgmt()" class="btn btn-ghost" data-admin-only>👥 Người dùng</button>
         <button type="button" onclick="openSettings()" class="btn btn-ghost" data-admin-only>⚙</button>
-        <!-- Trước đây nút đăng xuất chỉ có trong màn Cài đặt (data-admin-only, chỉ admin thấy) —
+        <!-- Trước đây nút đăng xuất chỉ có trong màn Cài đặt (data-admin-only, chỉ admin thấy) -
         leader/employee không có cách nào đăng xuất qua giao diện. Đặt riêng ở đây, hiện cho MỌI
         vai trò, không gắn data-admin-only (phát hiện qua phản hồi thật, 2026-08-18). Từng thử dạng
-        nút chữ có viền ngăn cách bên trái — xấu khi ít nút admin hiện ra (leader/employee). Đổi
+        nút chữ có viền ngăn cách bên trái - xấu khi ít nút admin hiện ra (leader/employee). Đổi
         hẳn sang dạng icon tròn gọn "nút nguồn" ⏻, giống cách trình bày nút 🔒/⚙ bên cạnh, chỉ tô
         đỏ để phân biệt là hành động khác nhóm (phản hồi "icon đăng xuất là dạng nút nguồn đi em",
         2026-08-18). -->
@@ -809,10 +809,10 @@ trường đó thuộc về người xử lý, không phải người gửi. Xem
       </div>
       <!-- Stats -->
       <div class="grid grid-cols-4 gap-3 mb-5">
-        <div class="glass rounded-xl p-3 text-center cursor-pointer hover:ring-2 hover:ring-indigo-400 transition" onclick="filterByStat('total')"><div class="text-xl font-black" id="st-total" style="color:var(--atext)">–</div><div class="text-xs" style="color:var(--atext3)">Tổng</div></div>
-        <div class="glass rounded-xl p-3 text-center cursor-pointer hover:ring-2 hover:ring-red-400 transition" onclick="filterByStat('overdue')"><div class="text-xl font-black text-red-400" id="st-overdue">–</div><div class="text-xs" style="color:var(--atext3)">Trễ deadline</div></div>
-        <div class="glass rounded-xl p-3 text-center cursor-pointer hover:ring-2 hover:ring-blue-400 transition" onclick="filterByStat('dang-xu-ly')"><div class="text-xl font-black text-blue-400" id="st-progress">–</div><div class="text-xs" style="color:var(--atext3)">Đang làm</div></div>
-        <div class="glass rounded-xl p-3 text-center cursor-pointer hover:ring-2 hover:ring-green-400 transition" onclick="filterByStat('hoan-thanh')"><div class="text-xl font-black text-green-500" id="st-done">–</div><div class="text-xs" style="color:var(--atext3)">Hoàn thành</div></div>
+        <div class="glass rounded-xl p-3 text-center cursor-pointer hover:ring-2 hover:ring-indigo-400 transition" onclick="filterByStat('total')"><div class="text-xl font-black" id="st-total" style="color:var(--atext)">-</div><div class="text-xs" style="color:var(--atext3)">Tổng</div></div>
+        <div class="glass rounded-xl p-3 text-center cursor-pointer hover:ring-2 hover:ring-red-400 transition" onclick="filterByStat('overdue')"><div class="text-xl font-black text-red-400" id="st-overdue">-</div><div class="text-xs" style="color:var(--atext3)">Trễ deadline</div></div>
+        <div class="glass rounded-xl p-3 text-center cursor-pointer hover:ring-2 hover:ring-blue-400 transition" onclick="filterByStat('dang-xu-ly')"><div class="text-xl font-black text-blue-400" id="st-progress">-</div><div class="text-xs" style="color:var(--atext3)">Đang làm</div></div>
+        <div class="glass rounded-xl p-3 text-center cursor-pointer hover:ring-2 hover:ring-green-400 transition" onclick="filterByStat('hoan-thanh')"><div class="text-xl font-black text-green-500" id="st-done">-</div><div class="text-xs" style="color:var(--atext3)">Hoàn thành</div></div>
       </div>
       <!-- Filters -->
       <div class="glass rounded-2xl p-4 mb-4">
@@ -844,16 +844,16 @@ trường đó thuộc về người xử lý, không phải người gửi. Xem
           <span class="text-xs w-16 flex-shrink-0" style="color:var(--atext3)">Trạng thái:</span>
           <div id="status-chips" class="flex flex-wrap gap-1.5"></div>
         </div>
-        <!-- Row: Người phụ trách — CHỈ hiện cho vai trò xem được tất cả (admin/leader, perm().viewAll).
+        <!-- Row: Người phụ trách - CHỈ hiện cho vai trò xem được tất cả (admin/leader, perm().viewAll).
         Nhân viên (viewAll:false) đã tự động chỉ thấy đúng việc của mình (xem getFilteredRows()),
         nên lọc thêm theo người phụ trách sẽ vô nghĩa/gây rối, ẩn hẳn thay vì hiện disabled
         (2026-08-18, theo yêu cầu "riêng trong admin có bộ lọc theo người phụ trách với những
         vai trò xem được tất cả công việc"). -->
-        <!-- assignee-chips dùng display:contents (không phải div flex lồng bên trong như trước) —
+        <!-- assignee-chips dùng display:contents (không phải div flex lồng bên trong như trước) -
         để mỗi chip là 1 flex-item NGANG HÀNG trực tiếp với nhãn trong CÙNG 1 dòng flex-wrap của
         cha, giống hệt cơ chế Phòng ban/Loại/Trạng thái. Trước đó lồng 1 div flex-wrap con bên
         trong khiến khi đủ nhiều chip (14 tên) trình duyệt đẩy hẳn div con xuống dòng dưới thay vì
-        cho từng chip tự xuống dòng ở cuối — nhãn bị tách lẻ loi lên trên (phản hồi 2026-08-18:
+        cho từng chip tự xuống dòng ở cuối - nhãn bị tách lẻ loi lên trên (phản hồi 2026-08-18:
         "xuống dòng ở đầu", cần "xuống dòng ở cuối" như các hàng khác). -->
         <div class="flex flex-wrap gap-1.5 mb-2 items-center" data-viewall-only>
           <span class="text-xs w-16 flex-shrink-0" style="color:var(--atext3)">Phụ trách:</span>
@@ -867,7 +867,7 @@ trường đó thuộc về người xử lý, không phải người gửi. Xem
               <span id="realtime-dot" style="width:7px;height:7px;border-radius:50%;background:#f97316;display:inline-block;transition:.3s"></span>Live
             </span>
             <button type="button" id="sync-content-btn" onclick="syncFromContent()" class="btn btn-ghost" title="Đồng bộ đầu việc từ Lịch Content">↻ Lịch Content</button>
-            <button type="button" id="resync-status-btn" onclick="_resyncAllContentOrderStatus()" class="btn btn-ghost" title="Ghi lại đúng trạng thái Content Order (Hoàn thành/Feedback...) vào sheet Orders — sửa các dòng bị lệch do trước đây chỉ cập nhật khi có người đổi trạng thái qua admin.html">🔄 Đồng bộ trạng thái</button>
+            <button type="button" id="resync-status-btn" onclick="_resyncAllContentOrderStatus()" class="btn btn-ghost" title="Ghi lại đúng trạng thái Content Order (Hoàn thành/Feedback...) vào sheet Orders - sửa các dòng bị lệch do trước đây chỉ cập nhật khi có người đổi trạng thái qua admin.html">🔄 Đồng bộ trạng thái</button>
           </div>
         </div>
       </div>
@@ -921,22 +921,22 @@ trường đó thuộc về người xử lý, không phải người gửi. Xem
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         <div class="kpi-tile c-neutral">
           <div class="kpi-icon">📦</div>
-          <div class="kpi-val" id="r-total">–</div>
+          <div class="kpi-val" id="r-total">-</div>
           <div class="kpi-lbl">Tổng order</div>
         </div>
         <div class="kpi-tile c-good">
           <div class="kpi-icon">✅</div>
-          <div class="kpi-val"><span id="r-done">–</span><span class="kpi-sub" id="r-done-pct"></span></div>
+          <div class="kpi-val"><span id="r-done">-</span><span class="kpi-sub" id="r-done-pct"></span></div>
           <div class="kpi-lbl">Hoàn thành</div>
         </div>
         <div class="kpi-tile c-blue">
           <div class="kpi-icon">🔄</div>
-          <div class="kpi-val" id="r-inprog">–</div>
+          <div class="kpi-val" id="r-inprog">-</div>
           <div class="kpi-lbl">Đang xử lý</div>
         </div>
         <div class="kpi-tile c-critical">
           <div class="kpi-icon">🔴</div>
-          <div class="kpi-val" id="r-late">–</div>
+          <div class="kpi-val" id="r-late">-</div>
           <div class="kpi-lbl">Trễ deadline</div>
         </div>
       </div>
@@ -974,7 +974,7 @@ trường đó thuộc về người xử lý, không phải người gửi. Xem
         </div>
       </div>
 
-      <!-- Table view (bản thay thế cho biểu đồ — dễ đọc/copy số liệu chính xác) -->
+      <!-- Table view (bản thay thế cho biểu đồ - dễ đọc/copy số liệu chính xác) -->
       <div id="report-table-view" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 hidden">
         <div class="chart-box" style="cursor:default">
           <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--atext3)">📊 Theo loại order</p>
@@ -1004,13 +1004,13 @@ trường đó thuộc về người xử lý, không phải người gửi. Xem
     </div>
 
     <!-- ══════════════ TAB: ORDER ĐÃ GỬI ══════════════ -->
-    <!-- Đơn (order.html) do CHÍNH người đang đăng nhập gửi, dù người phụ trách xử lý là ai —
+    <!-- Đơn (order.html) do CHÍNH người đang đăng nhập gửi, dù người phụ trách xử lý là ai -
     khác hẳn tab "Danh sách" (việc ĐƯỢC GIAO cho tôi làm). Hiện cho MỌI vai trò vì ai cũng có
     thể tự gửi order (2026-08-18). Chỉ xem, không có nút đổi Trạng thái/Phân công/Link kết quả
-    (không phải việc của người gửi) — trừ khi đơn CHƯA có ai nhận (chua-lam), lúc đó cho sửa
+    (không phải việc của người gửi) - trừ khi đơn CHƯA có ai nhận (chua-lam), lúc đó cho sửa
     lại thông tin yêu cầu ban đầu (tên dự án/deadline/mô tả), xem openSentEdit(). -->
     <div id="tab-sent" class="hidden">
-      <p class="text-xs mb-3" style="color:var(--atext3)">📤 Các order anh/chị tự gửi qua form (dù ai xử lý) — theo dõi tình trạng, xem kết quả. Đơn <b>chưa có ai nhận</b> thì sửa lại được thông tin yêu cầu ban đầu.</p>
+      <p class="text-xs mb-3" style="color:var(--atext3)">📤 Các order anh/chị tự gửi qua form (dù ai xử lý) - theo dõi tình trạng, xem kết quả. Đơn <b>chưa có ai nhận</b> thì sửa lại được thông tin yêu cầu ban đầu.</p>
       <div class="flex flex-wrap gap-2 items-center mb-4">
         <input id="sent-kw" type="text" placeholder="🔍 Tìm theo mã đơn, tên dự án..." class="cinp" style="width:100%;max-width:320px" oninput="renderSentOrders()">
       </div>
@@ -1044,15 +1044,15 @@ const KEY_GAS       = 'midu_mkt_gas_url';
 const KEY_ASGN      = 'midu_mkt_assignees';
 const KEY_DEPTS     = 'midu_mkt_departments';
 const KEY_CACHE     = 'midu_mkt_orders_cache';
-const KEY_CT_CACHE  = 'midu_ct_cache'; // cache contentTasks — thiếu cái này khiến reload tạm mất card "Lịch Content" vài giây
+const KEY_CT_CACHE  = 'midu_ct_cache'; // cache contentTasks - thiếu cái này khiến reload tạm mất card "Lịch Content" vài giây
 const KEY_FB        = 'midu_mkt_fb_config';
 const DEFAULT_GAS  = 'https://script.google.com/macros/s/AKfycbyYgHkB8bngq9SQ23TACimx9svMpl1ZPZw8Yo3PC0YRYMoER5indo9ULZlAgldIKLMH/exec';
-// Task #137 — phát hiện thật (2026-09-11): dù đã fix xong chống trùng tin Zalo (Task #134-136),
-// vẫn có tab bắn tới 10 tin trùng cho 1 đơn — vì tab đó đã mở TỪ TRƯỚC lúc deploy các bản vá,
+// Task #137 - phát hiện thật (2026-09-11): dù đã fix xong chống trùng tin Zalo (Task #134-136),
+// vẫn có tab bắn tới 10 tin trùng cho 1 đơn - vì tab đó đã mở TỪ TRƯỚC lúc deploy các bản vá,
 // code JS trong bộ nhớ tab vẫn là bản CŨ (không hề biết gì về alreadyDone/claimOverdueNotify),
 // nên bug cũ tái diễn y hệt dù server đã đúng. Đây là rủi ro cho MỌI lần deploy code sau này,
-// không riêng lần này — cần tab tự phát hiện có bản mới và tự tải lại, không phụ thuộc ai đó
-// nhớ bấm F5. APP_VERSION đổi mỗi lần deploy đáng kể — vòng đồng bộ định kỳ tự so với bản đang
+// không riêng lần này - cần tab tự phát hiện có bản mới và tự tải lại, không phụ thuộc ai đó
+// nhớ bấm F5. APP_VERSION đổi mỗi lần deploy đáng kể - vòng đồng bộ định kỳ tự so với bản đang
 // chạy thật trên GitHub Pages, khác thì cảnh báo rồi tự tải lại sau vài giây.
 const APP_VERSION = '2026-09-11T09:00';
 let _versionCheckInFlight = false;
@@ -1064,14 +1064,14 @@ async function _checkAppVersion(){
     const text = await resp.text();
     const m = text.match(/const APP_VERSION\s*=\s*'([^']+)'/);
     if(m && m[1] && m[1] !== APP_VERSION){
-      showToast('⚠️ Có bản cập nhật mới — tự động tải lại trang sau 5 giây để tránh bỏ lỡ bản vá lỗi...','error');
+      showToast('⚠️ Có bản cập nhật mới - tự động tải lại trang sau 5 giây để tránh bỏ lỡ bản vá lỗi...','error');
       setTimeout(()=>{ location.reload(); }, 5000);
     }
-  }catch(e){ /* lỗi mạng — bỏ qua, thử lại ở vòng đồng bộ 90s kế tiếp */ }
+  }catch(e){ /* lỗi mạng - bỏ qua, thử lại ở vòng đồng bộ 90s kế tiếp */ }
   finally{ _versionCheckInFlight = false; }
 }
 const DEFAULT_ASGN = ['Lê Ngọc Huy','Trọng Trung','Trung Kiên','Nguyên'];
-const DEFAULT_DEPTS = ['Kinh doanh','Kế toán – Tài chính','Nhân sự','Vận hành','Ban Giám đốc','Marketing – Truyền thông','Kho – Logistics','Khác'];
+const DEFAULT_DEPTS = ['Kinh doanh','Kế toán - Tài chính','Nhân sự','Vận hành','Ban Giám đốc','Marketing - Truyền thông','Kho - Logistics','Khác'];
 
 const getGasUrl    = () => localStorage.getItem(KEY_GAS)   || DEFAULT_GAS;
 const getAssignees = () => { try { return JSON.parse(localStorage.getItem(KEY_ASGN)||'null')||DEFAULT_ASGN; } catch(e) { return DEFAULT_ASGN; } };
@@ -1079,11 +1079,11 @@ const getDepts     = () => { try { return JSON.parse(localStorage.getItem(KEY_DE
 
 // ── Phân quyền ────────────────────────────────────────────────
 // ── Hệ thống vai trò động ─────────────────────────────────────
-// Vai trò gốc (không xóa được) — 2 quản lý/trưởng nhóm + 3 cấp (Thực tập sinh/Tập sự/Nhân
+// Vai trò gốc (không xóa được) - 2 quản lý/trưởng nhóm + 3 cấp (Thực tập sinh/Tập sự/Nhân
 // viên) cho từng vị trí (Thiết kế/Media/CSKH/AI/Phần mềm/Xây kênh), khớp đúng cách phòng
-// Marketing – Truyền thông tổ chức nhân sự theo giai đoạn (xem sheet danh sách phòng).
+// Marketing - Truyền thông tổ chức nhân sự theo giai đoạn (xem sheet danh sách phòng).
 // Đây chỉ là giá trị mặc định để seed sheet Roles lần đầu + fallback khi chưa fetch
-// xong — nguồn thật (kể cả vai trò tuỳ chỉnh) nằm ở server, xem getAllRoles()/loadRoles().
+// xong - nguồn thật (kể cả vai trò tuỳ chỉnh) nằm ở server, xem getAllRoles()/loadRoles().
 const BUILTIN_ROLES = [
   { id:'admin',           label:'Quản trị viên',        icon:'🔑', permLevel:'admin'    },
   { id:'leader_thiet_ke', label:'Trưởng nhóm Thiết Kế', icon:'👑', permLevel:'leader'   },
@@ -1123,7 +1123,7 @@ const PERM_LEVELS = {
 
 // Lấy danh sách tất cả vai trò (gốc đã chỉnh + custom)
 // Nguồn dữ liệu vai trò giờ là sheet Roles phía server (load qua loadRoles() khi
-// đăng nhập) — đồng bộ mọi máy, không còn lệch giữa các trình duyệt như trước.
+// đăng nhập) - đồng bộ mọi máy, không còn lệch giữa các trình duyệt như trước.
 // BUILTIN_ROLES chỉ còn dùng làm fallback khi chưa fetch xong / GAS lỗi, và làm
 // giá trị mặc định cho tính năng "hoàn tác về mặc định" (resetRole).
 function getAllRoles() {
@@ -1150,7 +1150,7 @@ function getRolePerm(id) {
 const ROLE_LABELS = new Proxy({}, { get: (_,id) => getRoleLabel(id) });
 const ROLE_PERMS  = new Proxy({}, { get: (_,id) => getRolePerm(id) });
 // Quyền hiệu lực = mặc định theo vai trò, ĐÈ bởi override riêng của từng người dùng
-// (currentUser.permOverrides — chỉ ghi đè đúng key có mặt, key nào không có thì giữ
+// (currentUser.permOverrides - chỉ ghi đè đúng key có mặt, key nào không có thì giữ
 // nguyên mặc định vai trò). Theo yêu cầu: cấu hình theo từng người, không theo vai trò.
 function perm(){
   const base = getRolePerm(currentUser?.role || 'employee');
@@ -1158,7 +1158,7 @@ function perm(){
   return { ...base, ...ov };
 }
 // null = không giới hạn (xem được mọi hạng mục). Mảng rỗng coi như null (tránh cấu
-// hình lỡ tay ẩn hết mọi thứ) — phải có ít nhất 1 mục mới thực sự giới hạn.
+// hình lỡ tay ẩn hết mọi thứ) - phải có ít nhất 1 mục mới thực sự giới hạn.
 function getAllowedTypes(){
   const t = currentUser?.allowedTypes;
   return (Array.isArray(t) && t.length) ? t : null;
@@ -1166,29 +1166,29 @@ function getAllowedTypes(){
 
 let currentUser = null; // { id, username, displayName, role, dept }
 let allUsers    = [];   // cache từ GAS
-let authToken   = null; // session token trả về khi loginUser — GAS bắt buộc kèm token này
+let authToken   = null; // session token trả về khi loginUser - GAS bắt buộc kèm token này
                          // cho mọi action ghi/xoá (trước đây API mở, ai biết URL cũng gọi
                          // thẳng được không cần đăng nhập).
 // null = chưa fetch xong, dùng tạm BUILTIN_ROLES (fallback trong getAllRoles()). Khai báo
 // sớm ở đây (không phải gần loadRoles() bên dưới) vì restoreSession() có thể gọi thẳng
 // afterLogin() → applyRoleUI() → getAllRoles() NGAY LÚC SCRIPT ĐANG CHẠY DỞ (session cũ tự
-// khôi phục) — nếu để let này ở dưới, getAllRoles() sẽ đọc biến lúc còn trong temporal dead
+// khôi phục) - nếu để let này ở dưới, getAllRoles() sẽ đọc biến lúc còn trong temporal dead
 // zone, ném ReferenceError, làm treo cả trang ở "Đang tải..." (chỉ ai có session cũ mới
 // dính, đăng nhập lại tay thì không sao vì lúc đó script đã chạy xong hết rồi).
 let _serverRoles = null;
 // 2 biến dưới đây CŨNG bị đúng lỗi temporal-dead-zone y hệt _serverRoles ở trên (phát hiện
-// qua console thật lúc kiểm tra trước go-live) — restoreSession() gọi afterLogin() rồi
+// qua console thật lúc kiểm tra trước go-live) - restoreSession() gọi afterLogin() rồi
 // loadAll() chạy đồng bộ tới tận _loadContentTasks()/_periodicContentSync() lúc script còn
 // đang parse dở, đọc phải các hằng/biến này TRƯỚC khi khai báo gốc (nằm tuốt cuối file)
 // kịp chạy. Khai báo sớm ở đây, xoá bản khai báo cũ bên dưới thay vì để 2 nơi.
 let _contentSyncInterval = null;
-// Trang Content đã chuyển từ Supabase sang Cloudflare KV (qua Pages Function /api/kv) —
+// Trang Content đã chuyển từ Supabase sang Cloudflare KV (qua Pages Function /api/kv) -
 // xem Content-Da-kenh-1-file.html, phát hiện 2026-08-11 (Supabase cũ bị khoá quota, người
 // viết trang Content chuyển hẳn sang chỗ khác chứ không đợi Supabase mở lại). Format response
 // {value:...} và cấu trúc key (content-plan-tasks-v2--<board>...) giữ nguyên như cũ, chỉ đổi
 // nơi gọi + bỏ luôn apikey/Authorization (Cloudflare KV qua Pages Function không cần khóa).
 const _CT_API_BASE='https://content-marketing.pages.dev/api/kv';
-// Cùng lý do TDZ ở trên — mọi hằng Supabase/Content dùng bởi _loadContentTasks()/
+// Cùng lý do TDZ ở trên - mọi hằng Supabase/Content dùng bởi _loadContentTasks()/
 // _loadContentOrders()/_loadLichTT() (chạy đồng bộ từ restoreSession→afterLogin→loadAll)
 // đều phải khai báo TRƯỚC vị trí restoreSession() trong file, dù để tự nhiên (không cố ý)
 // nằm ở cuối file lúc viết thêm tính năng sau này.
@@ -1205,7 +1205,7 @@ const CONTENT_APP_URL='https://content-marketing.pages.dev/';
 const _LC_TASK_STATUS_REVERSE={'chua-lam':'Lên kế hoạch','dang-xu-ly':'Đang soạn','hoan-thanh':'Đã đăng','huy':'Huỷ'};
 
 // Tự động gắn token vào mọi request POST tới GAS (trừ loginUser) ở tầng fetch,
-// thay vì sửa từng lời gọi rải rác trong file — tránh bỏ sót. Nếu GAS báo phiên
+// thay vì sửa từng lời gọi rải rác trong file - tránh bỏ sót. Nếu GAS báo phiên
 // hết hạn/tài khoản bị khoá thì tự đăng xuất và báo cho người dùng biết.
 (function _installAuthFetchWrapper(){
   const _nativeFetch = window.fetch.bind(window);
@@ -1288,22 +1288,22 @@ const KEY_INTERNAL = 'midu_internal_tasks';
 const KEY_CONTENT_HIDDEN = 'midu_content_hidden'; // IDs ẩn/xóa
 const KEY_CO_CACHE = 'midu_content_orders_cache';
 const KEY_LTT_CACHE = 'midu_lichtt_cache';
-const KEY_FO_CACHE = 'midu_free_orders_cache'; // Task #143 — order "ngoài content fanpage"
+const KEY_FO_CACHE = 'midu_free_orders_cache'; // Task #143 - order "ngoài content fanpage"
 let internalTasks  = [];
 let contentTasks   = []; // live từ Supabase, không lưu localStorage
 let contentOrders  = []; // orders từ lịch content Oanh (content-plan-orders-v1)
-let lichTTOrders   = []; // order Lịch T.Thông — sheet riêng (LICH_TT_SHEET_ID qua GAS), tách khỏi sheet Orders
-let freeOrders     = []; // Task #143 — order "ngoài content fanpage" từ trang /order/ (kho KV riêng)
+let lichTTOrders   = []; // order Lịch T.Thông - sheet riêng (LICH_TT_SHEET_ID qua GAS), tách khỏi sheet Orders
+let freeOrders     = []; // Task #143 - order "ngoài content fanpage" từ trang /order/ (kho KV riêng)
 let _contentChannelMap = {}; // { 'ch-menaq7': 'Fanpage Midu MenaQ7', ... }
 function _loadInternal(){
   try{internalTasks=JSON.parse(localStorage.getItem(KEY_INTERNAL)||'[]');}catch(e){internalTasks=[];}
   // Xóa các task cũ từ lịch content (đã chuyển sang contentTasks)
   internalTasks=internalTasks.filter(t=>!t._fromContent);
   _saveInternal();
-  // Sao lưu bù cho việc nội bộ đã tạo TỪ TRƯỚC khi có tính năng mirror (Task #75) — trước
+  // Sao lưu bù cho việc nội bộ đã tạo TỪ TRƯỚC khi có tính năng mirror (Task #75) - trước
   // đây chỉ mirror lúc tạo/sửa mới, nên việc cũ chưa từng đụng tới sẽ không bao giờ được ghi
   // vào sheet Orders nếu không quét lại mỗi lần tải trang. KHÔNG gọi mirror ở đây nữa (Task
-  // #80) — hàm này chạy ngay lúc parse script, trước khi có dữ liệu thật từ getOrders
+  // #80) - hàm này chạy ngay lúc parse script, trước khi có dữ liệu thật từ getOrders
   // (_sheetOrderIds rỗng), mirror lúc này sẽ không chống trùng được gì. Việc quét-bù được
   // dời sang loadAll() ngay sau khi _sheetOrderIds đã có dữ liệu thật từ sheet.
 }
@@ -1321,7 +1321,7 @@ function _newInternal(data){
     priority:data.priority||priorityConfig.find(p=>p.isDefault)?.id||'trung-binh',
     createdAt:new Date().toLocaleString('vi-VN',{hour12:false}),
     createdBy:currentUser?.displayName||'',
-    type:'internal', department:'Marketing – Truyền thông'
+    type:'internal', department:'Marketing - Truyền thông'
   };
   internalTasks.push(t); _saveInternal(); _mirrorOrderToSheet(t); return t;
 }
@@ -1336,7 +1336,7 @@ async function _updateInternal(id,fields){
       ov={id,_internal:true,_fromContentOrder:true,_contentOrderId:co._contentOrderId,
           title:co.title,assignedTo:co.assignedTo,deadline:co.deadline,deadlineTime:co.deadlineTime,
           plannedDate:co.deadline,status:co.status,linkResult:co.linkResult||'',
-          adminNote:co.adminNote,priority:co.priority,type:_LC_TO_GAS[co._rawType]||'khac',department:'Marketing – Truyền thông',
+          adminNote:co.adminNote,priority:co.priority,type:_LC_TO_GAS[co._rawType]||'khac',department:'Marketing - Truyền thông',
           createdBy:co.createdBy,_feedbackAt:'',completedBy:'',resultBy:''};
       internalTasks.push(ov);
     }
@@ -1345,14 +1345,14 @@ async function _updateInternal(id,fields){
       if(fields.linkResult&&!ov.resultBy){fields.resultBy=currentUser?.displayName||'Admin';fields.resultAt=new Date().toLocaleString('vi-VN',{hour12:false});}
       if(!fields.linkResult){fields.completedAt='';fields.resultBy='';fields.resultAt='';}
     }
-    // Bắt buộc phải có Link kết quả mới cho chuyển "Hoàn thành" — đồng bộ quy tắc với
+    // Bắt buộc phải có Link kết quả mới cho chuyển "Hoàn thành" - đồng bộ quy tắc với
     // saveRow/saveEdit (Task #138 phát hiện: đường tắt intUpdateStatus/_saveLcCard/modal
     // sửa việc nội bộ gọi thẳng _updateInternal, chưa hề có guard này). Không áp dụng cho
     // _autoCompleteFeedback24h() vì hàm đó chỉ tự đóng việc đã có sẵn Link kết quả từ trước
-    // (đã ở trạng thái "Chờ feedback" — điều kiện để vào đó đã bắt buộc có Link kết quả).
+    // (đã ở trạng thái "Chờ feedback" - điều kiện để vào đó đã bắt buộc có Link kết quả).
     const _effLr = ('linkResult' in fields) ? fields.linkResult : (ov.linkResult||co.linkResult||'');
     if((fields.status||co.status)==='hoan-thanh' && !String(_effLr||'').trim()){
-      showToast('❌ Cần điền Kết quả trước khi chuyển sang Hoàn thành — nếu không có link thì ghi \'Đã xong\'/\'Đã làm\'','error');
+      showToast('❌ Cần điền Kết quả trước khi chuyển sang Hoàn thành - nếu không có link thì ghi \'Đã xong\'/\'Đã làm\'','error');
       return;
     }
     // 1. Có người phân công + chưa làm → dang-xu-ly
@@ -1375,7 +1375,7 @@ async function _updateInternal(id,fields){
     const lcStatus=({'chua-lam':'Chưa làm','dang-xu-ly':'Đang làm','feedback':'Chờ feedback','hoan-thanh':'Hoàn thành'})[co.status]||'Chưa làm';
     _writeBackContentOrder(co._contentOrderId, co.linkResult||'', lcStatus, co._ws);
     _mirrorOrderToSheet(co); // nếu chưa từng mirror thì ghi mới; nếu rồi thì no-op (đã có guard trong hàm)
-    // Task #135: chờ phản hồi GAS (đã khoá LockService phía server) trước khi bắn tin — nếu
+    // Task #135: chờ phản hồi GAS (đã khoá LockService phía server) trước khi bắn tin - nếu
     // máy khác đã ghi Hoàn thành trước (alreadyDone:true) thì KHÔNG bắn tin trùng nữa.
     const _mres = await _mirrorUpdateSheet(co.id, fields);
     if(fields.status && fields.status!==oldCoStatus && !(_mres && _mres.alreadyDone)) _notifyZaloStatusChange(co, fields.status);
@@ -1391,10 +1391,10 @@ async function _updateInternal(id,fields){
     }
   }
   // Bắt buộc phải có Link kết quả mới cho chuyển "Hoàn thành" (xem giải thích ở nhánh co
-  // phía trên, Task #138) — áp dụng chung cho việc nội bộ thuần (không phải Content Order).
+  // phía trên, Task #138) - áp dụng chung cho việc nội bộ thuần (không phải Content Order).
   const _effLrT = ('linkResult' in fields) ? fields.linkResult : (t.linkResult||'');
   if((fields.status||t.status)==='hoan-thanh' && !String(_effLrT||'').trim()){
-    showToast('❌ Cần điền Kết quả trước khi chuyển sang Hoàn thành — nếu không có link thì ghi \'Đã xong\'/\'Đã làm\'','error');
+    showToast('❌ Cần điền Kết quả trước khi chuyển sang Hoàn thành - nếu không có link thì ghi \'Đã xong\'/\'Đã làm\'','error');
     return;
   }
   if(fields.status==='feedback'&&!t._feedbackAt) fields._feedbackAt=new Date().toISOString();
@@ -1444,7 +1444,7 @@ const DEFAULT_FORM_SCHEMA = {
     { id:'d_objective',  label:'Mục tiêu / Tên nội dung video', type:'text',     placeholder:'VD: Video sản phẩm 360mcg, Hướng dẫn tập luyện...', span:2 },
     { id:'d_script',     label:'Kịch bản chi tiết',             type:'textarea', placeholder:'Viết kịch bản hoặc dán link file/NAS...', span:2, rows:4 },
     { id:'d_duration',   label:'Thời lượng dự kiến',            type:'text',     placeholder:'VD: 30s, 60s, 2 phút', span:1 },
-    { id:'d_voice',      label:'Yêu cầu giọng đọc',             type:'text',     placeholder:'VD: Nữ – nhẹ nhàng, Nam – chuyên nghiệp', span:1 },
+    { id:'d_voice',      label:'Yêu cầu giọng đọc',             type:'text',     placeholder:'VD: Nữ - nhẹ nhàng, Nam - chuyên nghiệp', span:1 },
     { id:'d_ref_video',  label:'Link video tham khảo',          type:'url',      placeholder:'https://...', span:2 },
     { id:'d_note_video', label:'Lưu ý thêm',                    type:'textarea', placeholder:'Yêu cầu về hình ảnh, âm nhạc, hiệu ứng...', span:2 },
   ],
@@ -1493,13 +1493,13 @@ let dynamicSchema = {};
 let formSchema    = {};
 let allOrders     = [];
 // Dòng "Sao lưu tự động/bù" (Task #75/#77) là bản backup của Content Order/Task/Internal
-// Task đã hiển thị sẵn từ nguồn gốc (Supabase/localStorage) — phải loại khỏi allOrders
+// Task đã hiển thị sẵn từ nguồn gốc (Supabase/localStorage) - phải loại khỏi allOrders
 // ngay khi gán, nếu không sẽ hiện trùng 2 lần trên list lẫn báo cáo/CSV/Firebase sync.
 const _isMirrorRow = o => /^Sao lưu/.test(o?.note||'');
-// Toàn bộ ID hiện có trong sheet (bao gồm cả dòng mirror), lấy từ getOrders — nguồn sự thật
-// DÙNG CHUNG cho mọi trình duyệt, khác với KEY_MIRRORED_IDS (localStorage — chỉ máy này biết).
+// Toàn bộ ID hiện có trong sheet (bao gồm cả dòng mirror), lấy từ getOrders - nguồn sự thật
+// DÙNG CHUNG cho mọi trình duyệt, khác với KEY_MIRRORED_IDS (localStorage - chỉ máy này biết).
 // Task #80: nếu chỉ dựa vào KEY_MIRRORED_IDS, 1 người mở admin.html trên máy/trình duyệt khác
-// (hoặc xoá dữ liệu trình duyệt) sẽ tưởng chưa mirror và ghi trùng lại toàn bộ — đã xảy ra
+// (hoặc xoá dữ liệu trình duyệt) sẽ tưởng chưa mirror và ghi trùng lại toàn bộ - đã xảy ra
 // thật (60 dòng → 196 dòng, có ID lặp tới 6 lần). _sheetOrderIds giúp mọi trình duyệt đều
 // thấy được dòng do trình duyệt KHÁC đã ghi, không chỉ dòng do chính nó ghi.
 let _sheetOrderIds = new Set();
@@ -1523,10 +1523,10 @@ function fmtDate(d) {
   return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
 }
 function fmt(val, time=true) {
-  if (!val) return '–';
+  if (!val) return '-';
   const s = String(val);
   if (/^\d{2}\/\d{2}\/\d{4}/.test(s)) return time ? s : s.slice(0,10);
-  const d = new Date(s); if (isNaN(d)) return s || '–';
+  const d = new Date(s); if (isNaN(d)) return s || '-';
   const p = n => String(n).padStart(2,'0');
   const date = `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}`;
   return time ? `${date} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}` : date;
@@ -1550,7 +1550,7 @@ function parseDl(o) {
   // Fallback: để trình duyệt parse (xử lý "Thu Jun 26 2026..." từ GAS cũ)
   const d = new Date(raw); return isNaN(d) ? null : d;
 }
-// Dùng để so sánh "hoàn thành nhưng trễ" (completedAt so với deadline) — port từ tracker.html.
+// Dùng để so sánh "hoàn thành nhưng trễ" (completedAt so với deadline) - port từ tracker.html.
 function parseCompleted(val) {
   if (!val) return null;
   const s = String(val).trim();
@@ -1561,9 +1561,9 @@ function parseCompleted(val) {
 
 // ── Auth ───────────────────────────────────────────────────────
 // Dùng localStorage (chia sẻ được giữa mọi tab/cửa sổ cùng trình duyệt), KHÔNG dùng
-// sessionStorage (chỉ sống trong đúng 1 tab) — trước đây dùng sessionStorage khiến bấm
+// sessionStorage (chỉ sống trong đúng 1 tab) - trước đây dùng sessionStorage khiến bấm
 // link từ Zalo (mở tab mới) luôn bắt đăng nhập lại dù tab khác đang đăng nhập sẵn, mâu
-// thuẫn với phiên đăng nhập có hạn 7 ngày phía server (Sessions sheet) — phát hiện
+// thuẫn với phiên đăng nhập có hạn 7 ngày phía server (Sessions sheet) - phát hiện
 // 2026-08-12, sessionStorage còn tự mất khi đóng hẳn trình duyệt, phá luôn ý đồ 7 ngày đó.
 function _saveSession() {
   localStorage.setItem('midu_mkt_session', JSON.stringify({ user: currentUser, token: authToken }));
@@ -1612,7 +1612,7 @@ async function afterLogin() {
   if (sg) { sg.value = getGasUrl(); }
   const sd = document.getElementById('s-depts');
   if (sd) { sd.value = getDepts().join('\n'); }
-  // Vai trò/quyền giờ lấy từ server (sheet Roles) — KHÔNG await ở đây, chặn cả trang chờ
+  // Vai trò/quyền giờ lấy từ server (sheet Roles) - KHÔNG await ở đây, chặn cả trang chờ
   // xong 1 lượt gọi GAS riêng mới bắt đầu tải đơn hàng (làm chậm hẳn tốc độ mở trang).
   // applyRoleUI() dùng fallback BUILTIN_ROLES ngay lập tức, chạy lại lần 2 khi có dữ liệu
   // server thật (chỉ khác nếu có vai trò tuỳ chỉnh/permLevel bị đổi so với mặc định).
@@ -1625,10 +1625,10 @@ async function afterLogin() {
   if(_ls) _ls.classList.add('hidden');
   if(_li) _li.classList.remove('hidden');
   loadAll();
-  // Cần allUsers cho bộ lọc "Phụ trách" (data-viewall-only) — không chỉ admin (canUserMgmt) mới
+  // Cần allUsers cho bộ lọc "Phụ trách" (data-viewall-only) - không chỉ admin (canUserMgmt) mới
   // cần, leader cũng xem được bộ lọc này (viewAll:true) nên phải tải cho cả 2, không thì
   // getAssignableUsers() rơi về cache localStorage cụt (2026-08-18, phản hồi leader chỉ thấy
-  // đúng 1-2 tên thay vì đủ danh sách). Vẽ lại chip NGAY khi tải xong — trước đó loadAllUsers()
+  // đúng 1-2 tên thay vì đủ danh sách). Vẽ lại chip NGAY khi tải xong - trước đó loadAllUsers()
   // chạy nền không ai đợi, chip build ở loadAll() có thể chạy trước/sau nó tuỳ mạng nhanh chậm,
   // nên lúc hiện đủ tên lúc không (phản hồi "load hơi chậm, lần 2 không hiện").
   if (perm().viewAll) loadAllUsers().then(buildAssigneeChips);
@@ -1642,7 +1642,7 @@ function applyRoleUI() {
   document.querySelectorAll('[data-admin-only]').forEach(el => {
     el.style.display = p.canSettings ? '' : 'none';
   });
-  // Bộ lọc "Phụ trách" — chỉ vai trò xem được tất cả (admin/leader) mới cần, xem giải thích ở HTML.
+  // Bộ lọc "Phụ trách" - chỉ vai trò xem được tất cả (admin/leader) mới cần, xem giải thích ở HTML.
   document.querySelectorAll('[data-viewall-only]').forEach(el => {
     el.style.display = p.viewAll ? '' : 'none';
   });
@@ -1671,7 +1671,7 @@ function doLogout() {
 
 // ── Tự đổi mật khẩu (ai đăng nhập cũng dùng được, không cần quyền admin) ──────
 // Mật khẩu được GAS hash (SHA-256) trước khi lưu vào sheet Users, action getUsers
-// không trả về hash — xem hashPw()/getUsersData() trong MIDU_MKT_Script.gs.
+// không trả về hash - xem hashPw()/getUsersData() trong MIDU_MKT_Script.gs.
 function openChangePassword(){
   document.getElementById('cp-old').value='';
   document.getElementById('cp-new').value='';
@@ -1707,9 +1707,9 @@ async function submitChangePassword(){
 
 // ── Tách việc bằng AI (Gemini, qua GAS) ────────────────────────
 // Brief dự án tổng hợp (VD từ 1Office) → AI gợi ý tách thành các đầu việc riêng,
-// admin xem lại/sửa trước khi tạo hàng loạt — KHÔNG bao giờ tự động tạo thẳng.
+// admin xem lại/sửa trước khi tạo hàng loạt - KHÔNG bao giờ tự động tạo thẳng.
 let _aiTasks = [];
-// ID của order "Dự án tổng hợp" gốc đang tách (null = mở tay, không gắn với order nào) —
+// ID của order "Dự án tổng hợp" gốc đang tách (null = mở tay, không gắn với order nào) -
 // dùng để tự đánh dấu "đã tách xong" (status hoàn thành) sau khi tạo việc con thành công,
 // để banner "chưa tách việc" không còn đếm nó nữa.
 let _aiSourceOrderId = null;
@@ -1724,13 +1724,13 @@ function openAiSplit(){
   document.getElementById('ai-split-modal').classList.remove('hidden');
 }
 function closeAiSplit(){ document.getElementById('ai-split-modal').classList.add('hidden'); }
-// Mở modal AI split đã điền sẵn từ 1 order loại "Dự án tổng hợp" (order.html gửi lên) —
+// Mở modal AI split đã điền sẵn từ 1 order loại "Dự án tổng hợp" (order.html gửi lên) -
 // đỡ phải copy/dán lại brief thủ công.
 function openAiSplitFromOrder(orderId){
   const o=allOrders.find(x=>x.id===orderId); if(!o) return;
   openAiSplit();
   _aiSourceOrderId=orderId;
-  // Nếu order gốc chưa có Mã dự án (người gửi bỏ trống lúc order.html) — tự sinh 1 mã từ
+  // Nếu order gốc chưa có Mã dự án (người gửi bỏ trống lúc order.html) - tự sinh 1 mã từ
   // chính ID order đó, và ghi lại luôn vào order gốc. Không làm vậy thì các việc con tách
   // ra sẽ không có gì chung để nhóm lại, "tách rời" khỏi dự án gốc (đã xảy ra thật).
   const pc = o.projectCode || ('PJ-'+o.id);
@@ -1743,14 +1743,14 @@ function openAiSplitFromOrder(orderId){
   document.getElementById('ai-brief').value=o.d_desc||'';
   closeAiPendingList();
 }
-// Danh sách dự án tổng hợp chưa tách việc — mở từ banner cảnh báo.
+// Danh sách dự án tổng hợp chưa tách việc - mở từ banner cảnh báo.
 function openAiPendingList(){
   const pending=_getPendingProjectOrders();
   document.getElementById('ai-pending-list').innerHTML = pending.length ? pending.map(o=>`
     <div class="ocard p-3" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <div style="flex:1;min-width:180px">
         <div class="font-bold text-sm" style="color:var(--atext)">${o.projectName||'Không tên'}</div>
-        <div class="text-xs mt-0.5" style="color:var(--atext3)">${o.requester||'–'} · ${fmt(o.submittedAt,false)}${o.projectCode?' · 📁 '+o.projectCode:''}</div>
+        <div class="text-xs mt-0.5" style="color:var(--atext3)">${o.requester||'-'} · ${fmt(o.submittedAt,false)}${o.projectCode?' · 📁 '+o.projectCode:''}</div>
       </div>
       <button type="button" onclick="openAiSplitFromOrder('${o.id}')" class="btn btn-primary flex-shrink-0">🤖 Tách việc</button>
     </div>`).join('') : '<p class="text-sm text-center py-6" style="color:var(--atext3)">Không còn dự án nào chưa tách việc</p>';
@@ -1761,9 +1761,9 @@ function _aiBackToInput(){
   document.getElementById('ai-split-input-step').classList.remove('hidden');
   document.getElementById('ai-split-review-step').classList.add('hidden');
 }
-// Gợi ý người phụ trách theo loại việc — dựa vào vai trò (đúng vị trí, bất kỳ cấp nào:
+// Gợi ý người phụ trách theo loại việc - dựa vào vai trò (đúng vị trí, bất kỳ cấp nào:
 // Thực tập sinh/Tập sự/Nhân viên) + loại trừ người đã nghỉ việc (active:false) + ưu tiên
-// người đang có ÍT việc chưa xong nhất (đỡ bận nhất). Chỉ là GỢI Ý — vẫn sửa được ở bước
+// người đang có ÍT việc chưa xong nhất (đỡ bận nhất). Chỉ là GỢI Ý - vẫn sửa được ở bước
 // xem lại trước khi tạo, không tự động gán cứng.
 const _TYPE_TO_POSITIONS = {
   'thiet-ke': ['thiet_ke'],
@@ -1775,7 +1775,7 @@ function _suggestAssignee(type){
   const positions = _TYPE_TO_POSITIONS[type];
   if(!positions || !positions.length || !allUsers.length) return '';
   const candidates = allUsers.filter(u=>{
-    if(u.active===false) return false; // đã nghỉ việc — loại luôn
+    if(u.active===false) return false; // đã nghỉ việc - loại luôn
     const pos = (u.role||'').replace(/^(ts_|tapsu_|nv_)/,'');
     return positions.includes(pos);
   });
@@ -1840,10 +1840,10 @@ async function confirmAiCreate(){
   const projectCode = document.getElementById('ai-projectcode').value.trim();
   const requester = document.getElementById('ai-requester').value.trim() || currentUser?.displayName || 'Admin';
   // Kế thừa đúng phòng ban thật của order "Dự án tổng hợp" gốc (nếu tách từ 1 order cụ thể)
-  // — trước đây gán cứng "Marketing – Truyền thông" cho MỌI việc con, sai với thực tế nếu
+  // - trước đây gán cứng "Marketing - Truyền thông" cho MỌI việc con, sai với thực tế nếu
   // dự án đến từ phòng ban khác (VD "Ban Đào tạo").
   const sourceOrder = _aiSourceOrderId ? allOrders.find(x=>x.id===_aiSourceOrderId) : null;
-  const department = sourceOrder?.department || 'Marketing – Truyền thông';
+  const department = sourceOrder?.department || 'Marketing - Truyền thông';
   const toCreate = _aiTasks.filter(t=>t._include && t.title.trim());
   const errEl = document.getElementById('ai-create-err');
   const btn = document.getElementById('ai-create-btn');
@@ -1863,7 +1863,7 @@ async function confirmAiCreate(){
         submittedAt:new Date().toLocaleString('vi-VN',{hour12:false}),
         adminNote:'Tạo từ AI tách việc · nguồn: '+requester,
       };
-      // Dùng submitOrders (không phải addOrder) — GAS tự định tuyến đúng sheet theo loại:
+      // Dùng submitOrders (không phải addOrder) - GAS tự định tuyến đúng sheet theo loại:
       // "lich-truyen-thong" ghi vào sheet Lịch T.Thông riêng, còn lại ghi vào sheet Orders.
       // addOrder luôn ghi thẳng vào Orders bất kể loại, nên trước đây nếu AI gợi ý việc con
       // là "lich-truyen-thong" sẽ bị ghi nhầm sheet.
@@ -1873,7 +1873,7 @@ async function confirmAiCreate(){
     await new Promise(r=>setTimeout(r,250)); // tuần tự, tránh vượt gioi han thuc thi dong thoi cua GAS (bai hoc Task #77)
   }
   // Đánh dấu order "Dự án tổng hợp" gốc là đã tách xong (nếu tách từ 1 order cụ thể, không
-  // phải mở tay) — để banner "chưa tách việc" không đếm nó nữa.
+  // phải mở tay) - để banner "chưa tách việc" không đếm nó nữa.
   if(_aiSourceOrderId && ok>0){
     try{
       await fetch(getGasUrl(), { method:'POST', body:JSON.stringify({ action:'updateOrder', id:_aiSourceOrderId,
@@ -1888,7 +1888,7 @@ async function confirmAiCreate(){
 
 // ── Data ───────────────────────────────────────────────────────
 function showCached() {
-  // Load cache ngay — không cần network
+  // Load cache ngay - không cần network
   try {
     const cached = JSON.parse(localStorage.getItem(KEY_CACHE)||'null');
     if (cached?.orders?.length) {
@@ -1921,9 +1921,9 @@ function showCached() {
 }
 
 async function loadAll(notify=false) {
-  // Kick off GAS (slow) without blocking — Content (Cloudflare KV) renders first.
+  // Kick off GAS (slow) without blocking - Content (Cloudflare KV) renders first.
   // _loadLichTT() cũng qua GAS (chậm như getOrders/getFormSchema) nên phải gộp vào đúng
-  // nhóm "chạy nền" này — trước đây bị để chung với _loadContentTasks/_loadContentOrders
+  // nhóm "chạy nền" này - trước đây bị để chung với _loadContentTasks/_loadContentOrders
   // (Cloudflare KV, nhanh), khiến lần hiển thị ĐẦU TIÊN bị kẹt chờ GAS dù comment đã ghi
   // rõ ý định ngược lại (phát hiện lúc kiểm tra tốc độ tải trang, 2026-08-12).
   const gasOrders = fetch(`${getGasUrl()}?action=getOrders`, {signal:AbortSignal.timeout(15000)}).then(r=>r.json()).catch(()=>null);
@@ -1931,7 +1931,7 @@ async function loadAll(notify=false) {
   const lichTT = _loadLichTT().catch(e=>console.warn('[loadAll] LichTT:', e.message));
   // Load Content (Cloudflare KV, nhanh) và render ngay. Channels/Tasks/Orders chạy SONG SONG
   // hoàn toàn (trước đây chờ channels xong hẳn mới bắt đầu tasks/orders, tốn thêm 1 lượt round-
-  // trip không cần thiết) — _loadContentTasks() tự đợi channelsPromise ngay trước bước cần tên
+  // trip không cần thiết) - _loadContentTasks() tự đợi channelsPromise ngay trước bước cần tên
   // kênh, không chặn fetch của chính nó (2026-08-18, xem giải thích ở _loadContentTasks()).
   const channelsPromise = _loadContentChannels();
   try { await Promise.all([channelsPromise, _loadContentTasks(channelsPromise), _loadContentOrders(), _loadFreeOrders()]); } catch(e) { console.warn('[loadAll] content:', e.message); }
@@ -1947,7 +1947,7 @@ async function loadAll(notify=false) {
       allOrders = _raw.filter(o=>!_isMirrorRow(o));
       if (ordRes.schema) dynamicSchema = ordRes.schema;
       try { localStorage.setItem(KEY_CACHE, JSON.stringify({orders: allOrders, schema: dynamicSchema})); } catch(e) {}
-      // Quét-bù mirror CHỈ ở đây (Task #80) — lúc này _sheetOrderIds đã có dữ liệu thật từ
+      // Quét-bù mirror CHỈ ở đây (Task #80) - lúc này _sheetOrderIds đã có dữ liệu thật từ
       // sheet (không phải rỗng như lúc _loadContentTasks/_loadContentOrders/_loadInternal
       // chạy), nên chống trùng được cả khi nhiều trình duyệt/máy khác nhau cùng mở admin.html.
       _mirrorAllSequential(contentOrders);
@@ -1967,7 +1967,7 @@ async function loadAll(notify=false) {
         }
       }
       if (fmRes.schema.assignees?.length) {
-        // Restore assignees từ GAS — luôn ghi đè để không mất khi clear cache
+        // Restore assignees từ GAS - luôn ghi đè để không mất khi clear cache
         localStorage.setItem(KEY_ASGN, JSON.stringify(fmRes.schema.assignees));
       }
       (fmRes.schema.types||[]).forEach(t=>{ TYPE_MAP[t.id] = t.icon+' '+t.label; });
@@ -1979,7 +1979,7 @@ async function loadAll(notify=false) {
     console.error('[loadAll] GAS error:', e);
     if (!allOrders.length) showToast('Lỗi tải dữ liệu: '+e.message,'error');
   }
-  _dataReady = true; // cả đơn GAS lẫn Content đã cùng ở bản mới nhất — an toàn để hiện số tổng
+  _dataReady = true; // cả đơn GAS lẫn Content đã cùng ở bản mới nhất - an toàn để hiện số tổng
   try { updateStats(); buildDeptChips(); buildTypeChips(); renderStatusChips(); buildAssigneeChips(); render(); } catch(e) { console.error('[loadAll] final render error:', e); }
   _autoCompleteFeedback24h();
   if (document.getElementById('tab-report').classList.contains('hidden') === false) {
@@ -2006,7 +2006,7 @@ function switchTab(tab) {
 }
 
 // ── TAB: ORDER ĐÃ GỬI ────────────────────────────────────────────
-// Đơn (order.html) mà CHÍNH người đang đăng nhập là người gửi — so khớp đơn giản theo
+// Đơn (order.html) mà CHÍNH người đang đăng nhập là người gửi - so khớp đơn giản theo
 // currentUser.displayName với field "requester" (ô nhập tự do lúc gửi, order.html không bắt
 // buộc đăng nhập) nên có thể lệch nếu ai gõ tên khác thường lệ, tương tự hạn chế đã ghi ở
 // _isAssignedToMe()/Task #112.
@@ -2025,16 +2025,16 @@ function renderSentOrders(){
 function _renderSentCard(o){
   const s=STATUS_MAP[o.status]||STATUS_MAP['chua-lam'];
   const dl=parseDl(o);
-  const dlStr=dl?dl.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'–';
+  const dlStr=dl?dl.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'-';
   const diff=dl?(dl-today)/86400000:null;
   const isOv=diff!==null&&diff<0&&o.status!=='hoan-thanh';
   const dlTimeStr=o.deadlineTime?` · ${o.deadlineTime}`:'';
   const dlBadge=isOv?' 🔴 TRỄ':'';
-  // "Chưa có người phân công" = assignedTo trống — kiểm tra thẳng field này thay vì suy qua
+  // "Chưa có người phân công" = assignedTo trống - kiểm tra thẳng field này thay vì suy qua
   // status (thường đi cùng nhau nhưng không chắc luôn đồng bộ) để đúng nghĩa đen yêu cầu
   // (2026-08-18, phản hồi thật "chưa thấy nút sửa khi chưa có người phân công").
   const notAssigned=!(o.assignedTo||'').trim();
-  // Nội dung chi tiết brief (mô tả/kích thước/kịch bản/link tham khảo...) — dùng LẠI đúng cách
+  // Nội dung chi tiết brief (mô tả/kích thước/kịch bản/link tham khảo...) - dùng LẠI đúng cách
   // renderCard() xây detHTML, để "Order đã gửi" không chỉ hiện tóm tắt mà xem lại được nguyên
   // nội dung đã gửi (2026-08-18, phản hồi thật "cho xem lại nội dung order đi em").
   const allFieldKeys=new Set([...Object.keys(FIELD_LABELS),...Object.keys(dynamicSchema)]);
@@ -2060,7 +2060,7 @@ function _renderSentCard(o){
       ${o.linkResult?`<div class="mt-2 pt-2 border-t" style="border-color:var(--acborder)">${_linkRowsHTML(o.linkResult,'--atext3','--atext2')}</div>`:''}
       ${notAssigned
         ?`<button type="button" onclick="openSentEdit('${o.id}')" class="btn btn-ghost mt-2" style="font-size:.72rem;padding:4px 10px">✏️ Sửa yêu cầu</button>`
-        :`<div class="text-xs mt-2 italic" style="color:var(--atext3)">Đã có người nhận xử lý${o.assignedTo?' ('+o.assignedTo+')':''} — liên hệ trực tiếp nếu cần đổi thông tin.</div>`}
+        :`<div class="text-xs mt-2 italic" style="color:var(--atext3)">Đã có người nhận xử lý${o.assignedTo?' ('+o.assignedTo+')':''} - liên hệ trực tiếp nếu cần đổi thông tin.</div>`}
     </div>
   </div>`;
 }
@@ -2074,7 +2074,7 @@ function openSentEdit(id){
   document.getElementById('se-deadlinetime').value=o.deadlineTime||'';
   document.getElementById('se-priority').innerHTML=_priorityOptions(o.priority);
   document.getElementById('se-note').value=o.note||'';
-  // Trường riêng theo loại việc — CÙNG cách openEdit() sinh #e-dynamic, dùng đúng
+  // Trường riêng theo loại việc - CÙNG cách openEdit() sinh #e-dynamic, dùng đúng
   // formSchema[o.type] để không thiếu/lệch so với form gốc lúc gửi (order.html).
   const container=document.getElementById('se-dynamic');
   container.innerHTML='';
@@ -2128,15 +2128,15 @@ function dlPriority(o) {
   return diff<0 ? 0 : diff<=3 ? 1 : 2;
 }
 // "Dự án thật" = có ĐÚNG 1 order loại "Dự án tổng hợp" gốc mang cùng projectCode đó.
-// BẮT BUỘC phải kiểm tra điều kiện này trước khi gom nhóm/hiện badge — vì field projectCode
+// BẮT BUỘC phải kiểm tra điều kiện này trước khi gom nhóm/hiện badge - vì field projectCode
 // còn bị dùng lại (từ trước, không liên quan gì tính năng dự án) để lưu NGÀY lịch content
 // (VD "2026-07-09") cho các bài Content Calendar mirror sang sheet, khiến nhiều bài đăng
 // không liên quan chỉ vì trùng ngày sẽ bị nhóm nhầm thành "1 dự án giả" nếu không chặn lại.
 function _isRealProject(projectCode){
   if(!projectCode) return false;
-  // BẮT BUỘC phải có cả order gốc (du-an-tong-hop) LẪN ít nhất 1 việc con — nếu chỉ có
+  // BẮT BUỘC phải có cả order gốc (du-an-tong-hop) LẪN ít nhất 1 việc con - nếu chỉ có
   // order gốc (VD mới mở modal Tách việc AI rồi đóng lại giữa chừng, chưa tạo việc con
-  // nào — openAiSplitFromOrder() đã ghi projectCode vào order gốc ngay lúc mở modal) thì
+  // nào - openAiSplitFromOrder() đã ghi projectCode vào order gốc ngay lúc mở modal) thì
   // không được coi là "dự án thật", nếu không khối nhóm sẽ hiện rỗng "0/0 việc" và order
   // gốc mất hẳn card/nút Sửa-Xoá bình thường của nó (đã xảy ra thật, phát hiện lúc review).
   const matching=allOrders.filter(o=>o.projectCode===projectCode);
@@ -2148,7 +2148,7 @@ function sorted(list) {
     const da=parseDl(a)||new Date('2099-01-01'), db=parseDl(b)||new Date('2099-01-01');
     return da-db;
   });
-  // Gom các việc cùng 1 dự án THẬT (projectCode) đứng liền nhau — giữ nguyên thứ tự ưu tiên
+  // Gom các việc cùng 1 dự án THẬT (projectCode) đứng liền nhau - giữ nguyên thứ tự ưu tiên
   // gốc để quyết định VỊ TRÍ của cả nhóm (đặt tại chỗ thành viên ưu tiên cao nhất xuất hiện),
   // chỉ "kéo" các thành viên còn lại của nhóm về ngay sau đó thay vì để rải rác.
   const seen=new Set(), result=[];
@@ -2170,21 +2170,21 @@ function filterByStat(type) {
   });
   updateStats(); render();
 }
-// Dùng chung bởi render() và updateStats() — để ô thống kê (Tổng/Trễ/Đang làm/Hoàn thành)
+// Dùng chung bởi render() và updateStats() - để ô thống kê (Tổng/Trễ/Đang làm/Hoàn thành)
 // luôn khớp đúng tập dữ liệu đang hiển thị bên dưới, thay vì đếm toàn bộ không lọc.
-// Nhân viên (employee) chỉ được xem việc phân công cho mình — áp dụng cho đơn GAS, Internal
+// Nhân viên (employee) chỉ được xem việc phân công cho mình - áp dụng cho đơn GAS, Internal
 // Task, VÀ Content Order/Content Task (đổi 2026-08-18, xem giải thích ở getFilteredRows()
-// — trước đây Content Order/Task cố ý cho cả team nhìn thấy hết, nay đổi theo yêu cầu thực tế).
+// - trước đây Content Order/Task cố ý cho cả team nhìn thấy hết, nay đổi theo yêu cầu thực tế).
 function _isAssignedToMe(assignedToStr){
   // Dùng _normAssignee() để quy đổi tên tắt/alias (VD "Huy AI" ghi trong Content Order/Task)
-  // về đúng tên tài khoản đầy đủ trước khi so khớp — trước đây so khớp CHÍNH XÁC từng chữ nên
+  // về đúng tên tài khoản đầy đủ trước khi so khớp - trước đây so khớp CHÍNH XÁC từng chữ nên
   // đúng người phụ trách thật (tên bị ghi tắt) vẫn không thấy được việc của chính mình (phát
   // hiện qua case Đặng Ngọc Huy/"Huy AI", 2026-08-25). _normAssignee() khai báo ở dưới trong
   // file nhưng là function hoisted nên gọi được từ đây, không lo TDZ.
   const assigned=(assignedToStr||'').split(',').map(s=>_normAssignee(s));
   return assigned.includes(_normAssignee(currentUser?.displayName||'__none__'));
 }
-// Bộ lọc "Phụ trách" (chỉ admin/leader dùng, xem data-viewall-only) — chuẩn hoá tên qua
+// Bộ lọc "Phụ trách" (chỉ admin/leader dùng, xem data-viewall-only) - chuẩn hoá tên qua
 // _normAssignee() giống hệt bảng "Theo người phụ trách" ở Báo cáo, để khớp được cả tên viết
 // tắt bên Content Task (coord) với tên tài khoản đầy đủ trong danh sách chọn.
 function _hasAssignee(assignedToStr, name){
@@ -2193,9 +2193,9 @@ function _hasAssignee(assignedToStr, name){
 }
 function getFilteredRows(){
   const kw=normVN(document.getElementById('f-kw').value);
-  // Hạng mục công việc được phép xem — cấu hình riêng theo từng người dùng (Cài đặt >
+  // Hạng mục công việc được phép xem - cấu hình riêng theo từng người dùng (Cài đặt >
   // Quản lý người dùng). null = không giới hạn. Áp dụng THÊM VÀO (không thay thế) quy
-  // tắc "chỉ xem việc của mình" của employee — cả 2 điều kiện phải đúng mới hiện ra.
+  // tắc "chỉ xem việc của mình" của employee - cả 2 điều kiện phải đúng mới hiện ra.
   const allowedTypes = getAllowedTypes();
   const baseOrders = perm().viewAll ? allOrders : allOrders.filter(o => _isAssignedToMe(o.assignedTo));
   const rows=filterByPeriod(baseOrders,currentPeriod).filter(o=>{
@@ -2215,15 +2215,15 @@ function getFilteredRows(){
   // Content Order/Content Task: TRƯỚC ĐÂY cố ý cho cả team nhìn thấy hết, không lọc theo người
   // phụ trách (nhóm Content tự quản lý bên trang của họ). Đổi theo yêu cầu thực tế (2026-08-18):
   // nhân viên đăng nhập admin.html chỉ nên thấy đúng việc phân công cho mình, GIỐNG HỆT logic
-  // đơn thường — dùng chung _isAssignedToMe() để nhất quán. Admin/leader (viewAll) không đổi gì.
+  // đơn thường - dùng chung _isAssignedToMe() để nhất quán. Admin/leader (viewAll) không đổi gì.
   const baseContentOrders = perm().viewAll ? contentOrders : contentOrders.filter(o => _isAssignedToMe(o.assignedTo));
   const baseContentTasks  = perm().viewAll ? contentTasks  : contentTasks.filter(t => _isAssignedToMe(t.assignedTo));
   const _intPeriodRange = (currentPeriod && currentPeriod!=='all') ? (currentPeriod==='custom'?customRange:getDateRange(currentPeriod)) : null;
-  // Task #143: order "ngoài content fanpage" lọc theo người phụ trách giống Content Order —
+  // Task #143: order "ngoài content fanpage" lọc theo người phụ trách giống Content Order -
   // nhân viên thường chỉ thấy việc của mình, admin/leader (viewAll) thấy hết.
   const baseFreeOrders = perm().viewAll ? freeOrders : freeOrders.filter(o => _isAssignedToMe(o.assignedTo));
   const intRows = [...baseContentOrders,...baseContentTasks,...lichTTOrders,...baseFreeOrders,...baseInternal].filter(t=>{
-    // Luôn hiện việc chưa làm/đang làm/trễ hạn dù ngoài kỳ đang chọn — khớp đúng quy tắc
+    // Luôn hiện việc chưa làm/đang làm/trễ hạn dù ngoài kỳ đang chọn - khớp đúng quy tắc
     // filterByPeriod() đang áp cho đơn GAS thường (xem hàm đó), để tab Đơn hàng và tab
     // Báo cáo không bị lệch số khi có việc Lịch Content/Nội bộ trễ hạn từ kỳ trước.
     const _tDl=parseDl({deadline:t.deadline||t.plannedDate||''});
@@ -2234,7 +2234,7 @@ function getFilteredRows(){
         if(!(_tDl>=_intPeriodRange.from && _tDl<_to)) return false;
       }
     }
-    // Internal task thường (không phải content order/task) không có _rawType — trước đây
+    // Internal task thường (không phải content order/task) không có _rawType - trước đây
     // rơi về chuỗi rỗng '' thay vì đúng type='internal' của nó, khiến chip lọc "Loại" và
     // giờ cả giới hạn hạng mục không bao giờ khớp được. Thêm t.type làm fallback cuối.
     const gasType=(t._fromContent||t._fromLichTT||t._fromFreeOrder)?t.type:(_LC_TO_GAS[t._rawType||'']||t._rawType||t.type||'');
@@ -2244,7 +2244,7 @@ function getFilteredRows(){
     if(filters.dept&&normDept(t.department)!==normDept(filters.dept)) return false;
     if(filters.status&&t.status!==filters.status) return false;
     if(filters.assignee && !_hasAssignee(t.assignedTo, filters.assignee)) return false;
-    // t.id THIẾU ở đây trước đây — nên link "?id=..." từ thông báo Zalo (dùng đúng id dạng
+    // t.id THIẾU ở đây trước đây - nên link "?id=..." từ thông báo Zalo (dùng đúng id dạng
     // "lco-<mã>" của Content Order) không bao giờ tìm ra được Content Order/Task nào, dù đúng
     // người đúng quyền đúng kỳ (phát hiện qua case thật lco-mt86qqh7y3ljth, 2026-08-25).
     if(kw&&!normVN(`${t.title||''}${t.projectName||''}${t.requester||''}${t.assignedTo||''}${t.adminNote||''}${t.department||''}${t.d_channel||''}${t._channel||''}${t.id||''}`).includes(kw)) return false;
@@ -2253,9 +2253,9 @@ function getFilteredRows(){
   return {rows, intRows};
 }
 // true khi ĐÃ có đủ cả đơn GAS (allOrders) lẫn dữ liệu Content (Supabase) trong lần tải
-// hiện tại — trước khi cả 2 nguồn về, allOrders có thể vẫn là bản cache cũ (showCached())
+// hiện tại - trước khi cả 2 nguồn về, allOrders có thể vẫn là bản cache cũ (showCached())
 // trong khi contentTasks/contentOrders đã là bản mới nhất, 2 nguồn LỆCH ĐỘ MỚI khiến tổng
-// số hiện ra 1 con số tạm rồi nhảy sang số khác vài giây sau — nhìn như "đếm sai". Giữ
+// số hiện ra 1 con số tạm rồi nhảy sang số khác vài giây sau - nhìn như "đếm sai". Giữ
 // nguyên số cũ (hoặc "…" nếu chưa từng có) cho tới khi cả 2 nguồn đã đồng bộ cùng lúc.
 let _dataReady = false;
 function updateStats() {
@@ -2271,7 +2271,7 @@ function updateStats() {
   }
   _updateAiPendingBanner();
 }
-// Dự án tổng hợp (order.html) chưa được tách việc bằng AI — dùng LUÔN allOrders (không lọc
+// Dự án tổng hợp (order.html) chưa được tách việc bằng AI - dùng LUÔN allOrders (không lọc
 // theo kỳ/phòng ban đang chọn), vì đây là việc cần chú ý ngay bất kể đang lọc gì.
 function _getPendingProjectOrders(){
   return allOrders.filter(o=>o.type==='du-an-tong-hop' && o.status!=='hoan-thanh' && o.status!=='huy');
@@ -2282,7 +2282,54 @@ function _updateAiPendingBanner(){
   document.getElementById('ai-pending-count').textContent=pending.length;
   banner.classList.toggle('hidden', pending.length===0);
 }
-// Đồng bộ với tracker.html — xem giải thích đầy đủ ở đó (link ?dept=... dạng gọn không dấu).
+// Đồng bộ với tracker.html - xem giải thích đầy đủ ở đó (link ?dept=... dạng gọn không dấu).
+// -- Khong dung gach dai tren toan bo giao dien -------------------------------
+// Yeu cau that (2026-11-30): "toan bo web va tin nhan k dung dau gach dai nhe, dung dau -".
+// Chu VIET SAN TRONG CODE da doi het roi, nhung DA SO gach dai nguoi dung nhin thay lai den tu
+// DU LIEU: do tren 934 dong sheet Orders that, co 932 dong dinh gach dai o cot phong ban, 198
+// dong o ten du an, 236 dong o ghi chu. KHONG sua du lieu goc (sua 930 dong la doi du lieu that
+// cua anh, chua ai yeu cau, lai them rui ro ghi de nham) - thay vao do quet lai CHU DA VE RA
+// man hinh roi doi gach dai thanh "-". Bo qua TEXTAREA vi noi dung trong do CHINH LA gia tri se
+// duoc luu (sua o do la am tham doi du lieu luc nguoi dung bam Luu); INPUT khong co text node
+// nen thuoc tinh value cung khong bi dung toi.
+var _LONG_DASH_RE = /[\u2013\u2014]/;
+var _dashSweeping = false;
+function _applyShortDash(root){
+  if(!root || _dashSweeping) return;
+  _dashSweeping = true;
+  try{
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        var tag = n.parentNode && n.parentNode.nodeName;
+        if(tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
+        return _LONG_DASH_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var hits = [], n;
+    while((n = w.nextNode())) hits.push(n);
+    for(var i = 0; i < hits.length; i++) hits[i].nodeValue = hits[i].nodeValue.replace(/[\u2013\u2014]/g, '-');
+  }catch(e){ console.warn('[dash]', e.message); }
+  finally{ _dashSweeping = false; }
+}
+// Quet lai moi khi DOM doi (ve lai danh sach, mo modal, hien toast...). Gom nhieu thay doi trong
+// cung 1 khung hinh roi quet 1 luot. Khong so lap vo tan: lan quet sau khong con gach dai nao de
+// doi nua nen tu dung.
+function _watchLongDash(){
+  _applyShortDash(document.body);
+  try{
+    new MutationObserver(function(){
+      if(_dashSweeping || _watchLongDash._p) return;
+      // Dung setTimeout chu KHONG dung requestAnimationFrame: rAF bi trinh duyet dung han khi
+      // tab dang an/chay nen (da test that trong trinh duyet - noi dung ve ra luc tab an khong
+      // he duoc quet, gach dai van con nguyen). setTimeout van chay trong tab an.
+      _watchLongDash._p = setTimeout(function(){
+        _watchLongDash._p = null; _applyShortDash(document.body);
+      }, 0);
+    }).observe(document.body, {childList:true, subtree:true, characterData:true});
+  }catch(e){ console.warn('[dash observer]', e.message); }
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _watchLongDash);
+else _watchLongDash();
 function normDept(s){
   let t=(s||'').trim().replace(/^(Ph[oòó]ng|Ban)\s+/i,'');
   return normVN(t).replace(/[-–—]/g,' ').replace(/\s+/g,' ').trim();
@@ -2312,11 +2359,11 @@ function buildTypeChips() {
     c.appendChild(b);
   };
   mk('', 'Tất cả');
-  // Lấy từ TYPE_MAP — tự động cập nhật khi có loại mới
+  // Lấy từ TYPE_MAP - tự động cập nhật khi có loại mới
   Object.entries(TYPE_MAP).forEach(([id, label]) => mk(id, label));
 }
 
-// Chỉ dành cho vai trò xem được tất cả (admin/leader) — nhân viên đã tự động chỉ thấy việc của
+// Chỉ dành cho vai trò xem được tất cả (admin/leader) - nhân viên đã tự động chỉ thấy việc của
 // mình nên không cần lọc thêm (xem data-viewall-only ở HTML + applyRoleUI()).
 function buildAssigneeChips() {
   const c = document.getElementById('assignee-chips'); if (!c || !perm().viewAll) return;
@@ -2329,7 +2376,7 @@ function buildAssigneeChips() {
     c.appendChild(b);
   };
   mk('', 'Tất cả');
-  // Sắp xếp theo tên (bảng chữ cái VN) — trước đó theo đúng thứ tự tạo tài khoản nên các chip
+  // Sắp xếp theo tên (bảng chữ cái VN) - trước đó theo đúng thứ tự tạo tài khoản nên các chip
   // dài/ngắn xen kẽ ngẫu nhiên, dòng chip bị so le xấu (phản hồi 2026-08-18: "hiển thị xấu,
   // chưa đều đẹp"). Sắp theo alphabet giúp dễ dò tên hơn, dù độ dài chip vẫn khác nhau tự nhiên.
   getAssignableUsers().slice().sort((a,b)=>a.localeCompare(b,'vi')).forEach(name => mk(name, name));
@@ -2341,13 +2388,13 @@ function updateListPeriodLabel() {
   let lbl = labels[currentPeriod] || '';
   if (currentPeriod === 'custom' && customRange) {
     const fmt = d => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
-    lbl = `${fmt(customRange.from)} – ${fmt(customRange.to)}`;
+    lbl = `${fmt(customRange.from)} - ${fmt(customRange.to)}`;
   }
   // Đếm giống hệt st-total (getFilteredRows: cùng bộ lọc + quyền xem) thay vì chỉ đếm
-  // riêng allOrders theo kỳ — tránh lệch với số tổng hiển thị ở KPI ngay bên dưới.
+  // riêng allOrders theo kỳ - tránh lệch với số tổng hiển thị ở KPI ngay bên dưới.
   const {rows, intRows} = getFilteredRows();
   const cnt = rows.length + intRows.length;
-  el.textContent = `${cnt} việc — ${lbl}`;
+  el.textContent = `${cnt} việc - ${lbl}`;
 }
 function setChip(el,key,val) {
   const grp=el.classList.contains('type-chip')?'.type-chip':'.status-chip';
@@ -2356,7 +2403,7 @@ function setChip(el,key,val) {
 }
 function render() {
   const {rows: filteredRows, intRows} = getFilteredRows();
-  // KHÔNG sort ở đây — allMixed bên dưới sort lại toàn bộ (gộp cả intRows) nên sort rows
+  // KHÔNG sort ở đây - allMixed bên dưới sort lại toàn bộ (gộp cả intRows) nên sort rows
   // riêng trước đó chỉ tốn công vô ích (chạy _isRealProject() O(n) cho từng item 1 lần thừa).
   let rows=filteredRows;
 
@@ -2371,7 +2418,7 @@ function render() {
   ]);
   list.innerHTML = _renderGrouped(allMixed);
 }
-// Vẽ danh sách đã sort — item nào thuộc 1 dự án THẬT sẽ được gom lại thành 1 khối chung
+// Vẽ danh sách đã sort - item nào thuộc 1 dự án THẬT sẽ được gom lại thành 1 khối chung
 // (viền vàng, 1 header tiến độ dùng chung) thay vì mỗi card hiện badge riêng lẻ. Vì
 // sorted() đã đảm bảo các thành viên cùng projectCode đứng LIỀN NHAU, chỉ cần quét tuần
 // tự và "vơ" hết 1 lượt các item liên tiếp cùng mã là đủ, không cần gom theo mã trên toàn
@@ -2396,7 +2443,7 @@ function _renderProjectGroup(projectCode, groupItems){
   const parent=groupItems.find(o=>o.type==='du-an-tong-hop');
   const subItems=groupItems.filter(o=>o.type!=='du-an-tong-hop');
   // Phòng trường hợp run liên tiếp truyền vào chỉ có mỗi order gốc, chưa có việc con nào đi
-  // kèm trong lượt này (khớp cách xử lý ở tracker.html) — rơi về vẽ như card bình thường
+  // kèm trong lượt này (khớp cách xử lý ở tracker.html) - rơi về vẽ như card bình thường
   // thay vì khối rỗng "0/N việc".
   if(!subItems.length) return groupItems.map(o=>{
     try { return o._isInt ? renderIntCard(o) : renderCard(o); }
@@ -2425,7 +2472,7 @@ function _renderProjectGroup(projectCode, groupItems){
   </div>`;
 }
 
-// % hoàn thành của cả dự án (nhóm theo projectCode) — tính "sống" từ allOrders mỗi lần
+// % hoàn thành của cả dự án (nhóm theo projectCode) - tính "sống" từ allOrders mỗi lần
 // hiển thị, không lưu sẵn, nên luôn đúng kể cả khi có việc con bị xoá/thêm sau. Loại trừ
 // chính order "Dự án tổng hợp" gốc (container, không phải 1 việc con thật) khỏi tổng đếm.
 function _getProjectStats(projectCode){
@@ -2434,8 +2481,8 @@ function _getProjectStats(projectCode){
   const done=items.filter(o=>o.status==='hoan-thanh').length;
   return {total:items.length, done, pct:items.length?Math.round(done/items.length*100):0, items};
 }
-// Tên hiển thị của dự án — luôn ưu tiên TÊN thật (lấy từ order "Dự án tổng hợp" gốc), chỉ
-// rơi về mã (projectCode) nếu không tìm thấy order gốc — mã khó nhận biết dự án nào.
+// Tên hiển thị của dự án - luôn ưu tiên TÊN thật (lấy từ order "Dự án tổng hợp" gốc), chỉ
+// rơi về mã (projectCode) nếu không tìm thấy order gốc - mã khó nhận biết dự án nào.
 function _getProjectDisplayName(projectCode){
   const parent=allOrders.find(o=>o.projectCode===projectCode && o.type==='du-an-tong-hop');
   return parent?.projectName || projectCode;
@@ -2469,13 +2516,13 @@ function closeProjectOverview(){ document.getElementById('project-overview-modal
 function renderCard(o, inGroup=false) {
   const s=STATUS_MAP[o.status]||STATUS_MAP['chua-lam'];
   const dl=parseDl(o);
-  const dlStr=dl?dl.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'–';
+  const dlStr=dl?dl.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'-';
   const diff=dl?(dl-today)/86400000:null;
   const isOv=diff!==null&&diff<0&&o.status!=='hoan-thanh';
   const isSoon=diff!==null&&diff>=0&&diff<=3&&o.status!=='hoan-thanh';
   const submitted=fmt(o.submittedAt);
   const completed=fmt(o.completedAt);
-  // "Hoàn thành nhưng trễ" — có ở tracker.html, đồng bộ lại cho admin (Task #84).
+  // "Hoàn thành nhưng trễ" - có ở tracker.html, đồng bộ lại cho admin (Task #84).
   const isLateDone = o.status==='hoan-thanh' && !!o.completedAt && !!o.deadline && (()=>{
     const cd=parseCompleted(o.completedAt); return cd&&dl&&cd>dl;
   })();
@@ -2489,7 +2536,7 @@ function renderCard(o, inGroup=false) {
   const skipFields=new Set(['clientNote','adminNote','assignedTo','linkResult','completedAt','status','id','type','submittedAt','requester','department','projectName','projectCode','deadline','priority','note']);
   const detEntries=[...allFieldKeys].filter(k=>o[k]&&!skipFields.has(k)).map(k=>[k,o[k]]);
   const isUrl=v=>/^https?:\/\//i.test(String(v));
-  // white-space:pre-line — giữ nguyên xuống dòng trong dữ liệu gốc (VD mô tả dự án dán từ
+  // white-space:pre-line - giữ nguyên xuống dòng trong dữ liệu gốc (VD mô tả dự án dán từ
   // brief nhiều dòng), mặc định trình duyệt gộp hết newline thành 1 dòng dài khó đọc.
   const detHTML=detEntries.map(([k,v])=>`<div><span style="color:var(--atext3)">${dynamicSchema[k]||FIELD_LABELS[k]||k}:</span> <span class="break-words" style="color:var(--atext2);white-space:pre-line">${isUrl(v)?`<a href="${v}" target="_blank" rel="noopener" class="text-indigo-400 underline">${escapeHtml(v)}</a>`:escapeHtml(v)}</span></div>`).join('');
   const curAssigned=(o.assignedTo||'').split(',').map(s=>s.trim()).filter(Boolean);
@@ -2498,8 +2545,8 @@ function renderCard(o, inGroup=false) {
   const msItems=assignableList.map(a=>`<div class="ms-item${curAssigned.includes(a)?' sel':''}" data-msid="${msId}" data-val="${a.replace(/"/g,'&quot;')}" onclick="msToggleItem(this,event)"><div class="ms-ck">${curAssigned.includes(a)?'✓':''}</div>${a}</div>`).join('');
   const msLabel=curAssigned.length?curAssigned.join(', '):'-- Chọn --';
   // Nếu order thuộc 1 dự án có từ 2 việc trở lên (VD tách ra từ AI, hoặc tự gán chung mã
-  // dự án) — hiện badge tiến độ tổng dự án thay cho mã dự án trơn, bấm vào xem toàn bộ.
-  // KHÔNG hiện khi card này đang được vẽ BÊN TRONG khối nhóm dự án (inGroup) — khối đó đã
+  // dự án) - hiện badge tiến độ tổng dự án thay cho mã dự án trơn, bấm vào xem toàn bộ.
+  // KHÔNG hiện khi card này đang được vẽ BÊN TRONG khối nhóm dự án (inGroup) - khối đó đã
   // có 1 header tiến độ dùng chung ở trên, hiện thêm nữa sẽ trùng lặp.
   const pjStats = (!inGroup && o.projectCode) ? _getProjectStats(o.projectCode) : null;
   const showPjBadge = pjStats && pjStats.total>1;
@@ -2507,7 +2554,7 @@ function renderCard(o, inGroup=false) {
     <div class="p-4">
       <div class="flex flex-wrap items-center gap-2 mb-1">
         <span class="meta-tag">${TYPE_MAP[o.type]||o.type}</span>
-        <span class="meta-tag">🏢 ${o.department||'–'}</span>
+        <span class="meta-tag">🏢 ${o.department||'-'}</span>
         ${o.projectCode&&!showPjBadge&&!inGroup?`<span class="meta-tag" style="background:rgba(99,102,241,.15);color:#a5b4fc">📁 ${o.projectCode}</span>`:''}
         <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:${s.bg};color:${s.color}">${s.label}</span>
         <span class="ml-auto text-xs font-mono" style="color:var(--atext3)">${o.id||''}</span>
@@ -2523,7 +2570,7 @@ function renderCard(o, inGroup=false) {
         </div>
       </div>`:''}
       <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs mb-2">
-        <div><span style="color:var(--atext3)">Người gửi: </span><span class="font-medium" style="color:var(--atext2)">${o.requester||'–'}</span></div>
+        <div><span style="color:var(--atext3)">Người gửi: </span><span class="font-medium" style="color:var(--atext2)">${o.requester||'-'}</span></div>
         <div><span style="color:var(--atext3)">Ngày gửi: </span><span style="color:var(--atext2)">${submitted}</span></div>
         <div><span style="color:var(--atext3)">Deadline: </span><span class="${dlCls}" ${!dlCls?`style="color:var(--atext2)"`:''}>${dlStr}${dlTimeStr}${dlBadge}</span></div>
         ${curAssigned.length?`<div><span style="color:var(--atext3)">Phân công: </span><span class="font-medium" style="color:var(--atext2)">👤 ${curAssigned.join(', ')}</span></div>`:''}
@@ -2570,7 +2617,7 @@ function intUpdateStatus(id, val){
 }
 
 // Nội dung Lịch Content/task nội bộ đôi khi là cả bài viết dài (brief, nội dung khoá học...)
-// nhét thẳng vào field title — nếu hiện nguyên văn trong dòng tiêu đề in đậm sẽ thành 1 khối
+// nhét thẳng vào field title - nếu hiện nguyên văn trong dòng tiêu đề in đậm sẽ thành 1 khối
 // chữ dày đặc rất khó nhìn. Tách ra: dòng đầu/đoạn ngắn làm tiêu đề, phần còn lại thu gọn
 // trong <details>, bấm mới bung ra đọc đầy đủ.
 function _splitLongTitle(text, cap=90){
@@ -2585,7 +2632,7 @@ function _splitLongTitle(text, cap=90){
 }
 function _titleBlockHTML(text, titleColorVar){
   // Dữ liệu dán từ nơi khác (Lịch Content...) đôi khi lẫn thẻ HTML thừa (VD "<div>") dùng để
-  // ngắt dòng thay vì ký tự xuống dòng thật — chuyển các thẻ khối/br thành "\n" TRƯỚC khi bỏ
+  // ngắt dòng thay vì ký tự xuống dòng thật - chuyển các thẻ khối/br thành "\n" TRƯỚC khi bỏ
   // hết thẻ còn lại, để white-space:pre-line vẫn giữ đúng chỗ xuống dòng như bản gốc thay vì
   // dồn hết thành 1 khối chữ liền.
   const clean=(text||'')
@@ -2604,7 +2651,7 @@ function renderIntCard(t){
   const s=STATUS_MAP[t.status]||STATUS_MAP['chua-lam'];
   const dl=t.deadline||t.plannedDate||'';
   const dlDate=dl?new Date(dl):null;
-  const dlStr=dlDate?dlDate.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'–';
+  const dlStr=dlDate?dlDate.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'-';
   const diff=dlDate?(dlDate-today)/86400000:null;
   const isOv=diff!==null&&diff<0&&t.status!=='hoan-thanh';
   const isSoon=diff!==null&&diff>=0&&diff<=3&&t.status!=='hoan-thanh';
@@ -2661,7 +2708,7 @@ function renderIntCard(t){
     </div>`;
   }
 
-  // ── Lịch T.Thông — sheet riêng (LICH_TT_SHEET_ID), quản lý như order bình
+  // ── Lịch T.Thông - sheet riêng (LICH_TT_SHEET_ID), quản lý như order bình
   // thường (phân công/trạng thái/link kết quả) nhưng ghi vào GAS action updateLichTT.
   if(t._fromLichTT){
     const e=t._rawEntry||{};
@@ -2705,10 +2752,10 @@ function renderIntCard(t){
     </div>`;
   }
 
-  // ── Order "ngoài content fanpage" (trang /order/) — Task #143 ───────────────────
+  // ── Order "ngoài content fanpage" (trang /order/) - Task #143 ───────────────────
   // Quản lý được y như order thường (phân công / trạng thái / kết quả) nhưng ghi ngược vào kho
   // KV riêng của trang đó. Chỉ liệt kê 4 trạng thái map được 1-1 sang trang /order/, xem
-  // _FO_STATUS_TO_WEB — KHÔNG dùng `statusOpts` chung (có cả "Chờ feedback", bên kia không có).
+  // _FO_STATUS_TO_WEB - KHÔNG dùng `statusOpts` chung (có cả "Chờ feedback", bên kia không có).
   if(t._fromFreeOrder){
     const foId='fo_'+t.id.replace(/[^a-z0-9]/gi,'_');
     const foStatusOpts=statusConfig.filter(sc=>_FO_STATUS_TO_WEB[sc.id])
@@ -2752,7 +2799,7 @@ function renderIntCard(t){
     </div>`;
   }
 
-  // ── Content task từ Lịch Content — sửa được trạng thái, ghi ngược về Supabase
+  // ── Content task từ Lịch Content - sửa được trạng thái, ghi ngược về Supabase
   // (Task #65). Chỉ 4 trạng thái có tương ứng rõ ràng bên Content mới cho chọn.
   if(t._fromContent){
     const lcTaskId='lct_'+t.id.replace(/[^a-z0-9]/gi,'_');
@@ -2777,7 +2824,7 @@ function renderIntCard(t){
         ${_linkRowsHTML(t.linkResult,'--atext3','--atext2')}
       </div>`:''}
       <!-- Đồng bộ vị trí nút "Mở bài gốc" với card Content Order (gộp chung hàng nút, không
-      tách thanh riêng ở đáy như trước) — thông tin nguồn đã hiện sẵn ở "Tạo bởi" phía trên
+      tách thanh riêng ở đáy như trước) - thông tin nguồn đã hiện sẵn ở "Tạo bởi" phía trên
       (VD "Lịch Content · Khánh Huyền"), không cần nhắc lại lần nữa (2026-08-18, phản hồi thật:
       "nút dẫn sang trang content của 2 công việc lại khác nhau"). -->
       ${t._sourceUrl?`<div class="mt-2 flex gap-1.5 flex-wrap">
@@ -2923,10 +2970,10 @@ async function saveRow(id) {
     adminNote:document.getElementById('note-'+id).value,
   };
   // Bắt buộc phải có Link kết quả mới cho chuyển "Hoàn thành" (không áp dụng cho
-  // _autoCompleteFeedback24h() — hàm đó gọi thẳng action updateOrder, không qua đây,
+  // _autoCompleteFeedback24h() - hàm đó gọi thẳng action updateOrder, không qua đây,
   // vì mục đích khác: tự đóng feedback không phản hồi sau 24h, không cần link kết quả).
   if(fields.status==='hoan-thanh' && !fields.linkResult){
-    showToast('❌ Cần điền Kết quả trước khi chuyển sang Hoàn thành — nếu không có link thì ghi \'Đã xong\'/\'Đã làm\'','error');
+    showToast('❌ Cần điền Kết quả trước khi chuyển sang Hoàn thành - nếu không có link thì ghi \'Đã xong\'/\'Đã làm\'','error');
     document.getElementById('link-'+id)?.focus();
     return;
   }
@@ -2952,9 +2999,9 @@ async function saveRow(id) {
     const r=await fetch(getGasUrl(),{method:'POST',body:JSON.stringify({action:'updateOrder',id,updates:fields})});
     const d=await r.json(); if(d.error) throw new Error(d.error);
     Object.assign(o,fields); render(); updateStats();
-    showToast('✓ Đã lưu — '+(o.projectName||id));
+    showToast('✓ Đã lưu - '+(o.projectName||id));
     fbUpsertOrder(o); // mirror to Firebase (fire-and-forget)
-    // Task #136: GAS đã khoá LockService cho status='hoan-thanh' — nếu máy khác/đơn khác vừa
+    // Task #136: GAS đã khoá LockService cho status='hoan-thanh' - nếu máy khác/đơn khác vừa
     // ghi trước (alreadyDone), không bắn tin trùng nữa.
     if(fields.status && fields.status!==oldStatus && !d.alreadyDone) _notifyZaloStatusChange(o, fields.status);
   } catch(e) {
@@ -3034,7 +3081,7 @@ async function saveEdit(){
     adminNote:document.getElementById('e-adminNote').value,
   };
   if(updates.status==='hoan-thanh' && !updates.linkResult){
-    showToast('❌ Cần điền Kết quả trước khi chuyển sang Hoàn thành — nếu không có link thì ghi \'Đã xong\'/\'Đã làm\'','error');
+    showToast('❌ Cần điền Kết quả trước khi chuyển sang Hoàn thành - nếu không có link thì ghi \'Đã xong\'/\'Đã làm\'','error');
     document.getElementById('e-linkResult')?.focus();
     return;
   }
@@ -3079,9 +3126,9 @@ async function saveEdit(){
     const r=await fetch(getGasUrl(),{method:'POST',body:JSON.stringify({action:'updateOrder',id:editId,updates})});
     const d=await r.json(); if(d.error) throw new Error(d.error);
     Object.assign(o,updates); closeEdit(); render(); updateStats();
-    showToast('✓ Đã lưu — '+(o.projectName||editId));
+    showToast('✓ Đã lưu - '+(o.projectName||editId));
     fbUpsertOrder(o); // mirror to Firebase (fire-and-forget)
-    // Task #136: xem giải thích ở saveRow() — không bắn tin trùng nếu GAS báo alreadyDone.
+    // Task #136: xem giải thích ở saveRow() - không bắn tin trùng nếu GAS báo alreadyDone.
     if(updates.status && updates.status!==oldStatus && !d.alreadyDone) _notifyZaloStatusChange(o, updates.status);
   } catch(e){
     showToast('Lỗi: '+e.message,'error');
@@ -3141,7 +3188,7 @@ function getDateRange(period) {
   if(period==='year')  return {from:new Date(now.getFullYear(),0,1),to:new Date(now.getFullYear()+1,0,1)};
   return null;
 }
-// Nhãn hiển thị cho từng kỳ — tách riêng vì "Quý" cần số quý/năm hiện tại, tính động thay vì
+// Nhãn hiển thị cho từng kỳ - tách riêng vì "Quý" cần số quý/năm hiện tại, tính động thay vì
 // chuỗi cố định. Dùng chung cho updateListPeriodLabel() và renderReport().
 function _periodLabels(){
   const now=new Date();
@@ -3176,12 +3223,12 @@ function setPeriod(el,period){
 function renderReport(){
   // Dùng ĐÚNG 1 nguồn với tab Đơn hàng (getFilteredRows: cùng kỳ, cùng bộ lọc phòng
   // ban/loại/trạng thái/tìm kiếm đang chọn, cùng giới hạn quyền xem theo người dùng)
-  // để số ở 2 tab luôn khớp nhau — trước đây Báo cáo tự gộp nguồn riêng, bỏ qua các
+  // để số ở 2 tab luôn khớp nhau - trước đây Báo cáo tự gộp nguồn riêng, bỏ qua các
   // bộ lọc và giới hạn quyền xem, nên hay lệch số với tab Đơn hàng.
   const {rows, intRows} = getFilteredRows();
   reportOrders=[
     ...rows,
-    ...intRows.map(t=>({...t,department:t.department||'Marketing – Truyền thông',type:t.type||'internal'})),
+    ...intRows.map(t=>({...t,department:t.department||'Marketing - Truyền thông',type:t.type||'internal'})),
   ];
   const n=reportOrders.length;
   const done=reportOrders.filter(o=>o.status==='hoan-thanh').length;
@@ -3198,9 +3245,9 @@ function renderReport(){
   let periodLbl = labels[currentPeriod] || '';
   if(currentPeriod==='custom'&&customRange) {
     const fmt=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
-    periodLbl=`${fmt(customRange.from)}${customRange.to&&customRange.to.getTime()!==customRange.from.getTime()?` – ${fmt(customRange.to)}`:''}`;
+    periodLbl=`${fmt(customRange.from)}${customRange.to&&customRange.to.getTime()!==customRange.from.getTime()?` - ${fmt(customRange.to)}`:''}`;
   }
-  document.getElementById('period-label').textContent=`${n} việc — ${periodLbl}`;
+  document.getElementById('period-label').textContent=`${n} việc - ${periodLbl}`;
 
   destroyCharts();
   buildChartType();
@@ -3211,7 +3258,7 @@ function renderReport(){
   buildProjectGroups();
   buildReportTables();
 }
-// Chuẩn hoá tên người phụ trách cho báo cáo — field "coord" bên Lịch Content là ô nhập tự do
+// Chuẩn hoá tên người phụ trách cho báo cáo - field "coord" bên Lịch Content là ô nhập tự do
 // (không ràng buộc theo danh sách tài khoản), nên cùng 1 người bị ghi nhiều kiểu khác nhau.
 // Chỉ ảnh hưởng cách HIỂN THỊ trong báo cáo, không sửa dữ liệu gốc trên Supabase/GAS.
 const _ASSIGNEE_ALIAS={
@@ -3225,7 +3272,7 @@ function _normAssignee(name){
   return _ASSIGNEE_ALIAS[key]||name.trim();
 }
 // Tách assignedTo (chuỗi phân cách bởi dấu phẩy, 1 order có thể có nhiều người phụ trách)
-// thành mảng tên đã chuẩn hoá — dùng chung cho biểu đồ, bảng và drill-down "Theo người phụ trách".
+// thành mảng tên đã chuẩn hoá - dùng chung cho biểu đồ, bảng và drill-down "Theo người phụ trách".
 function _splitAssignees(o){ return (o.assignedTo||'').split(',').map(s=>_normAssignee(s)).filter(Boolean); }
 function toggleReportTable(){
   const cv=document.getElementById('report-charts-view'), tv=document.getElementById('report-table-view'), btn=document.getElementById('report-tbl-toggle');
@@ -3234,10 +3281,10 @@ function toggleReportTable(){
   tv.classList.toggle('hidden', showingTable);
   btn.textContent = showingTable ? '📋 Xem dạng bảng' : '📊 Xem dạng biểu đồ';
 }
-// Bảng dữ liệu thay thế cho 3 biểu đồ phân tích — cùng nguồn đếm với buildChartType/Dept/Status,
+// Bảng dữ liệu thay thế cho 3 biểu đồ phân tích - cùng nguồn đếm với buildChartType/Dept/Status,
 // để người dùng đọc/copy số liệu chính xác (biểu đồ khó đọc số lẻ khi nhiều nhóm).
 function buildReportTables(){
-  // n dùng chung cho cả 4 bảng — tất cả đều tính % trên cùng 1 mẫu số (reportOrders.length),
+  // n dùng chung cho cả 4 bảng - tất cả đều tính % trên cùng 1 mẫu số (reportOrders.length),
   // theo yêu cầu "trong báo cáo tất cả cần có số lượng công việc và tỉ lệ % đi kèm" (2026-08-18).
   const n=reportOrders.length;
   const pct=v=>n?Math.round(v/n*100):0;
@@ -3278,10 +3325,10 @@ function getChartDefaults() {
     plugins:{legend:{labels:{color:tc,font:{size:11},padding:10}}} };
 }
 const CHART_DEFAULTS = getChartDefaults();
-// Bảng màu định danh (categorical) đã kiểm tra an toàn cho người mù màu — xem dataviz skill.
+// Bảng màu định danh (categorical) đã kiểm tra an toàn cho người mù màu - xem dataviz skill.
 // Gán màu theo VỊ TRÍ của type trong TYPE_MAP (danh sách đầy đủ, cố định), không theo thứ tự
-// xuất hiện trong dữ liệu đang lọc — để đổi bộ lọc không làm đổi màu của loại đã hiển thị trước đó.
-// 12 màu — nhiều hơn hẳn 9 loại đơn hiện có (TYPE_MAP) để còn dư khi thêm loại mới qua
+// xuất hiện trong dữ liệu đang lọc - để đổi bộ lọc không làm đổi màu của loại đã hiển thị trước đó.
+// 12 màu - nhiều hơn hẳn 9 loại đơn hiện có (TYPE_MAP) để còn dư khi thêm loại mới qua
 // form builder, tránh lặp màu do %CAT_PALETTE.length như trước (8 màu/9 loại khiến
 // "Chatbot" trùng hệt màu "Thiết kế", khó phân biệt trên biểu đồ).
 const CAT_PALETTE=['#3987e5','#008300','#d55181','#c98500','#199e70','#d95926','#9085e9','#e66767','#eab308','#0891b2','#65a30d','#be185d'];
@@ -3337,7 +3384,7 @@ function buildChartDept(){
 function buildChartStatus(){
   const cd=getChartDefaults();
   // Dùng statusConfig đầy đủ (kể cả Feedback/Huỷ và trạng thái tùy chỉnh) thay vì 3 trạng thái
-  // cố định — trước đây báo cáo đếm thiếu Feedback/Huỷ dù 2 trạng thái này đã có từ lâu.
+  // cố định - trước đây báo cáo đếm thiếu Feedback/Huỷ dù 2 trạng thái này đã có từ lâu.
   const counts=statusConfig.map(sc=>reportOrders.filter(o=>o.status===sc.id).length);
   const ctx=document.getElementById('chart-status').getContext('2d');
   reportCharts.status=new Chart(ctx,{
@@ -3354,10 +3401,10 @@ function buildChartStatus(){
   });
   _renderInlineLabels('lbl-status', statusConfig.map((sc,i)=>({label:sc.label,count:counts[i],dot:sc.color||'#64748b',icon:sc.icon||''})));
 }
-// Key thời gian của 1 order theo period đang chọn — dùng chung cho việc gom nhóm vẽ biểu đồ
+// Key thời gian của 1 order theo period đang chọn - dùng chung cho việc gom nhóm vẽ biểu đồ
 // VÀ cho drill-down khi bấm vào 1 điểm trên biểu đồ (phải tính đúng như lúc gom nhóm để khớp).
 function _timeKeyFor(o){
-  // Content order/task/internal task không có submittedAt (chỉ GAS order mới có) — ưu tiên
+  // Content order/task/internal task không có submittedAt (chỉ GAS order mới có) - ưu tiên
   // createdAt (internal task tự tạo), rồi mới tới deadline/plannedDate, tránh biểu đồ bỏ sót
   // gần hết dữ liệu.
   const d=parseDate(o.submittedAt)||parseDate(o.createdAt)||parseDl(o);
@@ -3407,19 +3454,19 @@ function buildChartTime(){
       datasets:[{label:'Order gửi',data:allKeys.map(k=>groups[k]||0),backgroundColor:CAT_PALETTE[0]+'33',borderColor:CAT_PALETTE[0],borderWidth:2,pointRadius:3,pointHoverRadius:5,fill:true,tension:.3}]
     },
     options:{...cd,
-      // mode:'index',intersect:false — cho phép bấm bất kỳ đâu theo cột X (không cần trúng
+      // mode:'index',intersect:false - cho phép bấm bất kỳ đâu theo cột X (không cần trúng
       // đúng điểm nhỏ trên đường line) để xem chi tiết việc trong ngày/khung giờ đó.
       interaction:{mode:'index',intersect:false},
       onClick:(_,els)=>{if(els.length){openDrillDownTime(allKeys[els[0].index]);}},
       onHover:(evt,els)=>{evt.native.target.style.cursor=els.length?'pointer':'default';},
       scales:{x:{ticks:{color:cd._axC,maxTicksLimit:12},grid:{color:cd._gc}},y:{ticks:{color:cd._axC,stepSize:1},grid:{color:cd._gc}}},
-      plugins:{...cd.plugins,legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw} việc — bấm để xem chi tiết`}}}
+      plugins:{...cd.plugins,legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw} việc - bấm để xem chi tiết`}}}
     }
   });
 }
 function buildChartAssignee(){
   const cd=getChartDefaults();
-  // 1 order có thể có nhiều người phụ trách (assignedTo là chuỗi "A, B") — order đó phải
+  // 1 order có thể có nhiều người phụ trách (assignedTo là chuỗi "A, B") - order đó phải
   // được cộng vào tổng của TỪNG người, không chỉ tính 1 lần cho cả chuỗi gộp.
   const counts={};
   reportOrders.forEach(o=>{ _splitAssignees(o).forEach(name=>{ counts[name]=(counts[name]||0)+1; }); });
@@ -3440,7 +3487,7 @@ function buildProjectGroups(){
   const groups={};
   reportOrders.forEach(o=>{
     const code=o.projectCode?.trim();
-    // Chỉ nhóm khi là "dự án thật" (có order gốc loại Dự án tổng hợp) — projectCode còn bị
+    // Chỉ nhóm khi là "dự án thật" (có order gốc loại Dự án tổng hợp) - projectCode còn bị
     // dùng lại để lưu ngày lịch content, nếu không chặn sẽ nhóm nhầm các bài trùng ngày
     // thành "1 dự án giả" (phát hiện lúc review Task #93, đã sửa ở sorted()/renderCard(),
     // sót ở đây).
@@ -3476,18 +3523,18 @@ function buildProjectGroups(){
 
 // ── Drill down ─────────────────────────────────────────────────
 function _renderDrillList(matched,title){
-  document.getElementById('drill-title').textContent=`${title} — ${matched.length} order`;
+  document.getElementById('drill-title').textContent=`${title} - ${matched.length} order`;
   document.getElementById('drill-list').innerHTML=matched.length
     ? sorted(matched).map(o=>{
         const s=STATUS_MAP[o.status]||STATUS_MAP['chua-lam'];
         const dl=parseDl(o);
-        const dlStr=dl?dl.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'–';
+        const dlStr=dl?dl.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'-';
         const diff=dl?(dl-today)/86400000:null;
         const isOv=diff!==null&&diff<0&&o.status!=='hoan-thanh';
         return `<div class="drill-row">
           <div class="flex-1 min-w-0">
             <div class="font-semibold text-xs truncate" style="color:var(--atext)">${o.projectName||o.id}</div>
-            <div class="text-xs mt-0.5" style="color:var(--atext3)">${o.requester||'–'} · ${o.department||'–'} · ${TYPE_MAP[o.type]||o.type}</div>
+            <div class="text-xs mt-0.5" style="color:var(--atext3)">${o.requester||'-'} · ${o.department||'-'} · ${TYPE_MAP[o.type]||o.type}</div>
           </div>
           <span class="text-xs px-2 py-0.5 rounded-full flex-shrink-0" style="background:${s.bg};color:${s.color}">${s.label}</span>
           <span class="text-xs flex-shrink-0 ${isOv?'text-red-400':''}" style="${!isOv?'color:var(--atext3)':''}">${dlStr}${isOv?' 🔴':''}</span>
@@ -3566,7 +3613,7 @@ function fbSwitchType(el,type){
 function fbRenderFields(){
   const fields=fbSchema[fbCurrentType]||[];
   const c=document.getElementById('fb-fields');
-  if(!fields.length){c.innerHTML='<p class="text-white/25 text-sm text-center py-8">Chưa có trường nào — nhấn "Thêm trường mới" để bắt đầu.</p>';return;}
+  if(!fields.length){c.innerHTML='<p class="text-white/25 text-sm text-center py-8">Chưa có trường nào - nhấn "Thêm trường mới" để bắt đầu.</p>';return;}
   c.innerHTML=fields.map((f,i)=>{
     const isChoice = f.type==='checkbox-group'||f.type==='checkbox'||f.type==='radio-group';
     const phLabel  = f.type==='checkbox-group' ? '📋 Các lựa chọn (cách nhau bằng dấu phẩy)'
@@ -3647,7 +3694,7 @@ function fbConfirmAddType(){
   fbCurrentType = id;
   document.getElementById('fb-add-type-row').classList.add('hidden');
   fbRenderTabs(); fbRenderFields();
-  showToast(`✓ Đã thêm loại "${label}" — thêm trường vào bên dưới`);
+  showToast(`✓ Đã thêm loại "${label}" - thêm trường vào bên dưới`);
 }
 async function fbDeleteCurrentType(){
   const BUILT_IN = new Set(DEFAULT_TYPES.map(t=>t.id));
@@ -3680,10 +3727,10 @@ async function fbSave(){
     const d=await r.json();
     if(d.error) throw new Error(d.error);
     closeFormBuilder();
-    showToast('✓ Đã lưu — reload order.html để thấy thay đổi');
+    showToast('✓ Đã lưu - reload order.html để thấy thay đổi');
   } catch(e){
     closeFormBuilder();
-    showToast('✓ Đã lưu cục bộ — reload order.html để thấy thay đổi (GAS: '+e.message+')','warn');
+    showToast('✓ Đã lưu cục bộ - reload order.html để thấy thay đổi (GAS: '+e.message+')','warn');
   }
 }
 
@@ -3798,7 +3845,7 @@ async function saveDepts(){
     const r=await fetch(getGasUrl(),{method:'POST',body:JSON.stringify({action:'saveFormSchema',schema})});
     const d=await r.json(); if(d.error) throw new Error(d.error);
     formSchema={...formSchema,departments:list};
-    showToast('✓ Đã lưu phòng ban — trang order sẽ cập nhật khi reload');
+    showToast('✓ Đã lưu phòng ban - trang order sẽ cập nhật khi reload');
   } catch(e){showToast('Lưu local OK, lỗi GAS: '+e.message,'error');}
 }
 function saveGas(){
@@ -3832,7 +3879,7 @@ async function _ensureFirebase() {
   if (typeof firebase === 'undefined') { fbSetStatus('⚠ Firebase SDK chưa load',false); return null; }
   try {
     if (!firebase.apps.length) firebase.initializeApp(cfg);
-    // Đăng nhập ẩn danh — Firestore rule giờ yêu cầu request.auth != null (trước đây
+    // Đăng nhập ẩn danh - Firestore rule giờ yêu cầu request.auth != null (trước đây
     // mở hoàn toàn, ai biết projectId cũng đọc/ghi được). Không cần người dùng thao
     // tác gì, chỉ để chặn script/bot quét ngẫu nhiên.
     if (!firebase.auth().currentUser) await firebase.auth().signInAnonymously();
@@ -3850,7 +3897,7 @@ async function saveFbConfig() {
     localStorage.setItem(KEY_FB, raw);
     _fbDb = null; // reset so next call re-initialises with new config
     showToast('✓ Đã lưu Firebase config');
-    fbSetStatus('Config đã lưu — nhấn Sync để đồng bộ');
+    fbSetStatus('Config đã lưu - nhấn Sync để đồng bộ');
   } catch(e) { showToast('Config JSON không hợp lệ: '+e.message,'error'); }
 }
 
@@ -3869,7 +3916,7 @@ async function fbDeleteOrder(id) {
 async function fbSyncAll() {
   if (!allOrders.length) { showToast('Chưa có orders để sync','error'); return; }
   const db = await _ensureFirebase();
-  if (!db) { showToast('Chưa cấu hình Firebase — hãy nhập config và nhấn Lưu Firebase trước','error'); return; }
+  if (!db) { showToast('Chưa cấu hình Firebase - hãy nhập config và nhấn Lưu Firebase trước','error'); return; }
   fbSetStatus('⏳ Đang sync…');
   try {
     const BATCH_SIZE = 400; // Firestore batch limit 500
@@ -3894,7 +3941,7 @@ function normVN(s){ return String(s??'').toLowerCase().replace(/đ/g,'d').normal
 function escapeHtml(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 // Link kết quả có thể chứa NHIỀU link (dán nhiều dòng, hoặc cách nhau bằng dấu phẩy/xuống dòng/khoảng
 // trắng trước "http"). Tách ra để mỗi link có nút Sao chép/Mở link riêng, tránh dồn 1 cục rối mắt.
-// Khai báo bằng "function" (hoisted) chứ không phải const/let — 2 hàm này được renderCard() gọi
+// Khai báo bằng "function" (hoisted) chứ không phải const/let - 2 hàm này được renderCard() gọi
 // trong chuỗi restoreSession()->afterLogin()->loadAll() chạy đồng bộ lúc script còn đang parse,
 // const/let ở vị trí sau sẽ dính lại đúng lỗi TDZ đã mất cả buổi sửa hôm nay.
 function _splitLinkResult(raw){
@@ -3917,7 +3964,7 @@ function _linkRowsHTML(raw, c3, c2){
         </div>`;
   }).join('');
 }
-// btn: nút bấm, đọc link/đường dẫn từ data-copy (tránh nhúng thẳng vào onclick — path ổ cứng
+// btn: nút bấm, đọc link/đường dẫn từ data-copy (tránh nhúng thẳng vào onclick - path ổ cứng
 // có dấu \ sẽ bị JS hiểu nhầm thành ký tự escape như \f \n, làm hỏng chuỗi copy).
 function copyLink(btn){
   const url=btn.dataset.copy||'';
@@ -3961,7 +4008,7 @@ document.addEventListener('keydown',e=>{
 });
 
 // ── DEEP LINK (?id=<mã đơn> từ thông báo Zalo) ──────────────────
-// Chỉ điền sẵn ô tìm kiếm — không tự render/lọc ở đây vì dữ liệu (allOrders) có thể
+// Chỉ điền sẵn ô tìm kiếm - không tự render/lọc ở đây vì dữ liệu (allOrders) có thể
 // chưa tải xong lúc script này chạy; loadAll() ở afterLogin() sẽ tự render với đúng
 // giá trị đã điền sẵn trong ô này khi tải xong.
 (function _applyDeepLink(){
@@ -3970,16 +4017,16 @@ document.addEventListener('keydown',e=>{
     const kw = document.getElementById('f-kw');
     if (id && kw) {
       kw.value = id;
-      // Bỏ luôn bộ lọc Kỳ (mặc định "Tháng này") — nếu không, việc có deadline/ngày gửi ngoài
+      // Bỏ luôn bộ lọc Kỳ (mặc định "Tháng này") - nếu không, việc có deadline/ngày gửi ngoài
       // tháng hiện tại vẫn bị lọc mất dù tìm đúng ID, hiện "Không có order nào" trông như lỗi
       // (phát hiện qua case thật: bấm link từ thông báo Zalo feedback/hoàn thành, 2026-08-25).
       // Chỉ đổi state + class nút ở đây, KHÔNG gọi render()/updateStats() (allOrders có thể
-      // chưa tải xong) — loadAll() sẽ tự vẽ lại đúng lúc dữ liệu sẵn sàng.
+      // chưa tải xong) - loadAll() sẽ tự vẽ lại đúng lúc dữ liệu sẵn sàng.
       currentPeriod = 'all';
       document.querySelectorAll('.period-btn').forEach(b=>{
         b.classList.toggle('active', !!b.getAttribute('onclick')?.includes(`'all'`));
       });
-      // Đổi chữ ở spinner tải trang — phản hồi "load hơi chậm lúc bấm link từ Zalo" (2026-08-25):
+      // Đổi chữ ở spinner tải trang - phản hồi "load hơi chậm lúc bấm link từ Zalo" (2026-08-25):
       // tốc độ tải thật ra không đổi (Content Order vẫn nằm trong nhóm tải nhanh, không chờ GAS
       // chậm), nhưng trước đây chỉ hiện "Đang tải..." chung chung suốt lúc chờ đăng nhập + tải
       // dữ liệu nên CẢM GIÁC như bị đứng/chậm. Nói rõ đang chờ gì để đỡ sốt ruột.
@@ -4244,7 +4291,7 @@ function _renderUfTypeChecks(selected){
       ${label}
     </label>`).join('');
 }
-// Khi đổi vai trò trong lúc thêm/sửa — làm mới lại các ô quyền theo mặc định vai trò mới
+// Khi đổi vai trò trong lúc thêm/sửa - làm mới lại các ô quyền theo mặc định vai trò mới
 // (không đụng tới Hạng mục đã chọn, vì đó là lựa chọn độc lập với vai trò).
 function _ufApplyRoleDefaults(){
   const role = document.getElementById('uf-role').value;
@@ -4279,7 +4326,7 @@ async function saveUserForm() {
     // liền, không cần đăng xuất/đăng nhập lại.
     if (currentUser && _editingUserId === currentUser.id) {
       currentUser = { ...currentUser, displayName, role, permOverrides, allowedTypes };
-      // Trước đây lưu thẳng currentUser (thiếu bọc {user,token}) — sai định dạng so với
+      // Trước đây lưu thẳng currentUser (thiếu bọc {user,token}) - sai định dạng so với
       // _saveSession()/restoreSession() đang chờ, làm hỏng phiên ở lần tải trang kế tiếp.
       _saveSession();
       applyRoleUI();
@@ -4375,10 +4422,10 @@ function _rpBuildPresets(){
     {label:'Tháng trước',from:new Date(y,now.getMonth()-1,1),to:new Date(y,now.getMonth(),0)},
     {label:'Năm nay',   from:new Date(y,0,1), to:d0(now)},
     {label:'Năm trước', from:new Date(y-1,0,1), to:new Date(y-1,11,31)},
-    {label:`Quý 1 – ${y}`,from:new Date(y,0,1), to:new Date(y,2,31)},
-    {label:`Quý 2 – ${y}`,from:new Date(y,3,1), to:new Date(y,5,30)},
-    {label:`Quý 3 – ${y}`,from:new Date(y,6,1), to:new Date(y,8,30)},
-    {label:`Quý 4 – ${y}`,from:new Date(y,9,1), to:new Date(y,11,31)},
+    {label:`Quý 1 - ${y}`,from:new Date(y,0,1), to:new Date(y,2,31)},
+    {label:`Quý 2 - ${y}`,from:new Date(y,3,1), to:new Date(y,5,30)},
+    {label:`Quý 3 - ${y}`,from:new Date(y,6,1), to:new Date(y,8,30)},
+    {label:`Quý 4 - ${y}`,from:new Date(y,9,1), to:new Date(y,11,31)},
   ];
   document.getElementById('rp-presets').innerHTML=presets.map((p,i)=>
     `<button class="rp-preset-btn${_rpActivePreset===p.label?' active':''}" onclick="_rpApplyPreset(${i})">${p.label}</button>`
@@ -4461,7 +4508,7 @@ function _rpUpdateLabel(){
   if(!_rpStart){lbl.textContent='Chưa chọn';hint.textContent='Bấm để chọn ngày bắt đầu';applyBtn.disabled=true;return;}
   if(!_rpEnd){lbl.textContent=`Từ: ${_rpFmt(_rpStart)}`;hint.textContent='Bấm để chọn ngày kết thúc';applyBtn.disabled=true;return;}
   if(_rpStart.getTime()===_rpEnd.getTime())lbl.textContent=`Đã chọn: ${_rpFmt(_rpStart)}`;
-  else lbl.textContent=`Đã chọn: ${_rpFmt(_rpStart)} – ${_rpFmt(_rpEnd)}`;
+  else lbl.textContent=`Đã chọn: ${_rpFmt(_rpStart)} - ${_rpFmt(_rpEnd)}`;
   hint.textContent='';applyBtn.disabled=false;
 }
 
@@ -4481,7 +4528,7 @@ function applyRangePicker(){
 // ── Lịch Content → Tasks (Supabase) ───────────────────────────
 // _CONTENT_STATUS_MAP, _CONTENT_SOURCES, CONTENT_APP_URL đã chuyển lên đầu file
 // (gần currentUser/_serverRoles) để tránh lỗi TDZ khi restoreSession() chạy đồng bộ.
-// Trang Content tự hỗ trợ deep-link #ws=<board>&task=<id bài> — nhảy thẳng tới đúng bài,
+// Trang Content tự hỗ trợ deep-link #ws=<board>&task=<id bài> - nhảy thẳng tới đúng bài,
 // tự chuyển board nếu khác, highlight dòng đó (xem handleDeepLink() trong file Content).
 function _contentDeepLink(ws, taskId){
   if(!ws||!taskId) return '';
@@ -4495,20 +4542,20 @@ function _addHiddenId(id){ const s=_getHiddenIds(); s.add(id); localStorage.setI
 // ── Sao lưu Content Order / Content Task / Internal Task vào sheet "Orders" ──────
 // Mục đích: sheet Orders có đủ MỌI việc (không chỉ đơn gửi qua order.html) để làm
 // bản ghi tổng hợp/backup, dùng lại đúng 2 action addOrder/updateOrder đã có sẵn cho
-// order thường — không cần sửa gì thêm ở GAS. Chỉ ghi MỚI 1 lần khi thấy lần đầu
+// order thường - không cần sửa gì thêm ở GAS. Chỉ ghi MỚI 1 lần khi thấy lần đầu
 // (đánh dấu vào localStorage để không ghi trùng dòng ở mỗi lượt đồng bộ định kỳ),
 // các lần sau chỉ update nếu đã từng ghi mới thành công. KHÔNG áp dụng cho Lịch
-// T.Thông (_fromLichTT) — loại đó đã có sheet riêng, mirror vào đây sẽ phá mục đích
+// T.Thông (_fromLichTT) - loại đó đã có sheet riêng, mirror vào đây sẽ phá mục đích
 // tách riêng để tránh phình sheet Orders.
 const KEY_MIRRORED_IDS = 'midu_mirrored_sheet_ids';
 function _getMirroredIds(){ try{return new Set(JSON.parse(localStorage.getItem(KEY_MIRRORED_IDS)||'[]'));}catch(e){return new Set();} }
 function _addMirroredId(id){ const s=_getMirroredIds(); s.add(id); localStorage.setItem(KEY_MIRRORED_IDS,JSON.stringify([...s])); }
 // Tin "CÓ ORDER MỚI" cho Order Content (trang Content, tab "Order") ĐÃ CHUYỂN sang bắn
 // thẳng từ chính trang Content (Content-Da-kenh-1-file.html, hàm _notifyZaloNewOrder(),
-// gọi ngay trong submitOrderRow() lúc tạo order) — không còn bắn từ đây nữa. Lý do: bắn từ
+// gọi ngay trong submitOrderRow() lúc tạo order) - không còn bắn từ đây nữa. Lý do: bắn từ
 // admin.html phụ thuộc có ai đang mở trang + tới lượt vòng quét định kỳ mới phát hiện được
 // order "mới lần đầu", nên nếu không ai mở admin.html đúng lúc order được tạo, tin bị trễ
-// tới khi có người mở/xử lý xong đơn — nhiều lần dồn chung với tin đổi trạng thái, thậm chí
+// tới khi có người mở/xử lý xong đơn - nhiều lần dồn chung với tin đổi trạng thái, thậm chí
 // dồn cả loạt khi nhiều order được tạo cùng lúc (phản hồi thật 2026-08-31/09-01, xem ảnh
 // chụp Zalo báo cùng lúc "ĐÃ HOÀN THÀNH" + "CÓ ORDER MỚI"). Bắn tại nguồn (đúng lúc, đúng
 // trình duyệt người tạo order) mới hết trễ/hết dồn. Các hằng số Smax dưới đây vẫn giữ lại vì
@@ -4518,20 +4565,20 @@ const SMAX_TRIGGER_TOKEN='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0cmlnZ2VyX2lkI
 const ZALO_NOTIFY_CUSTOMER_ID='zlw1390913189117079730';
 const ZALO_NOTIFY_PAGE_ID='zlw852060909005878828';
 const ADMIN_SELF_URL='https://tuananhleo.github.io/midu-qlcv/admin.html';
-// ── Nhóm Zalo riêng theo phòng ban (khung chờ điền — 2026-08-18) ─────────────────
+// ── Nhóm Zalo riêng theo phòng ban (khung chờ điền - 2026-08-18) ─────────────────
 // Kế hoạch: "lập các nhóm riêng với các phòng ban, check phòng nào gửi order thì bắn tin về
 // nhóm với phòng đó". Đã chốt cấu trúc bên Smax.ai: MỖI PHÒNG 1 AUTOMATION/TRIGGER RIÊNG (copy
 // nguyên khối "Set Attributes" + "ZaloUser Message" đang có cho từng phòng, đổi đích Zalo group)
-// — nên mỗi entry cần đủ cả 4 trường (không chỉ đổi customerId/pageId trên 1 trigger chung).
-// CHƯA CÓ dữ liệu thật (chưa tạo xong các trigger) — key đúng bằng tên phòng ban (khớp field
+// - nên mỗi entry cần đủ cả 4 trường (không chỉ đổi customerId/pageId trên 1 trigger chung).
+// CHƯA CÓ dữ liệu thật (chưa tạo xong các trigger) - key đúng bằng tên phòng ban (khớp field
 // "department", xem getDepts()). Phòng NÀO CHƯA có trong map này thì tự rơi về đúng nhóm chung
-// hiện tại (SMAX_TRIGGER_URL/TOKEN/CUSTOMER/PAGE phía trên) — an toàn để deploy ngay, không đổi
+// hiện tại (SMAX_TRIGGER_URL/TOKEN/CUSTOMER/PAGE phía trên) - an toàn để deploy ngay, không đổi
 // hành vi hiện tại cho tới khi điền dữ liệu thật vào đây, chỉ cần điền, KHÔNG cần sửa code nơi
 // khác. Lưu ý: khối "ZaloUser Message" bên Smax hiện có dòng chữ tĩnh "🧑 CÓ ORDER MỚI ANH EM
-// ƠI" — cần XOÁ dòng đó khi copy sang trigger riêng từng phòng, chỉ giữ lại {thongtinlead}, vì
+// ƠI" - cần XOÁ dòng đó khi copy sang trigger riêng từng phòng, chỉ giữ lại {thongtinlead}, vì
 // tiêu đề giờ đã chuyển vào code (xem _notifyZaloStatusChange() dưới đây; tin "order mới" giờ
 // bắn từ Content-Da-kenh-1-file.html, không còn ở admin.html), tự đổi theo đúng loại sự kiện
-// (feedback/hoàn thành) — nếu để cả 2 sẽ bị lặp.
+// (feedback/hoàn thành) - nếu để cả 2 sẽ bị lặp.
 const ZALO_DEPT_GROUPS = {
   // 'Phòng CSKH': { triggerUrl:'https://api.smax.ai/public/bizs/.../triggers/...', token:'...', customerId:'zlw...', pageId:'zlw...' },
 };
@@ -4550,15 +4597,17 @@ function _sendZaloMessage(department, lines){
     fetch(dest.url,{
       method:'POST',
       headers:{'Authorization':'Bearer '+dest.token,'Content-Type':'application/json'},
-      body:JSON.stringify({customer:{id:dest.customerId,page_id:dest.pageId},attrs:[{name:'thongtinlead',value:lines.join('\n')}]})
+      // Chuan hoa gach dai ngay truoc khi gui: noi dung tin lay ca tu DU LIEU (ten du an,
+      // phong ban) nen van co the con gach dai du chu viet trong code da doi het.
+      body:JSON.stringify({customer:{id:dest.customerId,page_id:dest.pageId},attrs:[{name:'thongtinlead',value:lines.join('\n').replace(/[\u2013\u2014]/g,'-')}]})
     }).catch(()=>{});
   }catch(e){}
 }
-// ── Thông báo Zalo khi ĐỔI TRẠNG THÁI — khung chờ bật (2026-08-18) ───────────────
+// ── Thông báo Zalo khi ĐỔI TRẠNG THÁI - khung chờ bật (2026-08-18) ───────────────
 // Yêu cầu: "hiện chỉ thông báo về việc order, sau sẽ thông báo khi chuyển trạng thái nữa, khi
 // chuyển trạng thái feedback, hoàn thành cũng cần thông báo". Đã nối sẵn vào mọi nơi đổi trạng
 // thái (saveRow/saveEdit/_updateInternal/_autoCompleteFeedback24h). BẬT từ 2026-08-18 theo yêu
-// cầu "Cho bắn hết về nhóm chung nhé, các feedback và hoàn thành cho đến khi tách nhóm riêng" —
+// cầu "Cho bắn hết về nhóm chung nhé, các feedback và hoàn thành cho đến khi tách nhóm riêng" -
 // tức là chưa chờ có nhóm Zalo riêng từng phòng nữa, cứ bắn hết về đúng 1 nhóm chung hiện tại
 // (ZALO_DEPT_GROUPS vẫn đang rỗng nên mọi phòng đều rơi về nhóm chung, xem _zaloDestFor()) cho
 // tới khi tách được nhóm riêng thì tự động chuyển đúng phòng mà không cần đổi cờ này nữa. Chỉ
@@ -4572,9 +4621,9 @@ function _notifyZaloStatusChange(order, newStatus){
   const headline = newStatus==='hoan-thanh' ? '✅ ĐÃ HOÀN THÀNH' : '💬 ĐÃ CÓ KẾT QUẢ, CHỜ FEEDBACK';
   const lines=[
     headline,
-    typeLabel+' — '+(order.projectName||order.title||'(chưa đặt tên)'),
-    'Người gửi: '+(order.requester||'–')+' · '+(order.department||'–'),
-    'Người phụ trách: '+(order.assignedTo||'–'),
+    typeLabel+' - '+(order.projectName||order.title||'(chưa đặt tên)'),
+    'Người gửi: '+(order.requester||'-')+' · '+(order.department||'-'),
+    'Người phụ trách: '+(order.assignedTo||'-'),
     'Xem chi tiết: '+ADMIN_SELF_URL+'?id='+encodeURIComponent(order.id),
   ];
   _sendZaloMessage(order.department, lines);
@@ -4582,9 +4631,9 @@ function _notifyZaloStatusChange(order, newStatus){
 async function _mirrorOrderToSheet(order){
   if(!order?.id || order._fromLichTT) return;
   if(_getMirroredIds().has(order.id)) return; // chính trình duyệt này đã ghi rồi
-  // Trình duyệt/máy KHÁC đã ghi dòng này vào sheet rồi (biết được nhờ _sheetOrderIds — lấy
+  // Trình duyệt/máy KHÁC đã ghi dòng này vào sheet rồi (biết được nhờ _sheetOrderIds - lấy
   // trực tiếp từ getOrders, dùng chung cho mọi người, khác với KEY_MIRRORED_IDS chỉ máy này
-  // biết) — chỉ cần tự đánh dấu cục bộ, KHÔNG ghi thêm dòng nữa (tránh trùng, xem Task #80).
+  // biết) - chỉ cần tự đánh dấu cục bộ, KHÔNG ghi thêm dòng nữa (tránh trùng, xem Task #80).
   if(_sheetOrderIds.has(order.id)){ _addMirroredId(order.id); return; }
   try{
     const sourceLabel=order._fromContentOrder?'Content Order':order._fromContent?'Content Task':order._fromFreeOrder?'Order ngoài content':'Việc nội bộ';
@@ -4602,7 +4651,7 @@ async function _mirrorOrderToSheet(order){
     const data=await resp.json();
     if(data && !data.error){
       _addMirroredId(order.id); _sheetOrderIds.add(order.id);
-      // Không còn bắn Zalo "order mới" ở đây nữa — đã chuyển sang bắn thẳng từ trang Content
+      // Không còn bắn Zalo "order mới" ở đây nữa - đã chuyển sang bắn thẳng từ trang Content
       // lúc tạo order (xem _notifyZaloNewOrder() trong Content-Da-kenh-1-file.html). Hàm này
       // giờ chỉ còn đúng 1 việc: ghi bản sao lưu vào sheet Orders.
     }
@@ -4611,19 +4660,19 @@ async function _mirrorOrderToSheet(order){
 async function _mirrorUpdateSheet(id, fields){
   if(!id) return null;
   // Chấp nhận cả trường hợp dòng đã tồn tại trong sheet do trình duyệt KHÁC mirror (tự chữa
-  // flag cục bộ luôn) — không chỉ dựa vào KEY_MIRRORED_IDS của riêng máy này.
+  // flag cục bộ luôn) - không chỉ dựa vào KEY_MIRRORED_IDS của riêng máy này.
   if(!_getMirroredIds().has(id)){
     if(!_sheetOrderIds.has(id)) return null; // chưa từng có dòng nào trong sheet để update
     _addMirroredId(id);
   }
-  // Trả về kết quả GAS (Task #135) — để nơi gọi biết `alreadyDone:true` khi máy khác đã ghi
+  // Trả về kết quả GAS (Task #135) - để nơi gọi biết `alreadyDone:true` khi máy khác đã ghi
   // Hoàn thành trước đó (chống LockService phía GAS), tránh bắn tin Zalo trùng lần nữa.
   try{
     const resp = await fetch(getGasUrl(),{method:'POST',body:JSON.stringify({action:'updateOrder', id, updates:fields})});
     return await resp.json();
   }catch(e){ console.warn('[Mirror→Sheet] lỗi update:', e.message); return null; }
 }
-// Ghi TUẦN TỰ (không song song) — trước đây dùng .forEach bắn hết mọi request cùng lúc,
+// Ghi TUẦN TỰ (không song song) - trước đây dùng .forEach bắn hết mọi request cùng lúc,
 // GAS free tier giới hạn số lượt thực thi đồng thời nên khi có vài chục item (content
 // task/order) cùng lúc, một phần request bị nghẽn/lỗi âm thầm (chỉ console.warn, không
 // ai thấy) → sheet chỉ có 1 phần, không đầy đủ như hiển thị trên admin/tracker.
@@ -4632,26 +4681,26 @@ async function _mirrorAllSequential(items){
 }
 // ── Đồng bộ lại trạng thái Content Order/Task vào sheet Orders ─────────────────
 // Phát hiện thật (2026-09-07): _mirrorUpdateSheet() chỉ được gọi khi có người đổi trạng thái
-// NGAY TRONG admin.html (_updateInternal) — nếu ai đó đánh dấu Hoàn thành trực tiếp bên trang
+// NGAY TRONG admin.html (_updateInternal) - nếu ai đó đánh dấu Hoàn thành trực tiếp bên trang
 // Content mà không có ai mở admin.html để "chạm" vào đúng đơn đó, sheet Orders (bản sao lưu)
 // vẫn giữ trạng thái cũ mãi mãi. Kiểm tra dữ liệu thật: 35/89 Content Order bị lệch kiểu này.
 // Không ảnh hưởng số "Trễ deadline" hiển thị trên admin/tracker (2 trang đó đọc trạng thái
-// thời gian thực từ Content, không dùng sheet cho việc hiển thị) — chỉ ảnh hưởng bản sao lưu,
+// thời gian thực từ Content, không dùng sheet cho việc hiển thị) - chỉ ảnh hưởng bản sao lưu,
 // nhưng vẫn nên sửa cho sạch dữ liệu.
 const KEY_LAST_MIRRORED_STATUS = 'midu_last_mirrored_status';
 function _getLastMirroredStatusMap(){ try{return JSON.parse(localStorage.getItem(KEY_LAST_MIRRORED_STATUS)||'{}');}catch(e){return {};} }
 function _setLastMirroredStatus(id,status){ const m=_getLastMirroredStatusMap(); m[id]=status; localStorage.setItem(KEY_LAST_MIRRORED_STATUS,JSON.stringify(m)); }
 // silent=true: chỉ đồng bộ ITEM nào trạng thái đã đổi so với lần đồng bộ gần nhất (dùng cho
 // vòng lặp định kỳ, tránh ghi lại toàn bộ mỗi 90s không cần thiết). silent=false (nút bấm tay):
-// đồng bộ LẠI HẾT, không quan tâm cache — để chắc chắn dọn sạch mọi lệch cũ còn sót.
+// đồng bộ LẠI HẾT, không quan tâm cache - để chắc chắn dọn sạch mọi lệch cũ còn sót.
 // Phát hiện thật (2026-09-28): việc đã Hoàn thành (completedBy đã ghi vào sheet) bị đổi
 // TRỰC TIẾP bên trang Content về trạng thái khác (VD "Đang xử lý") mà không qua admin.html
 // (không đi qua _updateInternal → không có quy tắc completedBy='' khi status!=='hoan-thanh').
-// Hàm này trước đây chỉ gửi {status, linkResult, adminNote} lên GAS — updateOrderData() bên
+// Hàm này trước đây chỉ gửi {status, linkResult, adminNote} lên GAS - updateOrderData() bên
 // server CHỈ ghi đúng những cột có trong updates, nên completedBy/completedAt/resultBy/resultAt
 // cũ vẫn còn sót lại trong sheet dù trạng thái thật đã không còn là "Hoàn thành" nữa (dữ liệu
 // sheet nhìn mâu thuẫn: đang xử lý nhưng vẫn có tên người "hoàn thành"). Việc báo lại "Trễ
-// deadline" cho các việc này là ĐÚNG (việc thật đã bị mở lại, quá hạn) — không phải bắn trùng —
+// deadline" cho các việc này là ĐÚNG (việc thật đã bị mở lại, quá hạn) - không phải bắn trùng -
 // nhưng sheet cần dọn sạch dấu vết hoàn thành cũ cho khỏi gây hiểu lầm.
 async function _resyncContentOrderStatus(items, silent){
   const lastMap = silent ? _getLastMirroredStatusMap() : {};
@@ -4683,13 +4732,13 @@ async function _resyncAllContentOrderStatus(){
 }
 
 // Vá lỗi font "double UTF-8" (UTF-8 bị đọc nhầm thành Latin-1/Windows-1252 rồi mã hoá lại
-// UTF-8 lần 2) — phát hiện ở dữ liệu board Khánh Huyền bên trang Content (2026-08-11), nguồn
-// gốc nằm ở phía họ ghi dữ liệu, không phải lỗi đọc bên mình — nhưng anh yêu cầu tự vá hiển
+// UTF-8 lần 2) - phát hiện ở dữ liệu board Khánh Huyền bên trang Content (2026-08-11), nguồn
+// gốc nằm ở phía họ ghi dữ liệu, không phải lỗi đọc bên mình - nhưng anh yêu cầu tự vá hiển
 // thị bên QLCV, không đụng vào trang Content. Dấu hiệu nhận biết: byte nối tiếp (continuation
 // byte 0x80-0xBF) của UTF-8 khi bị đọc nhầm Latin-1 luôn rơi vào dải ký hiệu Latin-1
-// Supplement U+00A1-U+00BF (¡¢£¤¥¦...) — dải KHÔNG xuất hiện trong văn bản tiếng Việt/công
+// Supplement U+00A1-U+00BF (¡¢£¤¥¦...) - dải KHÔNG xuất hiện trong văn bản tiếng Việt/công
 // việc bình thường. Lưu ý: KHÔNG được dùng Ã/Â để dò vì đó là 2 chữ cái tiếng Việt hợp lệ
-// (ã, â) — dò thẳng 2 ký tự đó sẽ báo sai tràn lan, đã tự kiểm chứng và loại bỏ cách đó.
+// (ã, â) - dò thẳng 2 ký tự đó sẽ báo sai tràn lan, đã tự kiểm chứng và loại bỏ cách đó.
 function _looksMojibake(s){
   if(typeof s!=='string'||!s) return false;
   return ((s.match(/[¡-¿]/g)||[]).length)>=2;
@@ -4703,7 +4752,7 @@ function _fixMojibakeText(rawText){
   }catch(e){ return rawText; }
 }
 // Đôi khi việc vá làm rơi thẳng ký tự điều khiển (control character) vào giữa 1 chuỗi JSON
-// (VD ký tự xuống dòng thật thay vì \n) khiến JSON.parse hỏng luôn cả bản ghi — đã gặp thực
+// (VD ký tự xuống dòng thật thay vì \n) khiến JSON.parse hỏng luôn cả bản ghi - đã gặp thực
 // tế ở content-plan-orders-v1--khanh-huyen. Thà giữ nguyên bản gốc (còn lỗi font nhưng vẫn
 // tải được) còn hơn crash cả lượt tải Content, nên luôn có đường lùi về bản chưa vá.
 function _parseContentJSON(rawText){
@@ -4716,7 +4765,7 @@ function _parseContentJSON(rawText){
 async function _loadContentChannels(){
   _contentChannelMap={};
   // Đọc key cũ (không hậu tố) và từng board song song (trước đây tuần tự từng key,
-  // chậm gấp N lần không cần thiết) — key sau ghi đè key trước khi trùng id (ưu tiên
+  // chậm gấp N lần không cần thiết) - key sau ghi đè key trước khi trùng id (ưu tiên
   // tên mới nhất của từng board), giữ nguyên bằng cách áp kết quả theo đúng thứ tự ids.
   const ids=['content-plan-channels-v1', ..._CONTENT_SOURCES.map(src=>`content-plan-channels-v1--${src.id}`)];
   const perId=await Promise.all(ids.map(async id=>{
@@ -4732,7 +4781,7 @@ async function _loadContentChannels(){
 }
 
 // channelsReady: promise của _loadContentChannels() đang chạy song song (không await trước
-// khi gọi hàm này nữa — xem loadAll()) — chỉ đợi NGAY TRƯỚC bước cần map tên kênh, để việc
+// khi gọi hàm này nữa - xem loadAll()) - chỉ đợi NGAY TRƯỚC bước cần map tên kênh, để việc
 // gọi fetch() của chính hàm này không bị delay chờ channels xong mới bắt đầu (tối ưu tốc độ
 // tải trang, 2026-08-18). _loadContentOrders() không dùng _contentChannelMap nên không cần
 // tham số này, chạy độc lập hoàn toàn.
@@ -4761,9 +4810,9 @@ async function _loadContentTasks(channelsReady){
         plannedDate:ct.date||'', deadline:ct.date||'',
         status:_CONTENT_STATUS_MAP[ct.status||'']||statusConfig[0]?.id||'chua-lam',
         linkResult:ct.contentLink||'',
-        adminNote:`Lịch Content · ${src.name} · Kênh: ${chName||'–'}${ct.status?' · '+ct.status:''}`,
+        adminNote:`Lịch Content · ${src.name} · Kênh: ${chName||'-'}${ct.status?' · '+ct.status:''}`,
         priority:priorityConfig.find(p=>p.isDefault)?.id||'trung-binh',
-        createdBy:'Lịch Content · '+src.name, type:'content', department:'Marketing – Truyền thông',
+        createdBy:'Lịch Content · '+src.name, type:'content', department:'Marketing - Truyền thông',
         _channel:chName, _contentStatus:ct.status||'',
         _sourceUrl:_contentDeepLink(src.id, ct.id)
       };});
@@ -4771,7 +4820,7 @@ async function _loadContentTasks(channelsReady){
   }));
   contentTasks=perSource.flat();
   try { localStorage.setItem(KEY_CT_CACHE, JSON.stringify(contentTasks)); } catch(e) {}
-  // Mirror sang sheet Orders KHÔNG gọi ở đây nữa (Task #80) — dời ra ngoài, tới sau khi
+  // Mirror sang sheet Orders KHÔNG gọi ở đây nữa (Task #80) - dời ra ngoài, tới sau khi
   // _sheetOrderIds có dữ liệu thật từ getOrders, để chống trùng khi có nhiều trình duyệt
   // cùng mở admin.html (xem loadAll()/_autoSyncContent()/_periodicContentSync()).
 }
@@ -4786,7 +4835,7 @@ const _LC_TYPE_META={
   ads:{icon:'📣',label:'Ads'},chatbot:{icon:'📅',label:'Chat bot'},other:{icon:'📦',label:'Khác'}
 };
   const _LC_TO_GAS={'design':'thiet-ke','video':'video-ai','videoai':'video-ai','media':'media','ads':'chay-ads','chatbot':'lich-truyen-thong','other':'khac'};
-// Cùng cấu trúc field với lịch content — dùng để render modal chi tiết
+// Cùng cấu trúc field với lịch content - dùng để render modal chi tiết
 const _LC_ORDER_TYPES=[
   {key:'design',label:'Hình ảnh / Thiết kế',short:'Thiết kế',icon:'🎨',fields:[
     {k:'format',label:'Định dạng / kích thước'},{k:'quantity',label:'Số lượng'},
@@ -4818,7 +4867,7 @@ const _LC_ORDER_TYPES=[
 ];
 async function _loadContentOrders(){
   const hidden=_getHiddenIds();
-  let _healedOverrides=0; // Task #141 — đếm số override localStorage được chữa (xem bên dưới)
+  let _healedOverrides=0; // Task #141 - đếm số override localStorage được chữa (xem bên dưới)
   // Mỗi board có try/catch riêng: 1 board lỗi không được kéo sập order của board còn lại.
   const perSource=await Promise.all(_CONTENT_SOURCES.map(async src=>{
    try{
@@ -4836,18 +4885,18 @@ async function _loadContentOrders(){
       const saved=internalTasks.find(t=>t._contentOrderId===o.id);
       const autoStatus=(!saved && intStatus==='chua-lam' && o.person)?'dang-xu-ly':intStatus;
       // Task #97: override cục bộ (internalTasks, chỉ lưu localStorage) không bao giờ tự đồng bộ
-      // lại — nếu bên Content tự đánh dấu Hoàn thành trực tiếp trên trang Content sau khi override
+      // lại - nếu bên Content tự đánh dấu Hoàn thành trực tiếp trên trang Content sau khi override
       // đã tồn tại, admin/tracker sẽ kẹt hiển thị trạng thái cũ vĩnh viễn (phát hiện qua case
       // VA-260713-013: Content ghi "Hoàn thành" nhưng admin vẫn hiện "Đang xử lý"). Cho trạng thái
       // cuối (Hoàn thành) từ Content luôn thắng override chưa hoàn thành.
       const resolvedStatus=(intStatus==='hoan-thanh' && saved && saved.status!=='hoan-thanh')?intStatus:(saved?.status||autoStatus);
-      // Task #141 (2026-10-02): Task #97 mới chỉ CHE lỗi ở tầng hiển thị — `resolvedStatus` tính
+      // Task #141 (2026-10-02): Task #97 mới chỉ CHE lỗi ở tầng hiển thị - `resolvedStatus` tính
       // đúng mỗi lần nạp, nhưng bản override trong internalTasks (localStorage) vẫn giữ nguyên
       // trạng thái cũ vĩnh viễn. Bản ôi đó là dữ liệu THẬT với mọi hàm khác đọc thẳng
-      // internalTasks — đã gây bắn nhầm tin "⏰ TRỄ DEADLINE" cho việc đã xong (xem
+      // internalTasks - đã gây bắn nhầm tin "⏰ TRỄ DEADLINE" cho việc đã xong (xem
       // _checkAndNotifyOverdue) và làm modal sửa hiện trạng thái cũ (xem openEditInternal).
       // Thay vì đi vá từng nơi đọc, chữa thẳng tận gốc: Content đã chốt "Hoàn thành" thì ghi đè
-      // luôn vào override và lưu lại. Chỉ tự chữa cho trạng thái CUỐI (hoan-thanh) — các trạng
+      // luôn vào override và lưu lại. Chỉ tự chữa cho trạng thái CUỐI (hoan-thanh) - các trạng
       // thái giữa chừng vẫn để override thắng như cũ, vì admin.html có thể vừa đổi xong mà
       // write-back về trang Content chưa kịp hoàn tất.
       if(intStatus==='hoan-thanh' && saved && saved.status!=='hoan-thanh'){
@@ -4892,7 +4941,7 @@ async function _loadContentOrders(){
         createdBy:'Lịch Content · '+(o.requester||src.name),
         // type: map về đúng hạng mục GAS (thiết kế/content/ads...) thay vì 'internal' chung chung,
         // để báo cáo "Theo loại order" gộp đúng nhóm thay vì dồn hết Content Order vào 1 mục mơ hồ.
-        type:_LC_TO_GAS[o.type]||'khac', department:o.department||'Marketing – Truyền thông',
+        type:_LC_TO_GAS[o.type]||'khac', department:o.department||'Marketing - Truyền thông',
         _feedbackAt:saved?._feedbackAt||'',
         completedBy:saved?.completedBy||'', resultBy:saved?.resultBy||''
       };
@@ -4900,13 +4949,13 @@ async function _loadContentOrders(){
    }catch(e){ console.warn('[ContentOrders]',src.name,e.message); return []; }
   }));
   contentOrders=perSource.flat();
-  if(_healedOverrides) _saveInternal(); // Task #141 — ghi lại localStorage sau khi chữa override ôi
+  if(_healedOverrides) _saveInternal(); // Task #141 - ghi lại localStorage sau khi chữa override ôi
   // Cache để load nhanh lần sau
   try { localStorage.setItem(KEY_CO_CACHE, JSON.stringify(contentOrders)); } catch(e) {}
-  // Mirror sang sheet Orders KHÔNG gọi ở đây nữa (Task #80) — xem ghi chú ở _loadContentTasks().
+  // Mirror sang sheet Orders KHÔNG gọi ở đây nữa (Task #80) - xem ghi chú ở _loadContentTasks().
 }
 
-// Lịch T.Thông — sheet riêng (tách khỏi sheet Orders để không phình to theo tần suất
+// Lịch T.Thông - sheet riêng (tách khỏi sheet Orders để không phình to theo tần suất
 // lịch bắn bot, xem GAS: LICH_TT_SHEET_ID). Vẫn hiển thị/sửa như order bình thường.
 async function _loadLichTT(){
   try{
@@ -4925,7 +4974,7 @@ async function _loadLichTT(){
         id:'ltt-'+e.id, _internal:true, _fromLichTT:true, _lichTTId:e.id,
         _rawEntry:e,
         title:e.chuongTrinh||'(Chưa đặt tên)', projectName:e.chuongTrinh||'(Chưa đặt tên)',
-        requester:e.requester||'', department:e.department||'Marketing – Truyền thông',
+        requester:e.requester||'', department:e.department||'Marketing - Truyền thông',
         assignedTo:e.assignedTo||'',
         deadline:e.ngayBot||'', deadlineTime:e.gioBot||'', plannedDate:e.ngayBot||'',
         status:e.status||'chua-lam', linkResult:e.linkResult||'',
@@ -4957,7 +5006,7 @@ function _saveLichTTCard(id, lcId){
 }
 
 // Ghi ngược deliverableLink + status về lịch content (content-plan-orders-v1--<workspaceId>)
-// ── Order "ngoài content fanpage" — trang https://content-marketing.pages.dev/order/ ──────
+// ── Order "ngoài content fanpage" - trang https://content-marketing.pages.dev/order/ ──────
 // Phát hiện thật (2026-11-30): anh gửi link trang /order/ hỏi "các order này có trên web chưa".
 // Kiểm chứng bằng dữ liệu thật: trang đó lưu vào MỘT KHO RIÊNG trên Cloudflare KV
 // (`content-plan-orders-free-v1`), khác hẳn kho Content Order mà QLCV đang đọc
@@ -4965,7 +5014,7 @@ function _saveLichTTCard(id, lcId){
 // hay tên nào khớp → các order đó đang VÔ HÌNH với QLCV: không lên danh sách, không vào báo
 // cáo/thống kê, không được quét trễ deadline, không có bản sao lưu trong sheet.
 // Rất dễ tưởng nhầm là "đã có" vì trang /order/ VẪN bắn tin Zalo qua đúng cổng Smax và đúng
-// nhóm chung với QLCV — nhưng tin bắn thẳng từ trang đó, còn dữ liệu thì nằm lại một mình.
+// nhóm chung với QLCV - nhưng tin bắn thẳng từ trang đó, còn dữ liệu thì nằm lại một mình.
 //
 // Làm theo đúng khuôn của Lịch T.Thông (_loadLichTT): nguồn riêng → mảng riêng → hàm ghi ngược
 // riêng. KHÔNG nhét chung vào contentOrders, vì rất nhiều chỗ đang giả định mọi phần tử trong
@@ -4975,7 +5024,7 @@ const _FO_PAGE_URL='https://content-marketing.pages.dev/order/';
 const _FO_DEPT_TO_GAS={'Thiết kế':'thiet-ke','Video':'video-ai','Ads':'chay-ads','Chatbot':'lich-truyen-thong','Khác':'khac'};
 const _FO_STATUS_TO_QLCV={'Chưa làm':'chua-lam','Đang làm':'dang-xu-ly','Đã xong':'hoan-thanh','Hủy':'huy'};
 // Chiều ngược lại chỉ có đúng 4 trạng thái map được 1-1. QLCV còn có "Chờ feedback" nhưng trang
-// /order/ KHÔNG có trạng thái tương ứng — nên thẻ loại này CHỈ cho chọn 4 trạng thái map được
+// /order/ KHÔNG có trạng thái tương ứng - nên thẻ loại này CHỈ cho chọn 4 trạng thái map được
 // (giống cách card Content Task lọc theo _LC_TASK_STATUS_REVERSE): thà bớt lựa chọn còn hơn cho
 // chọn rồi ghi ngược sai hoặc âm thầm mất trạng thái mà không ai biết.
 const _FO_STATUS_TO_WEB={'chua-lam':'Chưa làm','dang-xu-ly':'Đang làm','hoan-thanh':'Đã xong','huy':'Hủy'};
@@ -4994,9 +5043,9 @@ async function _loadFreeOrders(){
         title:o.title||'(Chưa đặt tên)', projectName:o.title||'(Chưa đặt tên)',
         requester:o.requester||'', assignedTo:o.assignee||'',
         // Trang /order/ không có field phòng ban gửi (field `dept` bên đó là BỘ PHẬN THỰC HIỆN,
-        // đã map sang `type`) — gán phòng mặc định như Content Order để chip lọc phòng ban và
+        // đã map sang `type`) - gán phòng mặc định như Content Order để chip lọc phòng ban và
         // báo cáo theo phòng không bị rơi ra ngoài.
-        department:'Marketing – Truyền thông',
+        department:'Marketing - Truyền thông',
         deadline:o.deadline||'', deadlineTime:o.deadlineTime||'', plannedDate:o.deadline||'',
         status:_FO_STATUS_TO_QLCV[o.status]||'chua-lam',
         linkResult:o.link||'',
@@ -5021,7 +5070,7 @@ async function _writeBackFreeOrder(freeId, patch){
     const raw=data?.[0]?.value;
     const rows=typeof raw==='string'?JSON.parse(raw):(Array.isArray(raw)?raw:[]);
     const idx=rows.findIndex(o=>o.id===freeId);
-    if(idx<0) return; // bản ghi đã bị xoá bên trang /order/ — không tự tạo lại, tránh "hồi sinh" việc đã xoá
+    if(idx<0) return; // bản ghi đã bị xoá bên trang /order/ - không tự tạo lại, tránh "hồi sinh" việc đã xoá
     Object.assign(rows[idx], patch);
     await fetch(_CT_API_BASE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:_FO_KEY,value:rows})});
   }catch(e){ console.warn('[FreeOrder write-back] lỗi:', e.message); }
@@ -5031,7 +5080,7 @@ async function _updateFreeOrder(id, fields){
   // Cùng quy tắc Task #139/#140: phải có Kết quả mới cho chuyển Hoàn thành (không bắt buộc link).
   const _effLr=('linkResult' in fields)?fields.linkResult:(t.linkResult||'');
   if((fields.status||t.status)==='hoan-thanh' && !String(_effLr||'').trim()){
-    showToast('❌ Cần điền Kết quả trước khi chuyển sang Hoàn thành — nếu không có link thì ghi \'Đã xong\'/\'Đã làm\'','error');
+    showToast('❌ Cần điền Kết quả trước khi chuyển sang Hoàn thành - nếu không có link thì ghi \'Đã xong\'/\'Đã làm\'','error');
     return;
   }
   Object.assign(t, fields);
@@ -5070,7 +5119,7 @@ async function _writeBackContentOrder(orderId, deliverableLink, lcStatus, ws){
     await fetch(_CT_API_BASE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:'content-plan-orders-v1--'+ws,value:orders})});
   }catch(e){console.warn('[LC write-back] lỗi:',e.message);}
 }
-// _LC_TASK_STATUS_REVERSE (chiều ngược lại của _CONTENT_STATUS_MAP) đã chuyển lên đầu file — lý do TDZ như trên.
+// _LC_TASK_STATUS_REVERSE (chiều ngược lại của _CONTENT_STATUS_MAP) đã chuyển lên đầu file - lý do TDZ như trên.
 async function _writeBackContentTask(taskId, status, ws){
   if(!ws||!taskId) return;
   const lcStatus=_LC_TASK_STATUS_REVERSE[status];
@@ -5102,7 +5151,7 @@ async function _autoSyncContent(){
     const channelsPromise = _loadContentChannels();
     await Promise.all([channelsPromise, _loadContentTasks(channelsPromise), _loadContentOrders(), _loadLichTT(), _loadFreeOrders()]);
     updateStats(); render();
-    // Refresh _sheetOrderIds trước khi mirror (Task #80) — đảm bảo chống trùng dựa trên
+    // Refresh _sheetOrderIds trước khi mirror (Task #80) - đảm bảo chống trùng dựa trên
     // dữ liệu sheet mới nhất, không chỉ localStorage của riêng máy này.
     await _refreshSheetOrderIds();
     _mirrorAllSequential(contentOrders);
@@ -5119,7 +5168,7 @@ async function _autoSyncContent(){
     if(btn){btn.disabled=false;btn.textContent='↻ Lịch Content';}
   }
 }
-// Đồng bộ nền định kỳ (không toast, không khoá nút) — để việc bài Content bị xoá/sửa/thêm
+// Đồng bộ nền định kỳ (không toast, không khoá nút) - để việc bài Content bị xoá/sửa/thêm
 // bên trang Content phản ánh sang đây mà không cần bấm "Tải lại" thủ công.
 // (_contentSyncInterval khai báo sớm hơn ở gần đầu file, xem comment ở đó)
 function _hasActiveInput(){
@@ -5134,7 +5183,7 @@ async function _periodicContentSync(){
     // Không render khi đang có ô đang gõ dở (form sửa nội bộ, ô phân công trên card...)
     // để tránh render() ghi đè mất nội dung chưa lưu.
     if(!_hasActiveInput()) render();
-    // Refresh _sheetOrderIds trước khi mirror (Task #80) — xem giải thích ở _autoSyncContent().
+    // Refresh _sheetOrderIds trước khi mirror (Task #80) - xem giải thích ở _autoSyncContent().
     await _refreshSheetOrderIds();
     _mirrorAllSequential(contentOrders);
     _mirrorAllSequential(contentTasks);
@@ -5152,12 +5201,12 @@ async function _periodicContentSync(){
 // admin.html) không bao giờ được tự động Hoàn thành sau 24h ──────────────────────────
 // Phát hiện thật (2026-09-09): rà dữ liệu Content thấy 10 order kẹt "Chờ feedback" hàng TUẦN
 // (có việc từ 21/7), dù _autoCompleteFeedback24h() bên dưới đáng lẽ tự dọn sau 24h không phản
-// hồi. Nguyên nhân: mốc thời gian _feedbackAt chỉ được ghi trong _updateInternal() — tức CHỈ
+// hồi. Nguyên nhân: mốc thời gian _feedbackAt chỉ được ghi trong _updateInternal() - tức CHỈ
 // khi có người đổi trạng thái ngay trong admin.html. Nếu Kim Oanh/Khánh Huyền tự chuyển "Chờ
 // feedback" thẳng trên trang Content (không qua admin.html), không có override nào trong
 // internalTasks được tạo → _feedbackAt không bao giờ có giá trị → không bao giờ tự hoàn thành.
 // Content (Cloudflare KV) không lưu mốc thời gian đổi trạng thái nên không lấy lại được đúng
-// thời điểm gốc — chấp nhận dùng mốc "lần đầu admin.html/tracker nhận thấy trạng thái Chờ
+// thời điểm gốc - chấp nhận dùng mốc "lần đầu admin.html/tracker nhận thấy trạng thái Chờ
 // feedback" làm gốc tính 24h (thiệt hơn thực tế vài chục phút tới 90s, không đáng kể so với
 // việc bị treo cả tuần như hiện tại).
 function _backfillFeedbackTimestamps(){
@@ -5171,7 +5220,7 @@ function _backfillFeedbackTimestamps(){
     ov={id:co.id,_internal:true,_fromContentOrder:true,_contentOrderId:co._contentOrderId,
         title:co.title,assignedTo:co.assignedTo,deadline:co.deadline,deadlineTime:co.deadlineTime,
         plannedDate:co.deadline,status:co.status,linkResult:co.linkResult||'',
-        adminNote:co.adminNote,priority:co.priority,type:_LC_TO_GAS[co._rawType]||'khac',department:'Marketing – Truyền thông',
+        adminNote:co.adminNote,priority:co.priority,type:_LC_TO_GAS[co._rawType]||'khac',department:'Marketing - Truyền thông',
         createdBy:co.createdBy,_feedbackAt:new Date().toISOString(),completedBy:'',resultBy:''};
     internalTasks.push(ov);
     co._feedbackAt=ov._feedbackAt;
@@ -5180,11 +5229,11 @@ function _backfillFeedbackTimestamps(){
 }
 // ── Auto-complete feedback sau 24h ─────────────────────────────
 // Phản hồi thật (2026-09-10): cùng 1 đơn bị bắn 4 tin "✅ ĐÃ HOÀN THÀNH" giống hệt nhau, đúng
-// cùng 1 giây — do nhiều tab/phiên admin.html cùng mở (VD trình duyệt khôi phục lại nhiều tab
+// cùng 1 giây - do nhiều tab/phiên admin.html cùng mở (VD trình duyệt khôi phục lại nhiều tab
 // cũ cùng lúc sau khi khởi động lại máy) đều độc lập quét thấy cùng 1 đơn đã quá 24h Chờ
-// feedback và cùng tự hoàn thành + bắn tin — không phiên nào biết phiên kia đã xử lý, vì
+// feedback và cùng tự hoàn thành + bắn tin - không phiên nào biết phiên kia đã xử lý, vì
 // _updateInternal() chỉ so sánh với oldStatus trong bộ nhớ CỦA CHÍNH PHIÊN ĐÓ (đã tải từ trước,
-// không phải bản mới nhất). Vá bằng cờ đánh dấu "đã tự hoàn thành" lưu localStorage — chỉ chặn
+// không phải bản mới nhất). Vá bằng cờ đánh dấu "đã tự hoàn thành" lưu localStorage - chỉ chặn
 // được các tab/phiên CÙNG 1 trình duyệt (đúng kịch bản khả năng cao nhất ở đây), chưa chặn được
 // nếu 2 người ở 2 máy khác nhau cùng lúc quét trúng đúng 1 giây (xác suất rất thấp, chấp nhận).
 const KEY_AUTO24H_NOTIFIED = 'midu_auto24h_notified_ids';
@@ -5216,13 +5265,13 @@ async function _autoCompleteFeedback24h() {
       })});
       const _d24 = await _r24.json();
       o.status = 'hoan-thanh';
-      // Task #135: GAS đã khoá LockService — nếu máy khác vừa ghi Hoàn thành trước (alreadyDone),
+      // Task #135: GAS đã khoá LockService - nếu máy khác vừa ghi Hoàn thành trước (alreadyDone),
       // không bắn tin trùng nữa.
       if(!(_d24 && _d24.alreadyDone)) _notifyZaloStatusChange(o, 'hoan-thanh');
     } catch(e) { console.warn('[auto24h]', e); }
   }
   // Task #97: mở rộng sang Content Order (LC, override lưu trong internalTasks) + việc nội bộ
-  // MKT — 2 loại này không nằm trong allOrders/sheet Orders nên trước đây bị bỏ sót hoàn toàn
+  // MKT - 2 loại này không nằm trong allOrders/sheet Orders nên trước đây bị bỏ sót hoàn toàn
   // (phát hiện qua case VA-260713-013: Content đã đánh dấu Hoàn thành nhưng admin/tracker kẹt ở
   // "Đang xử lý"/"Feedback" mãi vì không có cơ chế nào tự dọn). Dùng _feedbackAt (thời điểm
   // chuyển sang Feedback, set sẵn trong _updateInternal) thay vì resultAt vì linkResult của LC
@@ -5239,15 +5288,15 @@ async function _autoCompleteFeedback24h() {
 
 // ── Cảnh báo Zalo khi 1 việc VỪA chuyển sang trễ deadline ──────────────────────
 // Phát hiện thật (2026-09-07): 225/278 order thường + nhiều Content Order bị trễ deadline mà
-// không ai để ý, vì trước giờ không có gì chủ động báo — chỉ lộ ra khi có người vào xem báo cáo.
+// không ai để ý, vì trước giờ không có gì chủ động báo - chỉ lộ ra khi có người vào xem báo cáo.
 // Bắn tin ngay lúc phát hiện (không đợi ai hỏi), gắn tên người phụ trách rõ ràng để đúng người
 // biết việc của mình đang trễ.
 //
-// SỬA (Task #136, 2026-09-11): bản đầu chỉ chống trùng bằng localStorage — bị bắn lặp 3 tin
+// SỬA (Task #136, 2026-09-11): bản đầu chỉ chống trùng bằng localStorage - bị bắn lặp 3 tin
 // giống hệt nhau cùng 1 giây khi nhiều máy khác nhau cùng lúc quét trúng 1 đơn (đúng lỗi đã gặp
 // ở Task #134/#135 cho tin "Hoàn thành", nay lặp lại cho tin "Trễ deadline"). Chuyển sang "xin
 // quyền" phía server (`action=claimOverdueNotify`, khoá bằng LockService + PropertiesService
-// trong GAS — xem `claimOverdueNotifyData()`) — chỉ máy nào ĐƯỢC server xác nhận `claimed:true`
+// trong GAS - xem `claimOverdueNotifyData()`) - chỉ máy nào ĐƯỢC server xác nhận `claimed:true`
 // mới được bắn tin, các máy khác dù cùng lúc cũng chỉ nhận `claimed:false` và im lặng. localStorage
 // giữ lại như bộ lọc nhanh (tránh gọi server lại cho việc đã biết chắc từng bắn), không còn là
 // nơi quyết định cuối cùng. Giới hạn còn lại: chỉ chạy được khi có ai đang mở admin.html.
@@ -5262,20 +5311,20 @@ async function _claimOverdueNotify(id){
   }catch(e){ return false; } // lỗi mạng: thà bỏ lỡ 1 tin còn hơn bắn nhầm khi không chắc
 }
 // ── CÔNG TẮC TẠM DỪNG tin "⏰ TRỄ DEADLINE" ───────────────────────────────────
-// Yêu cầu thật (2026-10-14): "Cho tạm dừng cái bắn tin cho anh nhé, spam nhiều quá" — kèm ảnh
+// Yêu cầu thật (2026-10-14): "Cho tạm dừng cái bắn tin cho anh nhé, spam nhiều quá" - kèm ảnh
 // chụp nhóm Zalo nhận liên tiếp 3 tin TRỄ DEADLINE lúc 08:29:01 / 08:29:04 / 08:29:07 (3 đơn
-// KHÁC nhau, không phải bắn trùng — là tồn đọng thật bị dồn bắn một lượt). Đã chốt phạm vi với
+// KHÁC nhau, không phải bắn trùng - là tồn đọng thật bị dồn bắn một lượt). Đã chốt phạm vi với
 // anh: CHỈ tắt loại tin này, 2 loại còn lại giữ nguyên (ZALO_NOTIFY_STATUS_CHANGE cho
-// feedback/hoàn thành ở trên, và tin "CÓ ORDER MỚI" bắn từ trang Content/order.html) — vì 2
+// feedback/hoàn thành ở trên, và tin "CÓ ORDER MỚI" bắn từ trang Content/order.html) - vì 2
 // loại đó bắn đúng lúc có sự kiện thật, không dồn cục.
 //
 // ĐỂ BẬT LẠI: đổi false → true rồi deploy (git push, GitHub Pages). Đặt cờ ở ĐẦU
 // _checkAndNotifyOverdue() chứ không phải trong _notifyZaloOverdue(), để lúc tạm dừng KHÔNG hề
 // đụng tới cơ chế "xin quyền bắn 1 lần duy nhất" (claimOverdueNotify phía GAS + localStorage,
-// Task #136) — nếu để nó vẫn chạy rồi mới chặn ở bước gửi thì toàn bộ việc đang trễ sẽ bị âm
+// Task #136) - nếu để nó vẫn chạy rồi mới chặn ở bước gửi thì toàn bộ việc đang trễ sẽ bị âm
 // thầm tiêu mất suất bắn, bật lại cũng không bao giờ được báo nữa.
 // LƯU Ý khi bật lại: mọi việc đang trễ tồn đọng sẽ được bắn dồn một lượt (đúng hiện tượng vừa
-// gặp). Muốn bật lại mà không bị dồn thì phải "đánh dấu đã báo" cho toàn bộ tồn đọng trước —
+// gặp). Muốn bật lại mà không bị dồn thì phải "đánh dấu đã báo" cho toàn bộ tồn đọng trước -
 // chưa làm, xem Task #142.
 const ZALO_NOTIFY_OVERDUE = false;
 function _notifyZaloOverdue(o){
@@ -5284,24 +5333,24 @@ function _notifyZaloOverdue(o){
   const daysLate = dl ? Math.round((today - dl)/(1000*60*60*24)) : null;
   const lines = [
     '⏰ TRỄ DEADLINE',
-    typeLabel+' — '+(o.projectName||o.title||'(chưa đặt tên)'),
-    'Người phụ trách: '+(o.assignedTo||'–'),
-    'Deadline: '+(o.deadline||'–')+(daysLate!=null?` (trễ ${daysLate} ngày)`:''),
+    typeLabel+' - '+(o.projectName||o.title||'(chưa đặt tên)'),
+    'Người phụ trách: '+(o.assignedTo||'-'),
+    'Deadline: '+(o.deadline||'-')+(daysLate!=null?` (trễ ${daysLate} ngày)`:''),
     'Xem chi tiết: '+ADMIN_SELF_URL+'?id='+encodeURIComponent(o.id),
   ];
   _sendZaloMessage(o.department, lines);
 }
 async function _checkAndNotifyOverdue(){
-  if(!ZALO_NOTIFY_OVERDUE) return 0; // tạm dừng theo yêu cầu 2026-10-14 — xem ZALO_NOTIFY_OVERDUE
-  // Dùng dữ liệu GỐC (allOrders/contentOrders/internalTasks), KHÔNG dùng getFilteredRows() —
+  if(!ZALO_NOTIFY_OVERDUE) return 0; // tạm dừng theo yêu cầu 2026-10-14 - xem ZALO_NOTIFY_OVERDUE
+  // Dùng dữ liệu GỐC (allOrders/contentOrders/internalTasks), KHÔNG dùng getFilteredRows() -
   // hàm đó lọc theo quyền xem của người đang đăng nhập (viewAll/assignedTo), nếu 1 nhân viên
   // thường (không phải admin) đang mở trang thì sẽ bỏ sót việc trễ của người khác.
   //
   // SỬA (Task #141, 2026-10-02): bắn nhầm "TRỄ DEADLINE" cho việc ĐÃ HOÀN THÀNH. Case thật:
-  // ADS-261001-024 "Midu - CON TRAI HAY CON GÁI DỄ THỪA CÂN HƠN" (lco-mup7eov0bujfx9) — bên
+  // ADS-261001-024 "Midu - CON TRAI HAY CON GÁI DỄ THỪA CÂN HƠN" (lco-mup7eov0bujfx9) - bên
   // trang Content trạng thái là "Hoàn thành", vậy mà 10:23 ngày 2/10 vẫn bị bắn tin trễ, Đỗ
   // Thuỳ Linh phản hồi ngay "xong rồi, trễ đâu". Nguyên nhân: mỗi Content Order có thể tồn tại
-  // 2 BẢN trong `all` — bản live đúng (contentOrders, đọc mới từ trang Content mỗi lần sync) và
+  // 2 BẢN trong `all` - bản live đúng (contentOrders, đọc mới từ trang Content mỗi lần sync) và
   // bản override cũ trong internalTasks (`_fromContentOrder:true`, CÙNG id "lco-..."). Bản
   // override chỉ nằm trong localStorage của riêng máy đó và KHÔNG BAO GIỜ được đồng bộ lại: nó
   // sinh ra lúc việc còn dở (vd _backfillFeedbackTimestamps() tạo khi đơn vào "Chờ feedback",
@@ -5310,7 +5359,7 @@ async function _checkAndNotifyOverdue(){
   // Hiển thị trên giao diện không lộ ra vì _loadContentOrders() đã có `resolvedStatus` (Task #97)
   // cho trạng thái Hoàn thành từ Content thắng override, và mọi chỗ render/quét khác đều đã lọc
   // `!t._fromContentOrder` (xem getFilteredRows ~dòng 2207, _autoCompleteFeedback24h ~dòng 5057)
-  // — DUY NHẤT hàm này quên lọc, nên nó đọc trúng bản override ôi và tưởng việc còn dang dở.
+  // - DUY NHẤT hàm này quên lọc, nên nó đọc trúng bản override ôi và tưởng việc còn dang dở.
   // Hai lớp chặn: (1) bỏ bản override Content Order khỏi danh sách quét; (2) gộp theo id, bản
   // live từ contentOrders ghi đè mọi bản sao cũ trùng id (phòng cả dòng sao lưu trong sheet nếu
   // vì lý do nào đó lọt qua _isMirrorRow).
@@ -5330,7 +5379,7 @@ async function _checkAndNotifyOverdue(){
     if(notified.has(o.id)) continue; // đã biết chắc máy này từng bắn, khỏi hỏi server lại
     const claimed = await _claimOverdueNotify(o.id);
     _addOverdueNotifiedId(o.id); // dù claimed hay không cũng nhớ cục bộ, khỏi hỏi lại lần sau
-    if(!claimed) continue; // máy khác đã bắn rồi (hoặc đã seed từ trước) — im lặng
+    if(!claimed) continue; // máy khác đã bắn rồi (hoặc đã seed từ trước) - im lặng
     _notifyZaloOverdue(o);
     count++;
   }
@@ -5362,7 +5411,7 @@ function openAddInternal(contentOrderId=''){
 }
 function openEditInternal(id){
   // Task #141: contentOrders đứng TRƯỚC internalTasks. Trước đây internalTasks đứng trước nên
-  // với id "lco-..." bản override cũ trong localStorage luôn thắng — mở modal sửa 1 Content Order
+  // với id "lco-..." bản override cũ trong localStorage luôn thắng - mở modal sửa 1 Content Order
   // đã Hoàn thành bên trang Content vẫn hiện trạng thái/kết quả cũ, bấm Lưu là đẩy ngược trạng
   // thái cũ đó về trang Content. Bản trong contentOrders mới là bản đã gộp đúng (Content + phần
   // override hợp lệ, xem `resolvedStatus` trong _loadContentOrders).
@@ -5429,7 +5478,7 @@ async function deleteInternalTask(){
   if(idx>=0){ internalTasks.splice(idx,1); _saveInternal(); }
   // internalTasks chỉ lưu localStorage (không đồng bộ giữa các máy), nhưng nếu việc này đã
   // từng được mirror sang sheet Orders làm bản sao lưu (_mirrorOrderToSheet) thì dòng đó sẽ
-  // nằm lại vĩnh viễn không ai xoá được nữa nếu không dọn ở đây — mirror chỉ ghi 1 chiều.
+  // nằm lại vĩnh viễn không ai xoá được nữa nếu không dọn ở đây - mirror chỉ ghi 1 chiều.
   if(_sheetOrderIds.has(id)){
     try{
       const r=await fetch(getGasUrl(),{method:'POST',body:JSON.stringify({action:'deleteOrder',id})});
@@ -5462,19 +5511,19 @@ function openLcoDetail(id){
   let html='';
   html+=_lcoRow('Mã order', t._orderCode);
   html+=_lcoRow('Loại', typeInfo.icon+' '+typeInfo.label);
-  html+=_lcoRow('Dự án / nội dung', ro.project||'—');
-  html+=_lcoRow('Người phụ trách', t.assignedTo||ro.person||'—');
+  html+=_lcoRow('Dự án / nội dung', ro.project||'-');
+  html+=_lcoRow('Người phụ trách', t.assignedTo||ro.person||'-');
   html+=_lcoRow(t._rawType==='chatbot'?'Ngày bắn bot':'Deadline',
-    ro.deadline?(ro.deadline+(ro.deadlineTime?' · '+ro.deadlineTime:'')):'—');
-  html+=_lcoRow('Độ ưu tiên', ro.priority||'—');
-  html+=_lcoRow('Người yêu cầu', ro.requester||'—');
-  html+=_lcoRow('Phòng ban', ro.department||'—');
+    ro.deadline?(ro.deadline+(ro.deadlineTime?' · '+ro.deadlineTime:'')):'-');
+  html+=_lcoRow('Độ ưu tiên', ro.priority||'-');
+  html+=_lcoRow('Người yêu cầu', ro.requester||'-');
+  html+=_lcoRow('Phòng ban', ro.department||'-');
   (typeInfo.fields||[]).forEach(f=>{
     const v=det[f.k]; if(!v) return;
     const isLink=f.k==='refLink'||f.k==='creativeLink'||f.k==='mediaLink'||String(v).startsWith('http');
     html+=_lcoRow(f.label, v, isLink);
   });
-  html+=_lcoRow('Trạng thái order', stMap[t.status]||ro.status||'—');
+  html+=_lcoRow('Trạng thái order', stMap[t.status]||ro.status||'-');
   if(t.linkResult) html+=_lcoRow('Link thành phẩm', t.linkResult, true);
   document.getElementById('lco-detail-body').innerHTML=html||'<em style="color:var(--atext3)">Không có thông tin chi tiết</em>';
   const editBtn=document.getElementById('lco-detail-edit-btn');

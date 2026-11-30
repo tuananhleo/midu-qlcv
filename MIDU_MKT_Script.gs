@@ -4,7 +4,7 @@
 
 const SHEET_NAME = 'Orders';
 
-// Cột cố định — KHÔNG thay đổi thứ tự các trường admin ở cuối
+// Cột cố định - KHÔNG thay đổi thứ tự các trường admin ở cuối
 const COLS = [
   // Người order
   'id', 'type', 'submittedAt',
@@ -50,13 +50,13 @@ const HEADERS = [
   'Người nhập kết quả', 'Thời gian nhập kết quả',
 ];
 
-// Cột admin — cố định ở cuối
+// Cột admin - cố định ở cuối
 const ADMIN_KEYS = ['status', 'assignedTo', 'linkResult', 'adminNote', 'clientNote', 'completedAt', 'completedBy', 'resultBy', 'resultAt'];
 
 // ── Phòng ban và Form Schema mặc định ────────────────────────
 const DEFAULT_DEPARTMENTS = [
-  'Kinh doanh', 'Kế toán – Tài chính', 'Nhân sự', 'Vận hành',
-  'Ban Giám đốc', 'Marketing – Truyền thông', 'Kho – Logistics', 'Khác',
+  'Kinh doanh', 'Kế toán - Tài chính', 'Nhân sự', 'Vận hành',
+  'Ban Giám đốc', 'Marketing - Truyền thông', 'Kho - Logistics', 'Khác',
 ];
 
 const DEFAULT_FORM_SCHEMA = {
@@ -73,7 +73,7 @@ const DEFAULT_FORM_SCHEMA = {
     { id:'d_objective',  label:'Mục tiêu / Tên nội dung video', type:'text',     placeholder:'VD: Video sản phẩm 360mcg, Hướng dẫn tập luyện...', span:2 },
     { id:'d_script',     label:'Kịch bản chi tiết',             type:'textarea', placeholder:'Viết kịch bản hoặc dán link file/NAS. Bôi đỏ keyword hoặc nội dung cần làm nổi bật.', span:2, rows:6 },
     { id:'d_duration',   label:'Thời lượng dự kiến',            type:'text',     placeholder:'VD: 30s, 60s, 2 phút', span:1 },
-    { id:'d_voice',      label:'Yêu cầu giọng đọc',             type:'text',     placeholder:'VD: Nữ – nhẹ nhàng, Nam – chuyên nghiệp, theo content', span:1 },
+    { id:'d_voice',      label:'Yêu cầu giọng đọc',             type:'text',     placeholder:'VD: Nữ - nhẹ nhàng, Nam - chuyên nghiệp, theo content', span:1 },
     { id:'d_ref_video',  label:'Link video tham khảo',          type:'url',      placeholder:'https://...', span:2 },
     { id:'d_note_video', label:'Lưu ý thêm',                    type:'textarea', placeholder:'Yêu cầu về hình ảnh, âm nhạc, hiệu ứng...', span:2 },
   ],
@@ -130,7 +130,7 @@ function loadFormSchema() {
 function saveFormSchemaData(schema) {
   const sheet = getOrCreateSheet();
   const oldSchema = loadFormSchema();
-  const fixedIds = new Set(COLS); // Các cột cố định — không bao giờ tự xóa
+  const fixedIds = new Set(COLS); // Các cột cố định - không bao giờ tự xóa
 
   // Build map fieldId → label từ schema (bỏ qua types, departments, fixedIds)
   function buildMeta(s) {
@@ -160,7 +160,7 @@ function saveFormSchemaData(schema) {
   Object.entries(newMeta).forEach(([fieldId, newLabel]) => {
     const currentLabel = fieldSchemaMap[fieldId] || oldMeta[fieldId];
     if (currentLabel) {
-      // Field đã tồn tại — đổi tên nếu label thay đổi
+      // Field đã tồn tại - đổi tên nếu label thay đổi
       if (currentLabel !== newLabel) {
         const colIdx = headerMap[currentLabel];
         if (colIdx !== undefined) {
@@ -172,7 +172,7 @@ function saveFormSchemaData(schema) {
         changed = true;
       }
     } else {
-      // Field mới — thêm cột trước phần Admin
+      // Field mới - thêm cột trước phần Admin
       if (headerMap[newLabel] === undefined) {
         const insertAt = getInsertAt(headerMap);
         sheet.insertColumnBefore(insertAt);
@@ -277,7 +277,7 @@ function doGet(e) {
     if (action === 'getLichTT')    return respond(getLichTTData());
     if (action === 'ping')         return respond({ ok: true, time: new Date().toISOString() });
 
-    // Cần đăng nhập — lộ thông tin nội bộ (username, role, vai trò/quyền)
+    // Cần đăng nhập - lộ thông tin nội bộ (username, role, vai trò/quyền)
     if (action === 'getUsers' || action === 'getRoles') {
       const auth = requireAuth((e.parameter || {}).token);
       if (auth.error) return respond(auth);
@@ -294,7 +294,7 @@ function doPost(e) {
     const data = JSON.parse(e.postData.contents);
     const action = data.action;
 
-    // Không cần đăng nhập — form order.html là public, ai trong công ty có link
+    // Không cần đăng nhập - form order.html là public, ai trong công ty có link
     // cũng gửi yêu cầu được, không bắt buộc có tài khoản QLCV.
     if (action === 'loginUser')    return respond(loginUserData(data.username, data.password));
     if (action === 'submitOrders') return respond(submitOrdersData(data.orders));
@@ -322,7 +322,7 @@ function doPost(e) {
       if (!hasPerm(authUser, 'canFormBuilder')) return respond({ error: 'Không có quyền chỉnh sửa form' });
       return respond(saveFormSchemaData(data.schema));
     }
-    // Chỉ admin (canUserMgmt) — trừ tự đổi mật khẩu của chính mình
+    // Chỉ admin (canUserMgmt) - trừ tự đổi mật khẩu của chính mình
     if (action === 'createUser') {
       if (!hasPerm(authUser, 'canUserMgmt')) return respond({ error: 'Không có quyền quản lý người dùng' });
       return respond(createUserData(data.user));
@@ -357,7 +357,7 @@ function doPost(e) {
 
 // ── Tách brief dự án tổng hợp thành các đầu việc cụ thể bằng AI (Gemini) ──────
 // Dùng cho các đơn kiểu "1 dự án gồm nhiều đầu việc khác loại" (VD brief từ
-// 1Office) — admin dán nguyên văn bản, AI trả về danh sách việc con đã gợi ý
+// 1Office) - admin dán nguyên văn bản, AI trả về danh sách việc con đã gợi ý
 // đúng loại (type) để admin xem lại/sửa rồi mới tạo hàng loạt, không tự động
 // tạo thẳng (luôn cần người duyệt qua).
 function splitProjectAI(description) {
@@ -373,7 +373,7 @@ function splitProjectAI(description) {
     + '"thiet-ke" (thiết kế hình ảnh/banner/ấn phẩm), "video-ai" (video/video AI), '
     + '"media" (quay/chụp), "chay-ads" (chạy quảng cáo), "content" (viết nội dung/bài đăng), '
     + '"lich-truyen-thong" (đặt LỊCH bắn tin nhắn/bot hàng loạt theo thời gian), '
-    + '"chatbot" (setup LINK qua chatbot để thu thập thông tin — link đăng ký, link điểm danh, '
+    + '"chatbot" (setup LINK qua chatbot để thu thập thông tin - link đăng ký, link điểm danh, '
     + 'link thi... KHÔNG phải đặt lịch bắn tin; nếu văn bản có chữ "chatbot" hoặc mô tả việc '
     + 'tạo link đăng ký/điểm danh/thi/thu thông tin qua bot thì luôn xếp vào đây), '
     + '"khac" (việc không thuộc các loại trên, VD: setup hệ thống thanh toán, làm landing page).\n'
@@ -409,7 +409,7 @@ function splitProjectAI(description) {
 
 // ── Submit nhiều orders cùng lúc ─────────────────────────────
 // Order loại 'lich-truyen-thong' được tách ghi riêng vào sheet Lịch T.Thông
-// (không ghi vào sheet Orders) — xem mục LỊCH TRUYỀN THÔNG bên dưới.
+// (không ghi vào sheet Orders) - xem mục LỊCH TRUYỀN THÔNG bên dưới.
 function submitOrdersData(orders) {
   if (!Array.isArray(orders) || orders.length === 0) return { error: 'Không có order nào' };
   const ids = [];
@@ -456,7 +456,7 @@ function getOrdersData() {
 
   // Hàm chuyển giá trị ô Sheets thành string: Date → YYYY-MM-DD (kèm giờ:phút:giây nếu có,
   // VD submittedAt/completedAt/resultAt), khác → String(). Sheets tự động chuyển chuỗi
-  // "dd/mm/yyyy HH:MM:SS" client gửi lên thành ô Date thật — nếu chỉ lấy phần ngày (như
+  // "dd/mm/yyyy HH:MM:SS" client gửi lên thành ô Date thật - nếu chỉ lấy phần ngày (như
   // trước đây) sẽ mất giờ, và khi client parse lại "YYYY-MM-DD" trơn thành Date, JS hiểu
   // là nửa đêm UTC, quy đổi sang giờ VN (UTC+7) ra sai lệch 7 tiếng. Giữ nguyên giờ khi
   // khác nửa đêm; field date-only thật (deadline) luôn có giờ = 00:00:00 nên vẫn hiện
@@ -491,10 +491,10 @@ function getOrdersData() {
 }
 
 function addOrderData(order) {
-  // Khoá tạm trong lúc kiểm tra ID trùng + ghi dòng — nếu không có khoá này, 2 trình duyệt
+  // Khoá tạm trong lúc kiểm tra ID trùng + ghi dòng - nếu không có khoá này, 2 trình duyệt
   // cùng đồng bộ 1 order Content mới gần như cùng lúc (VD 2 tab admin.html) đều "tưởng" order
   // đó chưa từng ghi, cả 2 cùng appendRow (ra 2 dòng trùng ID trong sheet) VÀ cả 2 cùng bắn
-  // trùng thông báo Zalo — phát hiện qua phản hồi thật 2026-08-18 ("Bị lặp tin thông báo này").
+  // trùng thông báo Zalo - phát hiện qua phản hồi thật 2026-08-18 ("Bị lặp tin thông báo này").
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -509,7 +509,7 @@ function addOrderData(order) {
     const schema = loadSchema();
     const headerMap = getHeaderMap(sheet);
 
-    // Đã có dòng với đúng ID này rồi thì coi như ghi xong (idempotent) — KHÔNG appendRow lần
+    // Đã có dòng với đúng ID này rồi thì coi như ghi xong (idempotent) - KHÔNG appendRow lần
     // nữa. isNew:false báo cho client biết đây không phải lần ghi đầu, để không bắn lại thông
     // báo Zalo (xem _mirrorOrderToSheet() trong admin.html).
     const idColIdx = headerMap['ID'];
@@ -548,13 +548,13 @@ function addOrderData(order) {
 
 function updateOrderData(id, updates) {
   // Khoá cả script (Task #134/#135): nhiều máy/tab admin.html cùng tự động chuyển 1 đơn sang
-  // Hoàn thành sau 24h Chờ feedback (mỗi máy quét độc lập, không biết máy khác đã xử lý) —
+  // Hoàn thành sau 24h Chờ feedback (mỗi máy quét độc lập, không biết máy khác đã xử lý) -
   // từng bắn trùng 3-4 tin Zalo giống hệt nhau cùng 1 giây vì mỗi trình duyệt chỉ tự chống
   // trùng được bằng localStorage của chính nó, không chia sẻ được giữa các máy khác nhau.
   // LockService là nơi DUY NHẤT mọi máy đều phải đi qua khi ghi, nên dùng nó để đảm bảo chỉ
-  // đúng 1 request thấy trạng thái CŨ THẬT — các request đến sau (dù cách nhau vài mili-giây)
+  // đúng 1 request thấy trạng thái CŨ THẬT - các request đến sau (dù cách nhau vài mili-giây)
   // sẽ thấy dòng đã Hoàn thành rồi và trả về alreadyDone:true để client biết KHÔNG bắn tin nữa.
-  // Không đụng gì tới việc bắn tin Zalo (vẫn ở trình duyệt như cũ) — chỉ thêm bước "hỏi server
+  // Không đụng gì tới việc bắn tin Zalo (vẫn ở trình duyệt như cũ) - chỉ thêm bước "hỏi server
   // trước khi bắn" để biết có phải mình là người xử lý đầu tiên hay không.
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -604,7 +604,7 @@ function updateOrderData(id, updates) {
 }
 
 // Task #136: cảnh báo "⏰ TRỄ DEADLINE" (admin.html, _checkAndNotifyOverdue) trước đây chỉ
-// chống trùng bằng localStorage của trình duyệt — không chặn được khi nhiều máy khác nhau
+// chống trùng bằng localStorage của trình duyệt - không chặn được khi nhiều máy khác nhau
 // cùng lúc quét trúng 1 đơn (đúng lỗi đã gặp ở Task #134/#135 cho tin "Hoàn thành", giờ lặp
 // lại cho tin "Trễ deadline"). Dùng PropertiesService (bộ nhớ key-value bền vững của GAS,
 // không có hạn hết hạn như CacheService) + LockService để đảm bảo mỗi đơn CHỈ ĐƯỢC "nhận
@@ -779,7 +779,7 @@ function getOrCreateUsersSheet() {
   return sh;
 }
 
-// Đọc quyền tuỳ chỉnh JSON an toàn — trả về {} nếu trống/lỗi (nghĩa là không override
+// Đọc quyền tuỳ chỉnh JSON an toàn - trả về {} nếu trống/lỗi (nghĩa là không override
 // gì, dùng nguyên quyền mặc định theo vai trò).
 function _parsePermOverrides(val) {
   if (!val) return {};
@@ -883,7 +883,7 @@ function deleteUserData(id) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// PHIÊN ĐĂNG NHẬP (Sessions sheet) — bắt buộc mọi action ghi/xoá
+// PHIÊN ĐĂNG NHẬP (Sessions sheet) - bắt buộc mọi action ghi/xoá
 // phải kèm token hợp lệ, thay vì chỉ kiểm tra ở màn hình đăng nhập
 // phía client (trước đây API mở hoàn toàn, ai biết URL cũng gọi
 // thẳng được mà không cần đăng nhập).
@@ -904,7 +904,7 @@ function getOrCreateSessionsSheet() {
   return sh;
 }
 
-// Dọn các phiên đã hết hạn — gọi khi đăng nhập mới, để sheet không phình to dần.
+// Dọn các phiên đã hết hạn - gọi khi đăng nhập mới, để sheet không phình to dần.
 function _cleanExpiredSessions(sh) {
   const last = sh.getLastRow();
   if (last <= 1) return;
@@ -975,7 +975,7 @@ function requireAuth(token) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// VAI TRÒ (Roles sheet) — trước đây BUILTIN_ROLES/PERM_LEVELS và vai
+// VAI TRÒ (Roles sheet) - trước đây BUILTIN_ROLES/PERM_LEVELS và vai
 // trò tuỳ chỉnh chỉ định nghĩa/lưu ở client (localStorage), server
 // không biết role nào có quyền gì nên không tự chặn được. Nay chuyển
 // toàn bộ vai trò (gốc + tuỳ chỉnh) sang lưu ở đây, admin.html đọc
@@ -983,14 +983,14 @@ function requireAuth(token) {
 // ═══════════════════════════════════════════════════════════════
 const SHEET_ROLES = 'Roles';
 
-// 3 mức quyền cơ bản — khớp PERM_LEVELS phía admin.html.
+// 3 mức quyền cơ bản - khớp PERM_LEVELS phía admin.html.
 const PERM_LEVELS_GAS = {
   admin:    { canDelete:true,  canSettings:true,  canFormBuilder:true,  canUserMgmt:true,  canReport:true  },
   leader:   { canDelete:false, canSettings:false, canFormBuilder:false, canUserMgmt:false, canReport:true  },
   employee: { canDelete:false, canSettings:false, canFormBuilder:false, canUserMgmt:false, canReport:false },
 };
 
-// Vai trò gốc — seed lần đầu khi sheet Roles chưa có dữ liệu (copy từ
+// Vai trò gốc - seed lần đầu khi sheet Roles chưa có dữ liệu (copy từ
 // BUILTIN_ROLES cũ trong admin.html, giữ nguyên id/label/icon/permLevel).
 const BUILTIN_ROLES_GAS = [
   { id:'admin',           label:'Quản trị viên',          icon:'🔑', permLevel:'admin'    },
@@ -1099,7 +1099,7 @@ function deleteRoleData(id) {
 }
 
 // Tính quyền hiệu lực của user (theo permLevel của role + permOverrides riêng)
-// rồi kiểm tra 1 quyền cụ thể — dùng để chặn action nhạy cảm trong doPost.
+// rồi kiểm tra 1 quyền cụ thể - dùng để chặn action nhạy cảm trong doPost.
 function hasPerm(user, key) {
   const rolesData = getRolesData();
   const roleDef = (rolesData.roles || []).find(r => r.id === user.role);
@@ -1111,7 +1111,7 @@ function hasPerm(user, key) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// LỊCH TRUYỀN THÔNG (sheet ngoài — nay là nguồn ghi/đọc chính thức
+// LỊCH TRUYỀN THÔNG (sheet ngoài - nay là nguồn ghi/đọc chính thức
 // cho loại order 'lich-truyen-thong', TÁCH RIÊNG khỏi sheet Orders
 // để tránh sheet Orders phình to theo tần suất lịch bắn bot)
 // ═══════════════════════════════════════════════════════════════
@@ -1120,15 +1120,15 @@ function hasPerm(user, key) {
 // Cột gốc: A=STT, B=Ngày order, C=Giờ bán bot, D=Ngày bán bot,
 //          E=Tên chương trình, F=Đối tượng, G=Page, H=Công cụ,
 //          I=Nội dung, J=Hình ảnh, K=Trạng thái
-// Cột mới thêm (L–Q) để quản lý được như order bình thường trong admin.html:
+// Cột mới thêm (L-Q) để quản lý được như order bình thường trong admin.html:
 //          L=ID, M=Người yêu cầu, N=Phòng ban, O=Độ ưu tiên,
 //          P=Người phụ trách, Q=Link kết quả
 const LICH_TT_SHEET_ID = '1viTfNbzImR6nCXvp5Z5Ez345uRM5beXcTw19jaP1xWc';
-const LICH_TT_NUM_COLS = 17; // A–Q
+const LICH_TT_NUM_COLS = 17; // A-Q
 const LICH_TT_EXTRA_HEADERS = ['ID', 'Người yêu cầu', 'Phòng ban', 'Độ ưu tiên', 'Người phụ trách', 'Link kết quả'];
 
 // Trạng thái nội bộ (giống order thường) ↔ nhãn tiếng Việt trong cột K.
-// Trước đây cột này chỉ dùng "Đã bắn" như 1 nhật ký (ghi sau khi đã bắn xong) —
+// Trước đây cột này chỉ dùng "Đã bắn" như 1 nhật ký (ghi sau khi đã bắn xong) -
 // giờ dùng thêm các trạng thái khác để theo dõi được cả việc CHƯA bắn.
 const LICH_TT_STATUS_TO_LABEL = { 'chua-lam':'Chưa làm', 'dang-xu-ly':'Đang làm', 'feedback':'Chờ feedback', 'hoan-thanh':'Đã bắn', 'huy':'Huỷ' };
 const LICH_TT_LABEL_TO_STATUS = { 'chưa làm':'chua-lam', 'đang làm':'dang-xu-ly', 'chờ feedback':'feedback', 'đã bắn':'hoan-thanh', 'huỷ':'huy', 'hủy':'huy' };
@@ -1138,8 +1138,8 @@ function _lichTTSheet() {
   return ss.getSheets()[0]; // Tab đầu tiên: Lịch TT
 }
 
-// Đảm bảo có đủ 6 cột mở rộng L–Q (idempotent — gọi nhiều lần không sao,
-// chỉ ghi header nếu ô đó đang trống, không đụng dữ liệu cũ ở A–K).
+// Đảm bảo có đủ 6 cột mở rộng L-Q (idempotent - gọi nhiều lần không sao,
+// chỉ ghi header nếu ô đó đang trống, không đụng dữ liệu cũ ở A-K).
 function _ensureLichTTExtraCols(sheet) {
   const headerRow = 3; // hàng 3 là header chính (theo cấu trúc sheet hiện tại)
   const existing = sheet.getRange(headerRow, 12, 1, 6).getValues()[0]; // L3:Q3
@@ -1188,7 +1188,7 @@ function getLichTTData() {
           stt:         String(row[0] || ''),
           ngayOrder:   fmtDate(row[1]),
           gioBot:      String(row[2] || ''),
-          ngayBot:     fmtDate(row[3]),   // cột D — ngày phát sóng, dùng để check conflict
+          ngayBot:     fmtDate(row[3]),   // cột D - ngày phát sóng, dùng để check conflict
           chuongTrinh: String(row[4] || ''),
           doiTuong:    String(row[5] || ''),
           page:        String(row[6] || ''),
@@ -1271,7 +1271,7 @@ function updateLichTTEntryData(id, updates) {
 }
 
 // Chạy hàm này 1 lần từ trình soạn thảo Apps Script (nút "Chạy") để xin quyền
-// UrlFetchApp (gọi Gemini API cho tính năng tách việc AI) — chỉ cần làm 1 lần duy nhất.
+// UrlFetchApp (gọi Gemini API cho tính năng tách việc AI) - chỉ cần làm 1 lần duy nhất.
 function _testAuthExternalRequest() {
   UrlFetchApp.fetch('https://www.google.com');
   Logger.log('OK - da co quyen goi ra ngoai');
