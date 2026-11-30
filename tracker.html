@@ -556,6 +556,7 @@ const KEY_CONTENT_HIDDEN = 'midu_content_hidden';
 const KEY_CO_CACHE       = 'midu_content_orders_cache';
 const KEY_CT_CACHE       = 'midu_ct_cache';
 const KEY_LTT_CACHE      = 'midu_lichtt_cache';
+const KEY_FO_CACHE       = 'midu_free_orders_cache'; // Task #143 — order "ngoài content fanpage"
 const KEY_CACHE          = 'midu_mkt_orders_cache';
 // Trang Content đã chuyển từ Supabase sang Cloudflare KV (qua Pages Function /api/kv) —
 // phát hiện 2026-08-11 (Supabase cũ bị khoá quota, người viết trang Content chuyển hẳn
@@ -588,6 +589,7 @@ let internalTasks = [];
 let contentTasks  = [];
 let contentOrders = [];
 let lichTTOrders  = []; // order Lịch T.Thông — sheet riêng (LICH_TT_SHEET_ID qua GAS), chỉ xem
+let freeOrders    = []; // Task #143 — order "ngoài content fanpage" từ trang /order/, chỉ xem
 let _contentChannelMap = {}; // { 'ch-menaq7': 'Fanpage Midu MenaQ7', ... }
 
 // ── LC Order helpers ───────────────────────────────────────────
@@ -810,9 +812,10 @@ async function loadOrders(notify=false) {
   try { const c=JSON.parse(localStorage.getItem(KEY_CT_CACHE)||'null'); if(Array.isArray(c)&&c.length) contentTasks=c; } catch(e){}
   try { const c=JSON.parse(localStorage.getItem(KEY_CO_CACHE)||'null'); if(Array.isArray(c)&&c.length) contentOrders=c; } catch(e){}
   try { const c=JSON.parse(localStorage.getItem(KEY_LTT_CACHE)||'null'); if(Array.isArray(c)&&c.length) lichTTOrders=c; } catch(e){}
+  try { const c=JSON.parse(localStorage.getItem(KEY_FO_CACHE)||'null'); if(Array.isArray(c)&&c.length) freeOrders=c; } catch(e){}
 
   // ── B2: Render ngay nếu có cache ────────────────────────────────
-  const _hasData=()=>allOrders.length||contentOrders.length||contentTasks.length||lichTTOrders.length||internalTasks.filter(t=>!t._fromContentOrder).length;
+  const _hasData=()=>allOrders.length||contentOrders.length||contentTasks.length||lichTTOrders.length||freeOrders.length||internalTasks.filter(t=>!t._fromContentOrder).length;
   if(_hasData()){
     try { updateStats(); buildDeptChips(); buildTypeChips(); buildStatusChips(); updatePeriodLabel(); render(); } catch(e){}
     document.getElementById('loading-state').classList.add('hidden');
@@ -838,6 +841,7 @@ async function loadOrders(notify=false) {
     channelsPromise,
     loadContentTasks(channelsPromise).catch(e=>console.warn('[ContentTasks]',e.message)),
     loadContentOrders(channelsPromise).catch(e=>console.warn('[ContentOrders]',e.message)),
+    loadFreeOrders().catch(e=>console.warn('[FreeOrders]',e.message)),
   ]);
   if(_hasData()){
     try { updateStats(); buildDeptChips(); buildTypeChips(); buildStatusChips(); updatePeriodLabel(); render(); } catch(e){}
@@ -920,7 +924,7 @@ function getFilteredRows(){
 
   // Internal tasks: lọc kỳ theo deadline + loại (map LC rawType→GAS type)
   const _iPR = (currentPeriod && currentPeriod!=='all') ? (currentPeriod==='custom'?customRange:getDateRange(currentPeriod)) : null;
-  const intRows = [...contentOrders,...contentTasks,...lichTTOrders,...internalTasks.filter(t=>!t._fromContentOrder)].filter(t=>{
+  const intRows = [...contentOrders,...contentTasks,...lichTTOrders,...freeOrders,...internalTasks.filter(t=>!t._fromContentOrder)].filter(t=>{
     // Luôn hiện việc chưa làm/đang làm/trễ hạn dù ngoài kỳ đang chọn — khớp đúng quy tắc
     // filterByPeriod() đang áp cho đơn GAS thường (xem hàm đó), tránh lệch tổng với admin.html.
     const _tDl=parseDl({deadline:t.deadline||t.plannedDate||''});
@@ -929,7 +933,7 @@ function getFilteredRows(){
       if(_tDl) { const _to=new Date(_iPR.to.getTime()+86400000); if(!(_tDl>=_iPR.from&&_tDl<_to)) return false; }
     }
     if(filters.type) {
-      const gasType = (t._fromContent||t._fromLichTT) ? t.type : (_LC_TO_GAS[t._rawType||'']||t._rawType||'');
+      const gasType = (t._fromContent||t._fromLichTT||t._fromFreeOrder) ? t.type : (_LC_TO_GAS[t._rawType||'']||t._rawType||'');
       if(gasType!==filters.type) return false;
     }
     if(_overdueFilter){ const _idl=parseDl({deadline:t.deadline||t.plannedDate||''}); if(!_idl||_idl>=today) return false; }
@@ -1356,6 +1360,28 @@ function renderIntCard(t) {
     </div>`;
   }
 
+  // ── Order "ngoài content fanpage" (trang /order/) — Task #143, chỉ xem ──
+  if(t._fromFreeOrder){
+    return `<div class="${cardCls}">
+      <div class="p-4">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="meta-tag" style="background:rgba(217,119,6,.15);color:#f59e0b">🧩 Order ngoài content</span>
+          ${t._foDept?`<span class="meta-tag" style="background:rgba(217,119,6,.1);color:#d97706">🏷️ ${t._foDept}</span>`:''}
+          <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:${s.bg};color:${s.color}">${s.label}</span>
+          <span class="ml-auto font-mono text-xs" style="color:var(--ttext3)">${t._freeOrderId||t.id}</span>
+        </div>
+        ${_titleBlockHTML(t.projectName||t.title, '--ttext')}
+        <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs mb-2">
+          ${t.requester?`<div><span style="color:var(--ttext3)">Người order: </span><span class="font-medium" style="color:var(--ttext2)">${t.requester}</span></div>`:''}
+          <div><span style="color:var(--ttext3)">Deadline: </span><span class="${dlCls}" style="${!dlCls?'color:var(--ttext2)':''}">${dlStr}${dlTimeStr}${dlBadge}</span></div>
+          ${t.assignedTo?`<div><span style="color:var(--ttext3)">Phụ trách: </span><span class="font-medium" style="color:var(--ttext2)">👤 ${t.assignedTo}</span></div>`:''}
+        </div>
+        ${t.adminNote?`<div class="text-xs italic mb-2" style="color:var(--ttext3);white-space:pre-line">📝 ${t.adminNote}</div>`:''}
+      </div>
+    ${t.linkResult?`<div class="info-strip space-y-2">${_linkRowsHTML(t.linkResult,'--ttext3','--ttext2')}</div>`:''}
+    </div>`;
+  }
+
   // ── Content task từ Lịch Content — chỉ xem (tracker là trang public, không đăng nhập;
   // sửa trạng thái ghi ngược về Supabase chỉ cho phép ở admin.html, xem Task #66) ──
   if(t._fromContent){
@@ -1616,6 +1642,39 @@ async function loadContentOrders(channelsReady){
 
 // Lịch T.Thông — sheet riêng (LICH_TT_SHEET_ID qua GAS). Tracker chỉ xem, không sửa
 // (sửa trạng thái/phân công chỉ làm được ở admin.html).
+// ── Order "ngoài content fanpage" (trang /order/) — Task #143, CHỈ XEM ────────────
+// Cùng nguồn/cùng cách map với admin.html (xem _loadFreeOrders bên đó để biết đầy đủ lý do).
+// Tracker là trang public không đăng nhập nên chỉ hiển thị, mọi thao tác sửa làm ở admin.html
+// — giống hệt cách đang đối xử với Lịch T.Thông và Content Task.
+const _FO_KEY='content-plan-orders-free-v1';
+const _FO_DEPT_TO_GAS={'Thiết kế':'thiet-ke','Video':'video-ai','Ads':'chay-ads','Chatbot':'lich-truyen-thong','Khác':'khac'};
+const _FO_STATUS_TO_QLCV={'Chưa làm':'chua-lam','Đang làm':'dang-xu-ly','Đã xong':'hoan-thanh','Hủy':'huy'};
+async function loadFreeOrders(){
+  try{
+    const resp=await fetch(`${_CT_API_BASE}?id=${encodeURIComponent(_FO_KEY)}`,{signal:AbortSignal.timeout(8000)});
+    if(!resp.ok) return;
+    const data=_parseContentJSON(await resp.text());
+    const raw=data?.[0]?.value;
+    const rows=typeof raw==='string'?JSON.parse(raw):(Array.isArray(raw)?raw:[]);
+    freeOrders=rows.filter(o=>o&&o.id).map(o=>{
+      const briefLines=[o.brief?`Brief: ${o.brief}`:'', o.note?`Ghi chú: ${o.note}`:''].filter(Boolean);
+      return {
+        id:'fo-'+o.id, _internal:true, _fromFreeOrder:true, _freeOrderId:o.id, _rawFree:o,
+        _foDept:o.dept||'Khác',
+        title:o.title||'(Chưa đặt tên)', projectName:o.title||'(Chưa đặt tên)',
+        requester:o.requester||'', assignedTo:o.assignee||'',
+        department:'Marketing – Truyền thông',
+        deadline:o.deadline||'', deadlineTime:o.deadlineTime||'', plannedDate:o.deadline||'',
+        status:_FO_STATUS_TO_QLCV[o.status]||'chua-lam',
+        linkResult:o.link||'', priority:'trung-binh',
+        type:_FO_DEPT_TO_GAS[o.dept]||'khac',
+        createdBy:'Order ngoài content · '+(o.requester||''),
+        adminNote:briefLines.join('\n'),
+      };
+    });
+    try { localStorage.setItem(KEY_FO_CACHE, JSON.stringify(freeOrders)); } catch(e) {}
+  }catch(e){ console.warn('[FreeOrders]', e.message); }
+}
 async function loadLichTT(){
   try{
     const resp=await fetch(`${getGasUrl()}?action=getLichTT`,{signal:AbortSignal.timeout(8000)});

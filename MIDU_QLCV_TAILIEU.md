@@ -1,5 +1,5 @@
 # MIDU QLCV — Tài liệu hệ thống
-> Cập nhật lần cuối: 14/10/2026 (Task #142)  
+> Cập nhật lần cuối: 30/11/2026 (Task #143)  
 > Tác giả: Tuan Anh Leo (nguyentuananh.maps@gmail.com)
 
 ---
@@ -2151,6 +2151,33 @@ Giao diện không lộ ra lỗi này vì `resolvedStatus` (Task #97) đã cho t
 **Xác nhận:** chạy bộ test Node trên mã nguồn thật trích từ `admin.html` — 7 ca × 2 trạng thái công tắc = 14 ca đều đúng: khi TẮT thì không ca nào bắn tin (kể cả 3 đơn thật trong ảnh chụp), khi BẬT thì giữ nguyên đúng hành vi của Task #141 (3 đơn thật vẫn báo; việc đã Hoàn thành + override ôi vẫn im; deadline hôm nay/trạng thái Huỷ vẫn im). Test đọc luôn giá trị thật của hằng trong file và báo lỗi nếu nó không phải `false`. Kiểm tra cú pháp toàn bộ JS — hợp lệ. Grep xác nhận `ZALO_NOTIFY_STATUS_CHANGE` vẫn `true` và `_notifyZaloNewOrder` trong `order.html` không bị đụng; `git status` chỉ có `admin.html` thay đổi.
 
 **Còn tồn đọng cần nhớ khi bật lại:** mọi việc đang trễ tồn đọng sẽ được bắn dồn một lượt đúng như hiện tượng vừa gặp. Muốn bật lại êm thì phải "đánh dấu đã báo" (seed `ovd_<id>`) cho toàn bộ tồn đọng tại thời điểm bật — CHƯA làm. Hai hạn chế cũ vẫn nguyên: chỉ quét khi có người mở admin.html (Task #136), và biến `today` tính 1 lần lúc nạp trang nên tab mở nhiều ngày sẽ báo muộn (Task #141).
+
+---
+
+### Task #143 — Nối order "ngoài content fanpage" (trang /order/) vào QLCV
+
+**Yêu cầu:** anh gửi link `https://content-marketing.pages.dev/order/` kèm câu hỏi "Các order này có trên web chưa em", sau đó chốt "Ok nối luôn đi em".
+
+**Điều tra bằng dữ liệu thật (trả lời: CHƯA):**
+- Trang `/order/` lưu vào **một kho KV riêng** là `content-plan-orders-free-v1`, trong khi QLCV chỉ đọc `content-plan-orders-v1--kim-oanh` / `--khanh-huyen` / `content-plan-tasks-v2--…`. Grep toàn bộ `admin.html`, `tracker.html`, `order.html`, `MIDU_MKT_Script.gs`: không có dòng nào nhắc tới `orders-free-v1`.
+- Tải 930 dòng sheet Orders qua GAS `action=getOrders`, dò cả theo ID (`mx30cu52t70e3`, `mx30inbfdlfxj`, `mx30qx09kdadv`, `mx312a9fekzzp`) lẫn theo tên dự án — không khớp dòng nào. Trang `/order/` hoàn toàn không gọi GAS nên không có đường nào vào sheet.
+- **Vì sao dễ tưởng nhầm là đã có:** trang `/order/` VẪN bắn tin Zalo qua **đúng cổng Smax và đúng nhóm chung** với QLCV (`.../triggers/6a7463a948305a18ab496150`) — anh em vẫn nhận tin "có order mới" như thường, nhưng tin bắn thẳng từ trang đó, còn dữ liệu nằm lại một mình. 4 order đang vô hình với QLCV: không lên danh sách, không vào báo cáo/thống kê, không được quét trễ deadline, không có bản sao lưu.
+
+**Cách nối:** làm theo đúng khuôn của Lịch T.Thông (`_loadLichTT`) — nguồn riêng → mảng riêng (`freeOrders`) → hàm ghi ngược riêng. KHÔNG nhét chung vào `contentOrders` vì rất nhiều chỗ đang giả định mọi phần tử trong đó đều có `_contentOrderId`/`_ws` (write-back, `_resyncContentOrderStatus`, override `internalTasks`…). ID gắn tiền tố `fo-` để không đụng với `lco-`/`ltt-`/`int-`.
+
+**Map schema (2 bên đặt tên khác hẳn nhau):** `title`→`projectName`, `dept`→`type` (Thiết kế→`thiet-ke`, Video→`video-ai`, Ads→`chay-ads`, Chatbot→`lich-truyen-thong`, Khác→`khac`), `assignee`→`assignedTo`, `link`→`linkResult`, `brief`+`note`→`adminNote`, `createdAt`→`submittedAt`. Trạng thái: `Chưa làm`↔`chua-lam`, `Đang làm`↔`dang-xu-ly`, `Đã xong`↔`hoan-thanh`, `Hủy`↔`huy`. Trang `/order/` không có field phòng ban gửi (`dept` bên đó là BỘ PHẬN THỰC HIỆN, đã map sang `type`) nên gán `department` mặc định `Marketing – Truyền thông` như Content Order, để chip lọc phòng ban/báo cáo theo phòng không bị rơi ra ngoài.
+
+**Xử lý trạng thái "Chờ feedback" — chủ động bớt lựa chọn:** QLCV có 5 trạng thái, trang `/order/` chỉ có 4 và KHÔNG có trạng thái tương ứng với "Chờ feedback". Thẻ loại này vì vậy chỉ liệt kê đúng 4 trạng thái map được 1-1 (`statusConfig.filter(sc=>_FO_STATUS_TO_WEB[sc.id])`, cùng cách card Content Task lọc theo `_LC_TASK_STATUS_REVERSE`) — thà bớt lựa chọn còn hơn cho chọn rồi ghi ngược sai hoặc âm thầm mất trạng thái mà không ai biết.
+
+**Đã nối vào (`admin.html`):** `_loadFreeOrders()` (đọc KV, nạp cùng nhóm Cloudflare KV nhanh trong `loadAll`/`_autoSyncContent`/`_periodicContentSync`); `_writeBackFreeOrder()`/`_updateFreeOrder()`/`_saveFreeOrderCard()` (ghi ngược về trang `/order/` + sao lưu sheet); nhánh card riêng trong `renderIntCard()` (phân công / trạng thái / kết quả / nút mở trang gốc); `getFilteredRows()` (lọc theo người phụ trách giống Content Order — nhân viên chỉ thấy việc của mình, `viewAll` thấy hết) nên tự động có mặt ở danh sách, thống kê và báo cáo; `_mirrorAllSequential` + `_resyncContentOrderStatus` để có bản sao lưu trong sheet Orders (loại này không có sheet riêng như Lịch T.Thông); nhãn nguồn dòng sao lưu "Order ngoài content"; cache `KEY_FO_CACHE` để mở trang thấy ngay. **`tracker.html`:** bản CHỈ XEM (`loadFreeOrders()` + card chỉ xem), đúng cách đang đối xử với Lịch T.Thông/Content Task — tracker là trang public không đăng nhập, mọi thao tác sửa làm ở admin.html.
+
+**Quy tắc kế thừa:** áp luôn guard Task #139/#140 — phải có Kết quả mới cho chuyển Hoàn thành (không bắt buộc là link). Nếu bản ghi đã bị xoá bên trang `/order/` thì `_writeBackFreeOrder()` bỏ qua, KHÔNG tự tạo lại, tránh "hồi sinh" việc đã xoá.
+
+**Chủ động KHÔNG làm:** không bắn tin Zalo khi đổi trạng thái loại order này (dù Content Order có), vì vừa tạm dừng tin trễ deadline ở Task #142 do spam — muốn bật thì nối thêm `_notifyZaloStatusChange()` vào `_updateFreeOrder()` là xong.
+
+**Triển khai:** `admin.html` + `tracker.html`, deploy qua git push + GitHub Pages.
+
+**Xác nhận:** 3 bộ test Node chạy trên mã nguồn thật trích thẳng từ 2 file (không chép tay lại logic), tổng **43 ca đều đúng**: (1) 13 ca nạp/map — chạy `_loadFreeOrders` của admin và `loadFreeOrders` của tracker trên **dữ liệu thật tải về từ kho KV**, đối chiếu từng field, kiểm cả ca deadline rỗng và xác nhận 2 file map ra kết quả giống hệt nhau; (2) 12 ca vẽ thẻ — gọi thật `renderIntCard()`, kiểm không sót chỗ `${...}` chưa thay thế, đúng nhãn/tên việc/người, nút Lưu gọi đúng hàm, chỉ chào 4 trạng thái và không có "Chờ feedback", quá hạn thì gắn nhãn TRỄ còn đã xong thì không; (3) ghi ngược — chặn đúng khi chuyển Hoàn thành mà chưa có Kết quả, và khi hợp lệ thì gửi đúng tên field của trang `/order/` (`assignee`/`link`/`status`="Đã xong"), không kèm field lạ, đồng thời vẫn sao lưu vào sheet. Test ghi ngược chạy trên stub nên KHÔNG đụng vào dữ liệu thật của anh. Chạy lại bộ test Task #141/#142 (10 ca) sau khi thêm `freeOrders` vào vòng quét trễ: vẫn đúng nguyên, công tắc `ZALO_NOTIFY_OVERDUE` vẫn `false`. Kiểm tra cú pháp toàn bộ JS của cả 2 file — hợp lệ.
 
 ---
 

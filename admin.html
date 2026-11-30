@@ -1288,10 +1288,12 @@ const KEY_INTERNAL = 'midu_internal_tasks';
 const KEY_CONTENT_HIDDEN = 'midu_content_hidden'; // IDs ẩn/xóa
 const KEY_CO_CACHE = 'midu_content_orders_cache';
 const KEY_LTT_CACHE = 'midu_lichtt_cache';
+const KEY_FO_CACHE = 'midu_free_orders_cache'; // Task #143 — order "ngoài content fanpage"
 let internalTasks  = [];
 let contentTasks   = []; // live từ Supabase, không lưu localStorage
 let contentOrders  = []; // orders từ lịch content Oanh (content-plan-orders-v1)
 let lichTTOrders   = []; // order Lịch T.Thông — sheet riêng (LICH_TT_SHEET_ID qua GAS), tách khỏi sheet Orders
+let freeOrders     = []; // Task #143 — order "ngoài content fanpage" từ trang /order/ (kho KV riêng)
 let _contentChannelMap = {}; // { 'ch-menaq7': 'Fanpage Midu MenaQ7', ... }
 function _loadInternal(){
   try{internalTasks=JSON.parse(localStorage.getItem(KEY_INTERNAL)||'[]');}catch(e){internalTasks=[];}
@@ -1906,8 +1908,12 @@ function showCached() {
     const lttCached = JSON.parse(localStorage.getItem(KEY_LTT_CACHE)||'null');
     if (Array.isArray(lttCached) && lttCached.length) lichTTOrders = lttCached;
   } catch(e) {}
+  try {
+    const foCached = JSON.parse(localStorage.getItem(KEY_FO_CACHE)||'null');
+    if (Array.isArray(foCached) && foCached.length) freeOrders = foCached;
+  } catch(e) {}
   // Render nếu có bất kỳ dữ liệu nào
-  if (allOrders.length || contentOrders.length || contentTasks.length || lichTTOrders.length || internalTasks.length) {
+  if (allOrders.length || contentOrders.length || contentTasks.length || lichTTOrders.length || freeOrders.length || internalTasks.length) {
     try { updateStats(); buildDeptChips(); buildTypeChips(); renderStatusChips(); buildAssigneeChips(); updateListPeriodLabel(); render(); } catch(e) { console.error('[showCached] render error:', e); }
     document.getElementById('loading-state').classList.add('hidden');
     document.getElementById('list').classList.remove('hidden');
@@ -1928,7 +1934,7 @@ async function loadAll(notify=false) {
   // trip không cần thiết) — _loadContentTasks() tự đợi channelsPromise ngay trước bước cần tên
   // kênh, không chặn fetch của chính nó (2026-08-18, xem giải thích ở _loadContentTasks()).
   const channelsPromise = _loadContentChannels();
-  try { await Promise.all([channelsPromise, _loadContentTasks(channelsPromise), _loadContentOrders()]); } catch(e) { console.warn('[loadAll] content:', e.message); }
+  try { await Promise.all([channelsPromise, _loadContentTasks(channelsPromise), _loadContentOrders(), _loadFreeOrders()]); } catch(e) { console.warn('[loadAll] content:', e.message); }
   try { updateStats(); buildDeptChips(); buildTypeChips(); renderStatusChips(); buildAssigneeChips(); render(); } catch(e) { console.error('[render] error:', e); }
   document.getElementById('loading-state').classList.add('hidden');
   document.getElementById('list').classList.remove('hidden');
@@ -1946,6 +1952,7 @@ async function loadAll(notify=false) {
       // chạy), nên chống trùng được cả khi nhiều trình duyệt/máy khác nhau cùng mở admin.html.
       _mirrorAllSequential(contentOrders);
       _mirrorAllSequential(contentTasks);
+      _mirrorAllSequential(freeOrders);
       _mirrorAllSequential(internalTasks.filter(t=>!t._fromContentOrder));
     }
     if (fmRes?.schema && Object.keys(fmRes.schema).length) {
@@ -2212,7 +2219,10 @@ function getFilteredRows(){
   const baseContentOrders = perm().viewAll ? contentOrders : contentOrders.filter(o => _isAssignedToMe(o.assignedTo));
   const baseContentTasks  = perm().viewAll ? contentTasks  : contentTasks.filter(t => _isAssignedToMe(t.assignedTo));
   const _intPeriodRange = (currentPeriod && currentPeriod!=='all') ? (currentPeriod==='custom'?customRange:getDateRange(currentPeriod)) : null;
-  const intRows = [...baseContentOrders,...baseContentTasks,...lichTTOrders,...baseInternal].filter(t=>{
+  // Task #143: order "ngoài content fanpage" lọc theo người phụ trách giống Content Order —
+  // nhân viên thường chỉ thấy việc của mình, admin/leader (viewAll) thấy hết.
+  const baseFreeOrders = perm().viewAll ? freeOrders : freeOrders.filter(o => _isAssignedToMe(o.assignedTo));
+  const intRows = [...baseContentOrders,...baseContentTasks,...lichTTOrders,...baseFreeOrders,...baseInternal].filter(t=>{
     // Luôn hiện việc chưa làm/đang làm/trễ hạn dù ngoài kỳ đang chọn — khớp đúng quy tắc
     // filterByPeriod() đang áp cho đơn GAS thường (xem hàm đó), để tab Đơn hàng và tab
     // Báo cáo không bị lệch số khi có việc Lịch Content/Nội bộ trễ hạn từ kỳ trước.
@@ -2227,7 +2237,7 @@ function getFilteredRows(){
     // Internal task thường (không phải content order/task) không có _rawType — trước đây
     // rơi về chuỗi rỗng '' thay vì đúng type='internal' của nó, khiến chip lọc "Loại" và
     // giờ cả giới hạn hạng mục không bao giờ khớp được. Thêm t.type làm fallback cuối.
-    const gasType=(t._fromContent||t._fromLichTT)?t.type:(_LC_TO_GAS[t._rawType||'']||t._rawType||t.type||'');
+    const gasType=(t._fromContent||t._fromLichTT||t._fromFreeOrder)?t.type:(_LC_TO_GAS[t._rawType||'']||t._rawType||t.type||'');
     if(allowedTypes && !allowedTypes.includes(gasType)) return false;
     if(filters.type && gasType!==filters.type) return false;
     if(_overdueFilter){ const _idl=parseDl({deadline:t.deadline||t.plannedDate||''}); if(!_idl||_idl>=today) return false; }
@@ -2690,6 +2700,53 @@ function renderIntCard(t){
         </div>
         <div class="flex-shrink-0 flex gap-1.5 items-end">
           <div><label>&nbsp;</label><button type="button" onclick="_saveLichTTCard('${t.id}','${lttId}')" class="btn btn-primary">💾 Lưu</button></div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // ── Order "ngoài content fanpage" (trang /order/) — Task #143 ───────────────────
+  // Quản lý được y như order thường (phân công / trạng thái / kết quả) nhưng ghi ngược vào kho
+  // KV riêng của trang đó. Chỉ liệt kê 4 trạng thái map được 1-1 sang trang /order/, xem
+  // _FO_STATUS_TO_WEB — KHÔNG dùng `statusOpts` chung (có cả "Chờ feedback", bên kia không có).
+  if(t._fromFreeOrder){
+    const foId='fo_'+t.id.replace(/[^a-z0-9]/gi,'_');
+    const foStatusOpts=statusConfig.filter(sc=>_FO_STATUS_TO_WEB[sc.id])
+      .map(sc=>`<option value="${sc.id}"${t.status===sc.id?' selected':''}>${sc.label}</option>`).join('');
+    return `<div class="${cardCls}">
+      <div class="p-4">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="meta-tag" style="background:rgba(217,119,6,.15);color:#f59e0b">🧩 Order ngoài content</span>
+          ${t._foDept?`<span class="meta-tag" style="background:rgba(217,119,6,.1);color:#d97706">🏷️ ${escapeHtml(t._foDept)}</span>`:''}
+          <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:${s.bg};color:${s.color}">${s.label}</span>
+          <span class="ml-auto text-xs font-mono" style="color:var(--atext3)">${t._freeOrderId||t.id}</span>
+        </div>
+        ${_titleBlockHTML(t.title||t.projectName, '--atext')}
+        <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs mb-2">
+          ${t.requester?`<div><span style="color:var(--atext3)">Người order: </span><span class="font-medium" style="color:var(--atext2)">${escapeHtml(t.requester)}</span></div>`:''}
+          <div><span style="color:var(--atext3)">Deadline: </span><span class="${dlCls}">${dlStr}${dlTimeStr}${dlBadge}</span></div>
+          ${t.assignedTo?`<div><span style="color:var(--atext3)">Phân công: </span><span class="font-medium" style="color:var(--atext2)">👤 ${escapeHtml(t.assignedTo)}</span></div>`:''}
+        </div>
+        ${t.adminNote?`<div class="mt-2 text-xs px-3 py-2 rounded-lg" style="color:var(--atext3);background:var(--abg3);border:1px solid var(--aborder);white-space:pre-line">📝 ${escapeHtml(t.adminNote)}</div>`:''}
+        ${t.linkResult?`<div class="mt-2 pt-2 border-t" style="border-color:var(--acborder)">
+          ${_linkRowsHTML(t.linkResult,'--atext3','--atext2')}
+        </div>`:''}
+        <div class="mt-2 flex gap-1.5 flex-wrap">
+          <a href="${_FO_PAGE_URL}" target="_blank" rel="noopener" class="btn btn-ghost" style="font-size:.72rem;padding:3px 10px">↗ Mở trang Order gốc</a>
+        </div>
+      </div>
+      <div class="admin-strip">
+        <div style="min-width:150px;flex:1"><label>Phân công</label>
+          <input id="${foId}_asgn" type="text" class="cinp" value="${(t.assignedTo||'').replace(/"/g,'&quot;')}" placeholder="Tên người thực hiện...">
+        </div>
+        <div style="min-width:130px"><label>Trạng thái</label>
+          <select class="cinp" id="${foId}_stat">${foStatusOpts}</select>
+        </div>
+        <div style="min-width:200px;flex:2"><label>Kết quả</label>
+          <textarea id="${foId}_link" class="cinp" rows="2" style="resize:vertical" placeholder="https://... hoặc ghi 'Đã xong'/'Đã làm' nếu không có link (nhiều link thì mỗi link 1 dòng)">${escapeHtml(t.linkResult||'')}</textarea>
+        </div>
+        <div class="flex-shrink-0 flex gap-1.5 items-end">
+          <div><label>&nbsp;</label><button type="button" onclick="_saveFreeOrderCard('${t.id}','${foId}')" class="btn btn-primary">💾 Lưu</button></div>
         </div>
       </div>
     </div>`;
@@ -4530,7 +4587,7 @@ async function _mirrorOrderToSheet(order){
   // biết) — chỉ cần tự đánh dấu cục bộ, KHÔNG ghi thêm dòng nữa (tránh trùng, xem Task #80).
   if(_sheetOrderIds.has(order.id)){ _addMirroredId(order.id); return; }
   try{
-    const sourceLabel=order._fromContentOrder?'Content Order':order._fromContent?'Content Task':'Việc nội bộ';
+    const sourceLabel=order._fromContentOrder?'Content Order':order._fromContent?'Content Task':order._fromFreeOrder?'Order ngoài content':'Việc nội bộ';
     const payload={
       id:order.id, type:order.type||'khac',
       submittedAt:order.submittedAt||new Date().toLocaleString('vi-VN',{hour12:false}),
@@ -4900,6 +4957,103 @@ function _saveLichTTCard(id, lcId){
 }
 
 // Ghi ngược deliverableLink + status về lịch content (content-plan-orders-v1--<workspaceId>)
+// ── Order "ngoài content fanpage" — trang https://content-marketing.pages.dev/order/ ──────
+// Phát hiện thật (2026-11-30): anh gửi link trang /order/ hỏi "các order này có trên web chưa".
+// Kiểm chứng bằng dữ liệu thật: trang đó lưu vào MỘT KHO RIÊNG trên Cloudflare KV
+// (`content-plan-orders-free-v1`), khác hẳn kho Content Order mà QLCV đang đọc
+// (`content-plan-orders-v1--<board>`); dò cả 930 dòng sheet Orders qua GAS cũng không thấy ID
+// hay tên nào khớp → các order đó đang VÔ HÌNH với QLCV: không lên danh sách, không vào báo
+// cáo/thống kê, không được quét trễ deadline, không có bản sao lưu trong sheet.
+// Rất dễ tưởng nhầm là "đã có" vì trang /order/ VẪN bắn tin Zalo qua đúng cổng Smax và đúng
+// nhóm chung với QLCV — nhưng tin bắn thẳng từ trang đó, còn dữ liệu thì nằm lại một mình.
+//
+// Làm theo đúng khuôn của Lịch T.Thông (_loadLichTT): nguồn riêng → mảng riêng → hàm ghi ngược
+// riêng. KHÔNG nhét chung vào contentOrders, vì rất nhiều chỗ đang giả định mọi phần tử trong
+// contentOrders đều có `_contentOrderId`/`_ws` (write-back, resync, override internalTasks...).
+const _FO_KEY='content-plan-orders-free-v1';
+const _FO_PAGE_URL='https://content-marketing.pages.dev/order/';
+const _FO_DEPT_TO_GAS={'Thiết kế':'thiet-ke','Video':'video-ai','Ads':'chay-ads','Chatbot':'lich-truyen-thong','Khác':'khac'};
+const _FO_STATUS_TO_QLCV={'Chưa làm':'chua-lam','Đang làm':'dang-xu-ly','Đã xong':'hoan-thanh','Hủy':'huy'};
+// Chiều ngược lại chỉ có đúng 4 trạng thái map được 1-1. QLCV còn có "Chờ feedback" nhưng trang
+// /order/ KHÔNG có trạng thái tương ứng — nên thẻ loại này CHỈ cho chọn 4 trạng thái map được
+// (giống cách card Content Task lọc theo _LC_TASK_STATUS_REVERSE): thà bớt lựa chọn còn hơn cho
+// chọn rồi ghi ngược sai hoặc âm thầm mất trạng thái mà không ai biết.
+const _FO_STATUS_TO_WEB={'chua-lam':'Chưa làm','dang-xu-ly':'Đang làm','hoan-thanh':'Đã xong','huy':'Hủy'};
+async function _loadFreeOrders(){
+  try{
+    const resp=await fetch(`${_CT_API_BASE}?id=${encodeURIComponent(_FO_KEY)}`,{signal:AbortSignal.timeout(8000)});
+    if(!resp.ok) return;
+    const data=_parseContentJSON(await resp.text());
+    const raw=data?.[0]?.value;
+    const rows=typeof raw==='string'?JSON.parse(raw):(Array.isArray(raw)?raw:[]);
+    freeOrders=rows.filter(o=>o&&o.id).map(o=>{
+      const briefLines=[o.brief?`Brief: ${o.brief}`:'', o.note?`Ghi chú: ${o.note}`:''].filter(Boolean);
+      return {
+        id:'fo-'+o.id, _internal:true, _fromFreeOrder:true, _freeOrderId:o.id, _rawFree:o,
+        _foDept:o.dept||'Khác',
+        title:o.title||'(Chưa đặt tên)', projectName:o.title||'(Chưa đặt tên)',
+        requester:o.requester||'', assignedTo:o.assignee||'',
+        // Trang /order/ không có field phòng ban gửi (field `dept` bên đó là BỘ PHẬN THỰC HIỆN,
+        // đã map sang `type`) — gán phòng mặc định như Content Order để chip lọc phòng ban và
+        // báo cáo theo phòng không bị rơi ra ngoài.
+        department:'Marketing – Truyền thông',
+        deadline:o.deadline||'', deadlineTime:o.deadlineTime||'', plannedDate:o.deadline||'',
+        status:_FO_STATUS_TO_QLCV[o.status]||'chua-lam',
+        linkResult:o.link||'',
+        priority:'trung-binh',
+        type:_FO_DEPT_TO_GAS[o.dept]||'khac',
+        createdBy:'Order ngoài content · '+(o.requester||''),
+        submittedAt:o.createdAt?new Date(o.createdAt).toLocaleString('vi-VN',{hour12:false}):'',
+        adminNote:briefLines.join('\n'),
+      };
+    });
+    try { localStorage.setItem(KEY_FO_CACHE, JSON.stringify(freeOrders)); } catch(e) {}
+  }catch(e){ console.warn('[FreeOrders]', e.message); }
+}
+// Ghi ngược về trang /order/: đọc nguyên mảng → sửa đúng 1 bản ghi → ghi lại cả mảng. Cùng cách
+// _writeBackContentOrder() đang làm, vì API KV này chỉ nhận set nguyên key, không patch từng phần.
+async function _writeBackFreeOrder(freeId, patch){
+  if(!freeId || !patch || !Object.keys(patch).length) return;
+  try{
+    const resp=await fetch(`${_CT_API_BASE}?id=${encodeURIComponent(_FO_KEY)}`);
+    if(!resp.ok) return;
+    const data=_parseContentJSON(await resp.text());
+    const raw=data?.[0]?.value;
+    const rows=typeof raw==='string'?JSON.parse(raw):(Array.isArray(raw)?raw:[]);
+    const idx=rows.findIndex(o=>o.id===freeId);
+    if(idx<0) return; // bản ghi đã bị xoá bên trang /order/ — không tự tạo lại, tránh "hồi sinh" việc đã xoá
+    Object.assign(rows[idx], patch);
+    await fetch(_CT_API_BASE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:_FO_KEY,value:rows})});
+  }catch(e){ console.warn('[FreeOrder write-back] lỗi:', e.message); }
+}
+async function _updateFreeOrder(id, fields){
+  const t=freeOrders.find(x=>x.id===id); if(!t) return;
+  // Cùng quy tắc Task #139/#140: phải có Kết quả mới cho chuyển Hoàn thành (không bắt buộc link).
+  const _effLr=('linkResult' in fields)?fields.linkResult:(t.linkResult||'');
+  if((fields.status||t.status)==='hoan-thanh' && !String(_effLr||'').trim()){
+    showToast('❌ Cần điền Kết quả trước khi chuyển sang Hoàn thành — nếu không có link thì ghi \'Đã xong\'/\'Đã làm\'','error');
+    return;
+  }
+  Object.assign(t, fields);
+  const patch={};
+  if('assignedTo' in fields) patch.assignee=fields.assignedTo;
+  if('linkResult' in fields) patch.link=fields.linkResult;
+  if(fields.status && _FO_STATUS_TO_WEB[fields.status]) patch.status=_FO_STATUS_TO_WEB[fields.status];
+  await _writeBackFreeOrder(t._freeOrderId, patch);
+  // Sao lưu vào sheet Orders như Content Order (loại này KHÔNG có sheet riêng như Lịch T.Thông).
+  // Phải await mirror ghi-mới trước rồi mới update, nếu không lần sửa đầu tiên sẽ update vào
+  // dòng chưa kịp tồn tại (xem guard _sheetOrderIds trong _mirrorUpdateSheet).
+  await _mirrorOrderToSheet(t);
+  await _mirrorUpdateSheet(t.id, {status:t.status, linkResult:t.linkResult||'', assignedTo:t.assignedTo||''});
+}
+function _saveFreeOrderCard(id, foId){
+  const asgn=(document.getElementById(foId+'_asgn')?.value||'').trim();
+  const stat=document.getElementById(foId+'_stat')?.value||'';
+  const link=(document.getElementById(foId+'_link')?.value||'').trim();
+  const fields={assignedTo:asgn, linkResult:link};
+  if(stat) fields.status=stat;
+  _updateFreeOrder(id, fields).then(()=>{ updateStats(); render(); });
+}
 async function _writeBackContentOrder(orderId, deliverableLink, lcStatus, ws){
   if(!ws) return; // không rõ order thuộc board nào thì không đoán, tránh ghi nhầm board
   try{
@@ -4946,17 +5100,19 @@ async function _autoSyncContent(){
   if(btn){btn.disabled=true;btn.textContent='⏳ Đang tải...';}
   try{
     const channelsPromise = _loadContentChannels();
-    await Promise.all([channelsPromise, _loadContentTasks(channelsPromise), _loadContentOrders(), _loadLichTT()]);
+    await Promise.all([channelsPromise, _loadContentTasks(channelsPromise), _loadContentOrders(), _loadLichTT(), _loadFreeOrders()]);
     updateStats(); render();
     // Refresh _sheetOrderIds trước khi mirror (Task #80) — đảm bảo chống trùng dựa trên
     // dữ liệu sheet mới nhất, không chỉ localStorage của riêng máy này.
     await _refreshSheetOrderIds();
     _mirrorAllSequential(contentOrders);
     _mirrorAllSequential(contentTasks);
+    _mirrorAllSequential(freeOrders);
     _resyncContentOrderStatus(contentOrders, true);
     _resyncContentOrderStatus(contentTasks, true);
+    _resyncContentOrderStatus(freeOrders, true);
     _checkAndNotifyOverdue();
-    showToast(`Lịch Content: ${contentOrders.length} order`,'success');
+    showToast(`Lịch Content: ${contentOrders.length} order · Order ngoài content: ${freeOrders.length}`,'success');
   }catch(e){
     console.error(e); showToast('Lỗi: '+e.message,'error');
   }finally{
@@ -4973,7 +5129,7 @@ function _hasActiveInput(){
 async function _periodicContentSync(){
   try{
     const channelsPromise = _loadContentChannels();
-    await Promise.all([channelsPromise, _loadContentTasks(channelsPromise), _loadContentOrders(), _loadLichTT()]);
+    await Promise.all([channelsPromise, _loadContentTasks(channelsPromise), _loadContentOrders(), _loadLichTT(), _loadFreeOrders()]);
     updateStats();
     // Không render khi đang có ô đang gõ dở (form sửa nội bộ, ô phân công trên card...)
     // để tránh render() ghi đè mất nội dung chưa lưu.
@@ -4982,8 +5138,10 @@ async function _periodicContentSync(){
     await _refreshSheetOrderIds();
     _mirrorAllSequential(contentOrders);
     _mirrorAllSequential(contentTasks);
+    _mirrorAllSequential(freeOrders);
     _resyncContentOrderStatus(contentOrders, true);
     _resyncContentOrderStatus(contentTasks, true);
+    _resyncContentOrderStatus(freeOrders, true);
     _backfillFeedbackTimestamps();
     _autoCompleteFeedback24h();
     _checkAndNotifyOverdue();
@@ -5157,7 +5315,7 @@ async function _checkAndNotifyOverdue(){
   // live từ contentOrders ghi đè mọi bản sao cũ trùng id (phòng cả dòng sao lưu trong sheet nếu
   // vì lý do nào đó lọt qua _isMirrorRow).
   const _byId = new Map();
-  for(const o of [...allOrders, ...internalTasks.filter(t=>!t._fromContentOrder), ...contentOrders]){
+  for(const o of [...allOrders, ...internalTasks.filter(t=>!t._fromContentOrder), ...freeOrders, ...contentOrders]){
     if(o?.id) _byId.set(o.id, o); // set sau ghi đè set trước → contentOrders (live) thắng
   }
   const all = [..._byId.values()];
