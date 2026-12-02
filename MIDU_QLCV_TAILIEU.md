@@ -1,5 +1,5 @@
 # MIDU QLCV — Tài liệu hệ thống
-> Cập nhật lần cuối: 30/11/2026 (Task #145)  
+> Cập nhật lần cuối: 02/12/2026 (Task #146)  
 > Tác giả: Tuan Anh Leo (nguyentuananh.maps@gmail.com)
 
 ---
@@ -2234,6 +2234,56 @@ Nghĩa là chỉ sửa code thì anh vẫn thấy gạch dài đầy màn hình,
 **Kết luận:** hệ thống không báo sai. Con số lớn là do tồn đọng tháng 8-9 chưa ai đóng lại, chứ không phải đội đang trễ hàng loạt ở hiện tại. 27 việc "Chưa làm" từ 1-4 tháng trước gần như chắc chắn là việc đã bỏ hoặc không còn cần làm nhưng không ai đổi trạng thái.
 
 **Việc cần làm tiếp (chưa làm, chờ anh quyết):** dọn dứt điểm tồn đọng - rà 27 việc "Chưa làm" quá hạn trên 30 ngày để đóng/hủy những việc không còn cần, và xem 8 việc "Chờ feedback" vì sao chưa tự hoàn thành sau 24h. Dọn xong mới nên bật lại tin trễ deadline (Task #142), nếu không bật lên là dồn 35 tin một lượt.
+
+---
+
+### Task #146 - Tin Zalo "CÓ ORDER MỚI" vẫn còn gạch dài: sửa ở trang Content (dự án ngoài kho QLCV)
+
+**Hiện tượng (ảnh Zalo 02/12/2026 09:21):** tin "CÓ ORDER MỚI ANH EM ƠI" vẫn dùng gạch dài:
+`Chạy Ads — Fanpage Midu MenaQ7 — MK-4 hay MK-7...` và `Marketing – Truyền thông`.
+
+**Vì sao Task #144 không chạm tới được:** tin này KHÔNG do QLCV bắn. Nhận ra qua 2 dòng chỉ có
+trong khuôn tin của trang Content: `Người phụ trách:` và `Nguồn: Lịch Content`. Nó được bắn
+thẳng từ trang Lịch Content (`content-marketing.pages.dev`) ngay lúc tạo order, theo đúng
+Task #128 (bắn tại nguồn cho khỏi trễ). Trang đó là DỰ ÁN KHÁC, không nằm trong kho `midu-qlcv`.
+Đã kiểm tra lại bản live của QLCV: `admin.html`, `tracker.html`, `order.html` đều đã có lớp quét
+gạch dài của Task #144, chỉ còn đúng các dấu nằm trong lớp ký tự regex `/[-–—]/` được cố ý giữ.
+
+**Tìm đúng file nguồn:** tải cả 13 file `js/*.js` của bản live về rồi đối chiếu - khối
+`_notifyZaloNewOrder` trên mạng TRÙNG KHỚP TỪNG KÝ TỰ với khối trong
+`Z:\DU LIEU 2\MIDU\KHOI KINH DOANH VA TIEP THI\MARKETING-TRUYEN THONG\Content Oanh\Content-Da-kenh-1-file.html`
+(bản 18/11, khớp luôn số hiệu cache `?v=20261118a` của bản live). Đây mới là bản gốc; bản cũ nằm
+trong thư mục con `Web Content Oanh\` (09/09) đã lạc hậu, đừng sửa nhầm.
+
+**Đã sửa (3 lớp, giống Task #144):**
+1. Đổi hết 106 em dash + 10 en dash trong mã nguồn thành `-`. Quét trước để chắc chắn KHÔNG có
+   lớp ký tự regex nào chứa gạch dài (nếu có mà thay bừa sẽ thành `/[---]/`, hỏng so khớp).
+2. Chuẩn hoá ngay trước khi gửi: `lines.join('\n').replace(/[\u2013\u2014]/g,'-')` - cần thiết vì
+   tên bài, phòng ban, tên người đến từ DỮ LIỆU cũ chứ không phải chữ viết trong code.
+3. Thêm lớp quét hiển thị `_applyShortDash()`/`_watchLongDash()`. **Khác bản QLCV một chỗ quan
+   trọng:** trang Content có ô sửa trực tiếp (`contenteditable`) - chữ hiện trên đó CHÍNH LÀ giá
+   trị sẽ được lưu, nên phải loại trừ bằng `p.closest('[contenteditable]')`, nếu không là âm thầm
+   đổi dữ liệu của người đang gõ.
+
+**Trang `/order/` (Order ngoài content):** cũng bắn tin Zalo riêng ("Nguồn: Bảng Order riêng") và
+cũng còn 13 em + 2 en dash. Trên máy KHÔNG có file gốc của trang này, nên bản sửa được dựng từ
+chính bản đang chạy tải về.
+
+**Đã kiểm chứng:**
+- Cú pháp JS của file Content sau khi sửa: hợp lệ.
+- Chạy ĐÚNG hàm `_notifyZaloNewOrder` cắt ra từ file vừa sửa, với dữ liệu mô phỏng đúng ảnh chụp:
+  3/3 ca ra tin sạch gạch dài (kể cả khi tên bài và phòng ban trong dữ liệu còn gạch dài).
+- Hàm `notifyZaloNewOrder` của trang `/order/`: 3/3 ca đúng.
+- Lớp quét hiển thị chạy trong TRÌNH DUYỆT THẬT, nhúng đúng mã cắt ra từ file: 10/10 ca đúng -
+  bỏ gạch dài ở chữ hiển thị, GIỮ NGUYÊN nội dung trong `contenteditable` (cả ô lồng nhau),
+  `input`, `textarea` và `value` của option; nội dung vẽ ra sau cũng được quét.
+
+**CHƯA XONG - còn chờ deploy:** sửa file nguồn chưa làm tin hết gạch dài ngay, vì bản chạy thật
+của `content-marketing.pages.dev` là bản đã tách nhỏ (`index.html` + `js/01..13-*.js` + `css/` +
+`functions/`). Thư mục dự án đó KHÔNG có trên máy này (đã quét cây `KHOI KINH DOANH VA TIEP THI`,
+ổ `D:`, `C:\Users\84967` và các thư mục tạm của Claude). Không dựng lại được từ bản tải về vì
+`functions/` (phần `/api/kv`, `/api/img`) là mã chạy phía máy chủ, không tải về được - deploy
+thiếu nó là sập toàn bộ phần lưu dữ liệu. Cần biết trang đó deploy từ đâu, bằng lệnh gì.
 
 ---
 
